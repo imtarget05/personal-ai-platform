@@ -1,0 +1,40 @@
+{
+  "name": "ai-content-workflow-system",
+  "version": "1.0.0",
+  "description": "Hệ thống sản xuất nội dung tự động với AI + Google Sheets + n8n + Notion",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-content.js",
+    "test-pipeline": "node scripts/test-pipeline.js",
+    "update-sheets": "node scripts/update-sheets.js",
+    "dashboard": "npx serve dashboard -p 3000",
+    "setup": "node scripts/setup.js"
+  },
+  "keywords": [
+    "ai",
+    "content-automation",
+    "openrouter",
+    "google-sheets",
+    "n8n",
+    "notion"
+  ],
+  "author": "AI Content Workflow System",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "googleapis": "^140.0.1",
+    "@notionhq/client": "^2.2.15",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "cli-table3": "^0.6.3",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

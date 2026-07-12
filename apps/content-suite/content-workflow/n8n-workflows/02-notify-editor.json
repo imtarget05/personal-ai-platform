@@ -1,0 +1,94 @@
+{
+  "name": "02 – Notify Editor When Draft Ready",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "startIndex": 2
+      },
+      "name": "Watch Sheets: Draft Ready",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 4,
+      "position": [240, 300],
+      "id": "node-1",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json['Status'] }}", "operation": "equals", "value2": "Draft Ready" }]
+        }
+      },
+      "name": "Filter: Status = Draft Ready",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "id": "node-2"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $vars.GMAIL_USER }}",
+        "toEmail": "editor@yourcompany.com",
+        "subject": "=📝 [Review Cần] {{ $json['Content Type'] }}: {{ $json['Topic'] }}",
+        "emailType": "html",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\">\n  <div style=\"background: #4f46e5; padding: 20px; border-radius: 8px 8px 0 0;\">\n    <h2 style=\"color: white; margin: 0;\">📝 Bản Nháp Sẵn Sàng Review</h2>\n  </div>\n  <div style=\"background: #f9fafb; padding: 24px; border-radius: 0 0 8px 8px; border: 1px solid #e5e7eb;\">\n    <table style=\"width: 100%;\">\n      <tr><td style=\"color: #6b7280; width: 120px;\">ID:</td><td style=\"font-weight: 600;\">{{ $json['ID'] }}</td></tr>\n      <tr><td style=\"color: #6b7280;\">Topic:</td><td style=\"font-weight: 600;\">{{ $json['Topic'] }}</td></tr>\n      <tr><td style=\"color: #6b7280;\">Loại:</td><td>{{ $json['Content Type'] }}</td></tr>\n      <tr><td style=\"color: #6b7280;\">AI Model:</td><td>{{ $json['AI Model'] }}</td></tr>\n      <tr><td style=\"color: #6b7280;\">Assign:</td><td>{{ $json['Editor'] || 'Chưa assign' }}</td></tr>\n    </table>\n    <div style=\"margin-top: 20px;\">\n      {{ $json['Draft URL'] ? '<a href=\"' + $json['Draft URL'] + '\" style=\"background: #4f46e5; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; display: inline-block;\">📄 Xem Bản Nháp</a>' : '<p style=\"color: #9ca3af;\">Draft đang được lưu...</p>' }}\n    </div>\n    <p style=\"color: #6b7280; font-size: 14px; margin-top: 16px;\">\n      Vui lòng review và cập nhật status trong <strong>Google Sheet Pipeline</strong>.\n    </p>\n  </div>\n</div>"
+      },
+      "name": "Gmail: Notify Editor",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [680, 200],
+      "id": "node-3",
+      "credentials": { "gmailOAuth2": { "id": "gmail-creds", "name": "Gmail" } }
+    },
+    {
+      "parameters": {
+        "webhookUri": "={{ $vars.SLACK_WEBHOOK_URL }}",
+        "text": "=*📝 Content Sẵn Sàng Review!*\n\n*ID:* `{{ $json['ID'] }}`\n*Topic:* {{ $json['Topic'] }}\n*Loại:* {{ $json['Content Type'] }}\n*Assign:* {{ $json['Editor'] || '@channel' }}\n\n{{ $json['Draft URL'] ? '<' + $json['Draft URL'] + '|👉 Xem bản nháp tại đây>' : 'Draft đang được upload...' }}\n\n_Vui lòng review và cập nhật status trong Sheets._"
+      },
+      "name": "Slack: Notify Channel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [680, 400],
+      "id": "node-4",
+      "credentials": { "slackApi": { "id": "slack-creds", "name": "Slack" } }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "dataToSend": {
+          "values": [{ "column": "Status", "value": "In Review" }]
+        }
+      },
+      "name": "Sheets: Update → In Review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [900, 300],
+      "id": "node-5",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    }
+  ],
+  "connections": {
+    "Watch Sheets: Draft Ready": {
+      "main": [[{ "node": "Filter: Status = Draft Ready", "type": "main", "index": 0 }]]
+    },
+    "Filter: Status = Draft Ready": {
+      "main": [[{ "node": "Gmail: Notify Editor", "type": "main", "index": 0 }], []]
+    },
+    "Gmail: Notify Editor": {
+      "main": [[{ "node": "Slack: Notify Channel", "type": "main", "index": 0 }]]
+    },
+    "Slack: Notify Channel": {
+      "main": [[{ "node": "Sheets: Update → In Review", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "description": "Workflow 2: Khi draft sẵn sàng → Gửi email + Slack notification cho editor → Update status về In Review",
+    "version": "1.0"
+  }
+}

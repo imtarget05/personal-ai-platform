@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard theo dõi pipeline sản xuất content tự động với AI, Google Sheets và n8n">
+  <title>AI Content Workflow Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background effects -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Nav -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="nav-title">AI Content Workflow</span>
+      <span class="nav-badge">LIVE</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon" id="btn-refresh" title="Refresh data">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6M1 20v-6h6"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="btn-add" title="Thêm content mới">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+      <div class="nav-status" id="connection-status">
+        <div class="status-dot"></div>
+        <span>Đã kết nối</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Hero Stats -->
+    <section class="stats-grid" id="stats-grid">
+      <div class="stat-card" id="stat-total">
+        <div class="stat-icon stat-icon-purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value" id="val-total">—</div>
+          <div class="stat-label">Tổng Content</div>
+        </div>
+        <div class="stat-trend up">↑ 12%</div>
+      </div>
+
+      <div class="stat-card" id="stat-draft">
+        <div class="stat-icon stat-icon-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value" id="val-draft">—</div>
+          <div class="stat-label">Draft Ready</div>
+        </div>
+        <div class="stat-trend neutral">→ 0%</div>
+      </div>
+
+      <div class="stat-card" id="stat-published">
+        <div class="stat-icon stat-icon-green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value" id="val-published">—</div>
+          <div class="stat-label">Đã Published</div>
+        </div>
+        <div class="stat-trend up">↑ 8%</div>
+      </div>
+
+      <div class="stat-card" id="stat-cost">
+        <div class="stat-icon stat-icon-orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <div class="stat-value" id="val-cost">—</div>
+          <div class="stat-label">Chi Phí API (USD)</div>
+        </div>
+        <div class="stat-trend neutral">Tháng này</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab active" id="tab-kanban" onclick="switchTab('kanban')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Kanban
+        </button>
+        <button class="tab" id="tab-table" onclick="switchTab('table')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Danh Sách
+        </button>
+        <button class="tab" id="tab-analytics" onclick="switchTab('analytics')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Thống Kê
+        </button>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <select class="filter-select" id="filter-type">
+          <option value="">Tất cả loại</option>
+          <option value="Blog Post">Blog Post</option>
+          <option value="LinkedIn Post">LinkedIn</option>
+          <option value="YouTube Script">YouTube</option>
+          <option value="Social Caption">Social</option>
+          <option value="Email Newsletter">Email</option>
+          <option value="Product Description">Product</option>
+        </select>
+        <select class="filter-select" id="filter-status">
+          <option value="">Tất cả status</option>
+          <option value="Pending">Pending</option>
+          <option value="Generating">Generating</option>
+          <option value="Draft Ready">Draft Ready</option>
+          <option value="In Review">In Review</option>
+          <option value="Approved">Approved</option>
+          <option value="Published">Published</option>
+          <option value="Archived">Archived</option>
+        </select>
+        <input class="filter-search" id="filter-search" type="text" placeholder="🔍 Tìm kiếm topic...">
+      </div>
+    </div>
+
+    <!-- KANBAN VIEW -->
+    <section class="tab-content active" id="view-kanban">
+      <div class="kanban-board" id="kanban-board">
+        <!-- Generated by JS -->
+      </div>
+    </section>
+
+    <!-- TABLE VIEW -->
+    <section class="tab-content" id="view-table">
+      <div class="table-wrapper">
+        <table class="content-table" id="content-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ngày</th>
+              <th>Topic</th>
+              <th>Loại</th>
+              <th>Model</th>
+              <th>Status</th>
+              <th>Tokens</th>
+              <th>Chi phí</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Generated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ANALYTICS VIEW -->
+    <section class="tab-content" id="view-analytics">
+      <div class="analytics-grid">
+        <!-- Status Distribution -->
+        <div class="chart-card">
+          <h3 class="chart-title">Phân Bổ Status</h3>
+          <div class="bar-chart" id="chart-status"></div>
+        </div>
+
+        <!-- Content Type Distribution -->
+        <div class="chart-card">
+          <h3 class="chart-title">Phân Bổ Loại Content</h3>
+          <div class="donut-chart-wrapper">
+            <canvas id="chart-types" width="200" height="200"></canvas>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+        </div>
+
+        <!-- Cost by Model -->
+        <div class="chart-card chart-wide">
+          <h3 class="chart-title">Chi Phí Theo Thời Gian (USD)</h3>
+          <div class="line-chart-wrapper">
+            <canvas id="chart-cost" width="600" height="150"></canvas>
+          </div>
+        </div>
+
+        <!-- Productivity -->
+        <div class="chart-card">
+          <h3 class="chart-title">Năng Suất Sản Xuất</h3>
+          <div class="productivity-stats" id="productivity-stats"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Activity Sidebar -->
+  <aside class="activity-sidebar" id="activity-sidebar">
+    <div class="sidebar-header">
+      <h3>Hoạt Động Gần Đây</h3>
+      <button class="btn-icon" onclick="toggleSidebar()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="activity-feed" id="activity-feed">
+      <!-- Generated by JS -->
+    </div>
+  </aside>
+
+  <!-- Add Content Modal -->
+  <div class="modal-overlay" id="modal-add" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>➕ Thêm Content Mới</h2>
+        <button class="btn-icon" onclick="closeModal()">✕</button>
+      </div>
+      <form class="modal-form" id="add-content-form">
+        <div class="form-group">
+          <label for="input-topic">Chủ đề *</label>
+          <input type="text" id="input-topic" placeholder="VD: Cách học tiếng Anh hiệu quả" required>
+        </div>
+        <div class="form-group">
+          <label for="input-keywords">Từ khóa SEO</label>
+          <input type="text" id="input-keywords" placeholder="học tiếng Anh, phương pháp học...">
+        </div>
+        <div class="form-group">
+          <label for="input-type">Loại content</label>
+          <select id="input-type">
+            <option value="blog">Blog Post</option>
+            <option value="linkedin">LinkedIn Post</option>
+            <option value="youtube">YouTube Script</option>
+            <option value="caption">Social Caption</option>
+            <option value="email">Email Newsletter</option>
+            <option value="product">Product Description</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="input-model">AI Model</label>
+          <select id="input-model">
+            <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+            <option value="openai/gpt-4o">GPT-4o</option>
+            <option value="openai/gpt-4o-mini">GPT-4o Mini (tiết kiệm)</option>
+            <option value="google/gemini-pro-1.5">Gemini Pro 1.5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="input-editor">Assign cho Editor</label>
+          <input type="text" id="input-editor" placeholder="Tên editor...">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Hủy</button>
+          <button type="submit" class="btn-primary" id="btn-submit-content">
+            <span class="btn-text">🚀 Tạo & Generate</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

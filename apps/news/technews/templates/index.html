@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Brief</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    // In-head script to prevent theme flash
+    (function() {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light") {
+        document.documentElement.classList.add("light-mode");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Thu gọn/Mở rộng Sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <span class="sidebar-title">Tech Brief Menu</span>
+      </div>
+      
+      <div class="sidebar-content">
+        <!-- Search & Filter Controls -->
+        <div class="sidebar-section">
+          <h3>Bộ lọc tin tức</h3>
+          <form method="get" action="{{ url_for('index') }}" id="filter-form">
+            <div class="input-group">
+              <label for="search-q">Từ khóa tìm kiếm</label>
+              <input type="search" id="search-q" name="q" value="{{ query }}" placeholder="Tìm tiêu đề, mô tả...">
+            </div>
+            
+            <div class="input-group">
+              <label for="source-select">Nguồn tin</label>
+              <select id="source-select" name="source" onchange="submitFilters()">
+                <option value="">Tất cả nguồn</option>
+                {% for item in sources %}
+                  <option value="{{ item['source'] }}" {% if selected_source == item['source'] %}selected{% endif %}>
+                    {{ item['source'] }} ({{ item['count'] }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Quality filters -->
+            <div class="quality-filters">
+              <label class="checkbox-container">
+                <input type="checkbox" name="no_image" value="1" {% if no_image %}checked{% endif %} onchange="submitFilters()">
+                Lọc bỏ tin không có ảnh
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="unverified" value="1" {% if unverified %}checked{% endif %} onchange="submitFilters()">
+                Lọc bỏ tin chưa kiểm chứng
+              </label>
+            </div>
+            
+            <div style="margin-top: 15px;">
+              <button type="submit" style="width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text);">Tìm kiếm</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Highlights block -->
+        <div class="sidebar-section">
+          <h3>Tin nổi bật trong ngày</h3>
+          <div class="highlights-list">
+            {% if highlights %}
+              {% for h in highlights %}
+                <div class="highlight-item">
+                  <h4><a href="{{ h['url'] }}" target="_blank" rel="noopener noreferrer">{{ h['title'] }}</a></h4>
+                  <div class="highlight-meta">
+                    {{ h['source'] }} 
+                    {% if h['relevance_score'] %}
+                      · Điểm: {{ h['relevance_score'] }}/5
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p style="font-size: 12px; color: var(--muted); margin: 0;">Chưa có tin nổi bật.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL NEWS HUB</p>
+          <h1>Tech Brief</h1>
+        </div>
+        
+        <div class="header-controls">
+          <!-- Light/Dark Mode Switcher -->
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối">
+            <svg id="theme-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Default: Sun representation -->
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <div class="run-status {% if last_run and last_run['status'] == 'success' %}is-good{% endif %}">
+            <span class="status-dot"></span>
+            {% if last_run %}
+              Lần chạy #{{ last_run['id'] }} · {{ last_run['status'] }}
+            {% else %}
+              Chưa chạy crawler
+            {% endif %}
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="control-panel">
+          <div class="metric">
+            <strong>{{ total }}</strong>
+            <span>bài phù hợp</span>
+          </div>
+          {% if no_image or unverified or selected_source or query %}
+            <div class="filter-actions">
+              <a href="{{ url_for('index') }}" style="font-size: 13px; color: var(--accent); font-weight: 600;">Xóa bộ lọc ✕</a>
+            </div>
+          {% endif %}
+        </section>
+
+        {% if articles %}
+          <section class="news-grid">
+            {% for article in articles %}
+              <article class="news-card">
+                <a href="{{ article['url'] }}" target="_blank" rel="noopener noreferrer" class="image-frame">
+                  {% if article['image_path'] %}
+                    <img src="{{ url_for('image', filename=article['image_path']) }}" alt="" loading="lazy">
+                  {% else %}
+                    <span class="placeholder">NO IMAGE</span>
+                  {% endif %}
+                </a>
+                <div class="card-body">
+                  <div class="meta">
+                    <span>{{ article['source'] }}</span>
+                    <time>{{ (article['published_at'] or article['fetched_at'])|localtime }}</time>
+                  </div>
+                  <div class="card-content">
+                    <h2><a href="{{ article['url'] }}" target="_blank" rel="noopener noreferrer">{{ article['title'] }}</a></h2>
+                    <p>{{ article['summary'] or 'Nguồn RSS không cung cấp mô tả.' }}</p>
+                  </div>
+                  {% if article['category'] or article['relevance_score'] is not none %}
+                    <div style="margin-top: 10px; display: flex; gap: 8px; font-size: 11px;">
+                      {% if article['category'] %}
+                        <span style="background: var(--line); padding: 2px 6px; border-radius: 4px; color: var(--text);">Tag: {{ article['category'] }}</span>
+                      {% endif %}
+                      {% if article['relevance_score'] is not none %}
+                        <span style="background: var(--line); padding: 2px 6px; border-radius: 4px; color: var(--accent);">Độ liên quan: {{ article['relevance_score'] }}/5</span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </section>
+
+          <nav class="pagination" aria-label="Phân trang">
+            {% if page > 1 %}
+              <a href="{{ url_for('index', page=page-1, source=selected_source, q=query, no_image=1 if no_image else None, unverified=1 if unverified else None) }}">← Trang trước</a>
+            {% else %}<span></span>{% endif %}
+            <span>{{ page }} / {{ pages }}</span>
+            {% if page < pages %}
+              <a href="{{ url_for('index', page=page+1, source=selected_source, q=query, no_image=1 if no_image else None, unverified=1 if unverified else None) }}">Trang sau →</a>
+            {% endif %}
+          </nav>
+        {% else %}
+          <section class="empty-state">
+            <p>Chưa có dữ liệu phù hợp.</p>
+            <code>python -m technews crawl</code>
+          </section>
+        {% endif %}
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Apply initial theme classes on body
+    function initTheme() {
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        updateThemeIcon("light");
+      } else {
+        document.body.classList.remove("light-mode");
+        updateThemeIcon("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      const currentTheme = isLight ? "light" : "dark";
+      localStorage.setItem("theme", currentTheme);
+      updateThemeIcon(currentTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById("theme-icon");
+      if (!icon) return;
+      if (theme === "light") {
+        // Moon representation
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        // Sun representation
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("collapsed");
+      localStorage.setItem("sidebar-collapsed", sidebar.classList.contains("collapsed") ? "1" : "0");
+    }
+
+    function initSidebarState() {
+      const sidebar = document.getElementById("sidebar");
+      const isCollapsed = localStorage.getItem("sidebar-collapsed") === "1";
+      if (isCollapsed && window.innerWidth > 768) {
+        sidebar.classList.add("collapsed");
+      }
+    }
+
+    function submitFilters() {
+      document.getElementById("filter-form").submit();
+    }
+
+    // Run setup
+    initTheme();
+    initSidebarState();
+  </script>
+</body>
+</html>

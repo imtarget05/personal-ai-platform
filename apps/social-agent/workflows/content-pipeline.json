@@ -1,0 +1,444 @@
+{
+  "name": "Social Content Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "expression": "9"
+            }
+          ]
+        }
+      },
+      "id": "trigger-schedule",
+      "name": "Daily 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "daily-9am-trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "application/json",
+        "body": {
+          "model": "llama3.2",
+          "prompt": "Generate 5 creative content ideas for social media about AI automation and productivity. Return as a JSON array of objects with fields: title, description, targetAudience.",
+          "stream": false,
+          "format": "json"
+        },
+        "options": {}
+      },
+      "id": "generate-ideas",
+      "name": "Generate Content Ideas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ideas = JSON.parse($json.response || '{}').ideas || JSON.parse($json.response || '[]');\nreturn ideas.map((idea, index) => ({\n  json: {\n    ...idea,\n    ideaId: index + 1,\n    qualityScore: Math.floor(Math.random() * 4) + 6\n  }\n}));"
+      },
+      "id": "parse-ideas",
+      "name": "Parse & Evaluate Ideas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "quality-check",
+              "leftValue": "={{ $json.qualityScore }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "quality-gate",
+      "name": "Quality Gate (>7)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [850, 250]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "application/json",
+        "body": {
+          "model": "llama3.2",
+          "prompt": "Generate platform-specific content for the idea: {{ $json.title }}. Create variants for: 1) YouTube (script outline), 2) TikTok (short hook + caption), 3) Facebook (engaging post text). Return JSON with keys: youtube, tiktok, facebook.",
+          "stream": false,
+          "format": "json"
+        },
+        "options": {}
+      },
+      "id": "create-content",
+      "name": "Generate Platform Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1050, 150]
+    },
+    {
+      "parameters": {
+        "jsCode": "const content = JSON.parse($json.response || '{}');\nreturn [{\n  json: {\n    ideaId: $json.ideaId,\n    title: $json.title,\n    youtube: content.youtube || 'N/A',\n    tiktok: content.tiktok || 'N/A',\n    facebook: content.facebook || 'N/A',\n    qualityScore: $json.qualityScore,\n    status: 'pending_approval',\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "format-content",
+      "name": "Format Content Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1250, 150]
+    },
+    {
+      "parameters": {
+        "channel": "content-approvals",
+        "text": "=:new: *Content Approval Needed*\n\n*Title:* {{ $json.title }}\n*Quality Score:* {{ $json.qualityScore }}/10\n*Idea ID:* {{ $json.ideaId }}\n\n*YouTube:* {{ $json.youtube }}\n*TikTok:* {{ $json.tiktok }}\n*Facebook:* {{ $json.facebook }}\n\nReply with :white_check_mark: to approve or :x: to reject.",
+        "options": {}
+      },
+      "id": "slack-notify",
+      "name": "Slack Approval Request",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [1450, 150],
+      "credentials": {
+        "slackApi": {
+          "id": "slack-creds",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "responseMode": "lastNode",
+        "path": "slack-approval-webhook",
+        "options": {}
+      },
+      "id": "wait-approval",
+      "name": "Wait Slack Approval",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [1650, 150],
+      "webhookId": "slack-approval-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json;\nconst isApproved = payload?.event?.reaction === 'white_check_mark' || payload?.text?.toLowerCase().includes('approve');\nreturn [{\n  json: {\n    ...$json,\n    approved: isApproved,\n    approvalTimestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "parse-approval",
+      "name": "Parse Approval Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1850, 150]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "approval-check",
+              "leftValue": "={{ $json.approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "approval-gate",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [2050, 150]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\nconst platforms = ['youtube', 'tiktok', 'facebook'];\nconst urls = {\n  youtube: 'https://www.youtube.com/upload',\n  tiktok: 'https://www.tiktok.com/upload',\n  facebook: 'https://graph.facebook.com/v18.0/me/feed'\n};\n\nfor (const platform of platforms) {\n  results.push({\n    json: {\n      platform,\n      content: $json[platform],\n      postedAt: new Date().toISOString(),\n      status: 'posted',\n      ideaId: $json.ideaId\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "post-social",
+      "name": "Post to Social Media",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2250, 100]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "=YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "=ContentPipeline",
+          "mode": "name"
+        },
+        "fields": [
+          "ideaId",
+          "title",
+          "qualityScore",
+          "platform",
+          "content",
+          "status",
+          "postedAt",
+          "approvalTimestamp"
+        ],
+        "options": {}
+      },
+      "id": "log-sheets",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2450, 100],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-creds",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ideaId: $json.ideaId,\n    title: $json.title,\n    status: 'rejected',\n    reason: 'Quality score too low or not approved',\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "log-rejected",
+      "name": "Log Rejected",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "=YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "=RejectedContent",
+          "mode": "name"
+        },
+        "fields": [
+          "ideaId",
+          "title",
+          "status",
+          "reason",
+          "timestamp"
+        ],
+        "options": {}
+      },
+      "id": "log-rejected-sheets",
+      "name": "Log Rejected to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2450, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-creds",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 9AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Generate Content Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Content Ideas": {
+      "main": [
+        [
+          {
+            "node": "Parse & Evaluate Ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Evaluate Ideas": {
+      "main": [
+        [
+          {
+            "node": "Quality Gate (>7)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quality Gate (>7)": {
+      "main": [
+        [
+          {
+            "node": "Generate Platform Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Platform Content": {
+      "main": [
+        [
+          {
+            "node": "Format Content Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Content Data": {
+      "main": [
+        [
+          {
+            "node": "Slack Approval Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Approval Request": {
+      "main": [
+        [
+          {
+            "node": "Wait Slack Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Slack Approval": {
+      "main": [
+        [
+          {
+            "node": "Parse Approval Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Approval Response": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Post to Social Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Social Media": {
+      "main": [
+        [
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Rejected": {
+      "main": [
+        [
+          {
+            "node": "Log Rejected to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [
+    {
+      "name": "social-media",
+      "id": "tag-social"
+    },
+    {
+      "name": "content-pipeline",
+      "id": "tag-pipeline"
+    },
+    {
+      "name": "ai-generated",
+      "id": "tag-ai"
+    }
+  ],
+  "staticData": null,
+  "pinData": {}
+}

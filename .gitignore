@@ -1,0 +1,41 @@
+# Global
+.env
+.env.local
+*.log
+*.pyc
+__pycache__/
+.DS_Store
+node_modules/
+dist/
+build/
+.vscode/
+.idea/
+
+# Docker
+.docker/
+
+# Data volumes
+data/
+qdrant_storage/
+postgres_data/
+redis_data/
+
+# Python
+*.egg-info/
+.venv/
+venv/
+*.py[cod]
+*$py.class
+
+# Node
+.next/
+out/
+coverage/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+Thumbs.db

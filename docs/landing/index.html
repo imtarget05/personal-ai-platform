@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Personal AI Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 3rem; }
+        h1 { font-size: 3rem; margin-bottom: 0.5rem; background: linear-gradient(90deg, #00d4ff, #7b2cbf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #888; font-size: 1.1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .card:hover { transform: translateY(-5px); border-color: rgba(0,212,255,0.5); box-shadow: 0 10px 30px rgba(0,212,255,0.1); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .icon { font-size: 2rem; }
+        .card h2 { font-size: 1.3rem; color: #00d4ff; }
+        .card p { color: #aaa; font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; }
+        .meta { display: flex; gap: 1rem; font-size: 0.8rem; color: #666; margin-bottom: 1rem; }
+        .meta span { background: rgba(255,255,255,0.05); padding: 0.2rem 0.6rem; border-radius: 4px; }
+        .links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .links a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0,212,255,0.1);
+            color: #00d4ff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .links a:hover { background: rgba(0,212,255,0.2); }
+        .status { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.5rem; }
+        .status.up { background: #00ff88; box-shadow: 0 0 8px #00ff88; }
+        .status.down { background: #ff4444; }
+        footer { text-align: center; margin-top: 3rem; color: #666; font-size: 0.9rem; }
+        .health-check { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Personal AI Platform</h1>
+            <p class="subtitle">Monorepo tổng hợp toàn bộ dự án AI Agent cá nhân</p>
+        </header>
+
+        <div class="grid">
+            <!-- AIOps -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🛡️</span>
+                    <h2>AIOps Platform</h2>
+                </div>
+                <p>Multi-agent incident response: anomaly detection, RCA, report generation, và human approval workflows.</p>
+                <div class="meta">
+                    <span>FastAPI</span>
+                    <span>LangGraph</span>
+                    <span>Port 8000</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:8000/docs" target="_blank">📖 API Docs</a>
+                    <a href="http://localhost:8000" target="_blank">🚀 Gateway</a>
+                </div>
+            </div>
+
+            <!-- Knowledge OS -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🧠</span>
+                    <h2>Knowledge OS</h2>
+                </div>
+                <p>Self-correcting RAG với Hybrid Search (Dense + Sparse). MCP server cho codebase introspection.</p>
+                <div class="meta">
+                    <span>FastAPI</span>
+                    <span>Next.js</span>
+                    <span>Port 8001/3001</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:3001" target="_blank">🌐 UI</a>
+                    <a href="http://localhost:8001" target="_blank">🔌 API</a>
+                </div>
+            </div>
+
+            <!-- Content Suite -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">✍️</span>
+                    <h2>Content Suite</h2>
+                </div>
+                <p>Tự động sản xuất content (blog, social, email) + SOP generator từ mô tả thô.</p>
+                <div class="meta">
+                    <span>Node.js</span>
+                    <span>Next.js</span>
+                    <span>Port 3002</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:3002" target="_blank">🌐 SOP Generator</a>
+                    <a href="#" onclick="alert('Run: cd apps/content-suite/content-workflow && npm run dashboard')">📊 Dashboard</a>
+                </div>
+            </div>
+
+            <!-- Repo Assistant -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📦</span>
+                    <h2>Repo Assistant</h2>
+                </div>
+                <p>Phân tích GitHub repositories với Hybrid RAG + self-correction loop.</p>
+                <div class="meta">
+                    <span>FastAPI</span>
+                    <span>LangGraph</span>
+                    <span>Port 8002</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:8002" target="_blank">🌐 Dashboard</a>
+                    <a href="http://localhost:8002/docs" target="_blank">📖 API</a>
+                </div>
+            </div>
+
+            <!-- Reach -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🌐</span>
+                    <h2>Reach</h2>
+                </div>
+                <p>Internet capability layer: web, Twitter, YouTube, Reddit, Bilibili, GitHub...</p>
+                <div class="meta">
+                    <span>Python</span>
+                    <span>MCP</span>
+                    <span>CLI</span>
+                </div>
+                <div class="links">
+                    <a href="#" onclick="alert('CLI tool: agent-reach doctor')">🔍 Doctor</a>
+                    <a href="https://github.com/Panniantong/Agent-Reach" target="_blank">📖 GitHub</a>
+                </div>
+            </div>
+
+            <!-- News -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">📰</span>
+                    <h2>News Crawler</h2>
+                </div>
+                <p>Crawl và phân tích tech news tự động. Theo dõi xu hướng công nghệ real-time.</p>
+                <div class="meta">
+                    <span>Python</span>
+                    <span>Port 8003</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:8003" target="_blank">🌐 API</a>
+                    <a href="#" onclick="alert('Run: cd apps/news && python main.py')">▶️ Run</a>
+                </div>
+            </div>
+
+            <!-- n8n -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">⚙️</span>
+                    <h2>n8n Orchestrator</h2>
+                </div>
+                <p>Workflow automation engine. Tích hợp với tất cả services qua webhooks.</p>
+                <div class="meta">
+                    <span>n8n</span>
+                    <span>Port 5678</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:5678" target="_blank">🌐 Editor</a>
+                </div>
+            </div>
+
+            <!-- Infrastructure -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="icon">🗄️</span>
+                    <h2>Infrastructure</h2>
+                </div>
+                <p>Shared services: Redis, Qdrant, PostgreSQL. Dùng chung cho tất cả apps.</p>
+                <div class="meta">
+                    <span>Redis 6379</span>
+                    <span>Qdrant 6333</span>
+                    <span>Postgres 5432</span>
+                </div>
+                <div class="links">
+                    <a href="http://localhost:6333/dashboard" target="_blank">🔍 Qdrant</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>👤 <strong>Mai Nguyễn Bỉnh Tấn</strong> — Chuyên viên Tối ưu hóa & Tự động hóa Quy trình</p>
+            <p style="margin-top: 0.5rem; color: #444;">Built with ❤️ for personal AI automation</p>
+        </footer>
+    </div>
+</body>
+</html>

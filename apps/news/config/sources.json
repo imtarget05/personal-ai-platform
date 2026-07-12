@@ -1,0 +1,78 @@
+{
+  "db_path": "data/news.db",
+  "image_dir": "data/images",
+  "request_timeout_seconds": 20,
+  "max_image_bytes": 8388608,
+  "timezone": "Asia/Ho_Chi_Minh",
+  "user_agent": "LocalTechNewsReader/1.0 (+personal-use RSS reader)",
+  "ollama_enabled": true,
+  "ollama_url": "http://localhost:11434",
+  "ollama_model": "qwen2.5:1.5b",
+  "langfuse_enabled": false,
+  "langfuse_public_key": "",
+  "langfuse_secret_key": "",
+  "langfuse_host": "https://cloud.langfuse.com",
+  "ragas_enabled": false,
+  "sources": [
+    {
+      "name": "VnExpress Khoa Hoc Cong Nghe",
+      "feed_url": "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+      "enabled": true,
+      "max_items": 30
+    },
+    {
+      "name": "Tuoi Tre Cong Nghe",
+      "feed_url": "https://tuoitre.vn/rss/cong-nghe.rss",
+      "enabled": true,
+      "max_items": 30
+    },
+    {
+      "name": "VietnamNet Cong Nghe",
+      "feed_url": "https://vietnamnet.vn/cong-nghe.rss",
+      "enabled": true,
+      "max_items": 30
+    },
+    {
+      "name": "GenK",
+      "feed_url": "https://genk.vn/rss/home.rss",
+      "enabled": true,
+      "max_items": 30
+    },
+    {
+      "name": "Dan Tri Cong Nghe",
+      "feed_url": "https://dantri.com.vn/rss/cong-nghe.rss",
+      "enabled": true,
+      "max_items": 30
+    },
+    {
+      "name": "Znews Cong Nghe",
+      "feed_url": "https://znews.vn/rss/cong-nghe.rss",
+      "enabled": true,
+      "max_items": 20
+    },
+    {
+      "name": "VTC Khoa Hoc Cong Nghe",
+      "feed_url": "https://vtcnews.vn/rss/khoa-hoc-cong-nghe.rss",
+      "enabled": true,
+      "max_items": 25
+    },
+    {
+      "name": "TechCrunch",
+      "feed_url": "https://techcrunch.com/feed/",
+      "enabled": true,
+      "max_items": 20
+    },
+    {
+      "name": "Ars Technica",
+      "feed_url": "https://feeds.arstechnica.com/arstechnica/index",
+      "enabled": true,
+      "max_items": 20
+    },
+    {
+      "name": "The Verge",
+      "feed_url": "https://www.theverge.com/rss/index.xml",
+      "enabled": true,
+      "max_items": 10
+    }
+  ]
+}

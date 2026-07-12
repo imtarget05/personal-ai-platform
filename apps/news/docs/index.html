@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Brief - Tin công nghệ tổng hợp</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Prevent theme flash
+    (function() {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light") {
+        document.documentElement.classList.add("light-mode");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Thu gọn/Mở rộng Sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <span class="sidebar-title">Tech Brief Menu</span>
+      </div>
+      
+      <div class="sidebar-content">
+        <!-- Search & Filter Controls -->
+        <div class="sidebar-section">
+          <h3>Bộ lọc tin tức</h3>
+          <form id="filter-form" onsubmit="event.preventDefault(); handleFilterSubmit();">
+            <div class="input-group">
+              <label for="search-input">Từ khóa tìm kiếm</label>
+              <input type="search" id="search-input" placeholder="Tìm tiêu đề, mô tả..." aria-label="Từ khóa">
+            </div>
+            
+            <div class="input-group">
+              <label for="source-select">Nguồn tin</label>
+              <select id="source-select" aria-label="Nguồn tin" onchange="handleFilterChange()">
+                <option value="">Tất cả nguồn</option>
+              </select>
+            </div>
+
+            <!-- Quality filters -->
+            <div class="quality-filters">
+              <label class="checkbox-container">
+                <input type="checkbox" id="filter-no-image" onchange="handleFilterChange()">
+                Lọc bỏ tin không có ảnh
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" id="filter-unverified" onchange="handleFilterChange()">
+                Lọc bỏ tin chưa kiểm chứng
+              </label>
+            </div>
+            
+            <div style="margin-top: 15px;">
+              <button type="submit" style="width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; min-height: 40px; border-radius: 6px;">Tìm kiếm</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Highlights block -->
+        <div class="sidebar-section">
+          <h3>Tin nổi bật trong ngày</h3>
+          <div class="highlights-list" id="highlights-container">
+            <p style="font-size: 12px; color: var(--muted); margin: 0;">Đang tải tin nổi bật...</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PERSONAL NEWS HUB</p>
+          <h1>Tech Brief</h1>
+        </div>
+        
+        <div class="header-controls">
+          <!-- Light/Dark Mode Switcher -->
+          <button class="theme-toggle" onclick="toggleTheme()" aria-label="Đổi giao diện Sáng/Tối">
+            <svg id="theme-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          
+          <div id="run-status" class="run-status">
+            <span class="status-dot"></span>
+            <span id="run-status-text">Đang tải dữ liệu...</span>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="control-panel">
+          <div class="metric">
+            <strong id="article-count">0</strong>
+            <span>bài phù hợp</span>
+          </div>
+          <div id="clear-filters-btn" class="filter-actions" style="display: none;">
+            <a href="#" onclick="clearAllFilters(event)" style="font-size: 13px; color: var(--accent); font-weight: 600;">Xóa bộ lọc ✕</a>
+          </div>
+        </section>
+
+        <div id="loading" style="text-align: center; padding: 100px 0; color: var(--muted);">
+          <p>Đang tải dữ liệu tin tức mới nhất...</p>
+        </div>
+
+        <section id="news-grid" class="news-grid" style="display: none;">
+          <!-- Articles will be rendered here dynamically -->
+        </section>
+
+        <nav id="pagination-nav" class="pagination" aria-label="Phân trang" style="display: none; justify-content: space-between; align-items: center;">
+          <button id="prev-btn" onclick="changePage(-1)" style="min-height: 38px; padding: 0 16px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; cursor: pointer;">← Trang trước</button>
+          <span id="page-info">1 / 1</span>
+          <button id="next-btn" onclick="changePage(1)" style="min-height: 38px; padding: 0 16px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; cursor: pointer;">Trang sau →</button>
+        </nav>
+
+        <section id="empty-state" class="empty-state" style="display: none;">
+          <p>Không tìm thấy tin tức nào phù hợp với bộ lọc hiện tại.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let appData = {
+      articles: [],
+      sources: [],
+      last_run: null
+    };
+    
+    let state = {
+      query: "",
+      source: "",
+      noImage: false,
+      unverified: false,
+      page: 1,
+      perPage: 24
+    };
+
+    // Parse URL params
+    function parseUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      state.query = params.get("q") || "";
+      state.source = params.get("source") || "";
+      state.noImage = params.get("no_image") === "1";
+      state.unverified = params.get("unverified") === "1";
+      state.page = parseInt(params.get("page")) || 1;
+      
+      document.getElementById("search-input").value = state.query;
+      document.getElementById("filter-no-image").checked = state.noImage;
+      document.getElementById("filter-unverified").checked = state.unverified;
+    }
+
+    // Update URL params
+    function updateUrlParams() {
+      const params = new URLSearchParams();
+      if (state.query) params.set("q", state.query);
+      if (state.source) params.set("source", state.source);
+      if (state.noImage) params.set("no_image", "1");
+      if (state.unverified) params.set("unverified", "1");
+      if (state.page > 1) params.set("page", state.page);
+      
+      const newUrl = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
+      window.history.replaceState({}, "", newUrl);
+    }
+
+    // Format local time from ISO string
+    function formatTime(isoString) {
+      if (!isoString) return "Không rõ thời gian";
+      try {
+        const date = new Date(isoString);
+        if (isNaN(date.getTime())) return isoString;
+        return date.toLocaleString('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    // Fetch data.json on load
+    async function init() {
+      parseUrlParams();
+      initTheme();
+      initSidebarState();
+      try {
+        const response = await fetch('data.json');
+        if (!response.ok) throw new Error('Cannot fetch data.json');
+        appData = await response.json();
+        
+        setupSourcesDropdown();
+        setupStatus();
+        renderHighlights();
+        render();
+      } catch (error) {
+        console.error("Error loading data:", error);
+        document.getElementById("loading").innerHTML = `<p style="color: var(--accent);">Không thể tải dữ liệu tin tức. Vui lòng kiểm tra lại file data.json.</p>`;
+      }
+    }
+
+    // Setup sources select element
+    function setupSourcesDropdown() {
+      const select = document.getElementById("source-select");
+      select.innerHTML = '<option value="">Tất cả nguồn</option>';
+      appData.sources.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.source;
+        opt.textContent = `${item.source} (${item.count})`;
+        if (state.source === item.source) {
+          opt.selected = true;
+        }
+        select.appendChild(opt);
+      });
+    }
+
+    // Setup crawl run status top right
+    function setupStatus() {
+      const runStatusEl = document.getElementById("run-status");
+      const runStatusTextEl = document.getElementById("run-status-text");
+      
+      if (appData.last_run) {
+        const lastRun = appData.last_run;
+        if (lastRun.status === 'success') {
+          runStatusEl.classList.add("is-good");
+        }
+        let runTime = lastRun.finished_at ? " · " + formatTime(lastRun.finished_at) : "";
+        runStatusTextEl.textContent = `Lần chạy #${lastRun.id} · ${lastRun.status}${runTime}`;
+      } else {
+        runStatusTextEl.textContent = "Chưa chạy crawler";
+      }
+    }
+
+    // Render Highlights Panel
+    function renderHighlights() {
+      const container = document.getElementById("highlights-container");
+      if (!appData.articles || appData.articles.length === 0) {
+        container.innerHTML = '<p style="font-size: 12px; color: var(--muted); margin: 0;">Chưa có tin nổi bật.</p>';
+        return;
+      }
+      
+      // Sort articles by relevance_score descending, then date
+      const sorted = [...appData.articles].sort((a, b) => {
+        const scoreA = a.relevance_score !== undefined && a.relevance_score !== null ? a.relevance_score : 0;
+        const scoreB = b.relevance_score !== undefined && b.relevance_score !== null ? b.relevance_score : 0;
+        if (scoreB !== scoreA) return scoreB - scoreA;
+        
+        const dateA = new Date(a.published_at || a.fetched_at).getTime();
+        const dateB = new Date(b.published_at || b.fetched_at).getTime();
+        return dateB - dateA;
+      });
+      
+      const topFive = sorted.slice(0, 5);
+      container.innerHTML = "";
+      
+      topFive.forEach(h => {
+        const div = document.createElement("div");
+        div.className = "highlight-item";
+        
+        const h4 = document.createElement("h4");
+        const a = document.createElement("a");
+        a.href = h.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = h.title;
+        h4.appendChild(a);
+        
+        const meta = document.createElement("div");
+        meta.className = "highlight-meta";
+        let scoreText = h.relevance_score !== undefined && h.relevance_score !== null ? ` · Điểm: ${h.relevance_score}/5` : "";
+        meta.textContent = `${h.source}${scoreText}`;
+        
+        div.appendChild(h4);
+        div.appendChild(meta);
+        container.appendChild(div);
+      });
+    }
+
+    // Filter and Render articles
+    function render() {
+      document.getElementById("loading").style.display = "none";
+      
+      // Filter logic
+      let filtered = appData.articles.filter(item => {
+        // 1. Source filter
+        if (state.source && item.source !== state.source) return false;
+        
+        // 2. Query filter
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const titleMatch = item.title && item.title.toLowerCase().includes(q);
+          const summaryMatch = item.summary && item.summary.toLowerCase().includes(q);
+          if (!titleMatch && !summaryMatch) return false;
+        }
+
+        // 3. No image filter
+        if (state.noImage) {
+          if (!item.image_path) return false;
+        }
+
+        // 4. Unverified source / low relevance filter
+        if (state.unverified) {
+          if (item.relevance_score !== undefined && item.relevance_score !== null && item.relevance_score < 3) {
+            return false;
+          }
+        }
+        
+        return true;
+      });
+
+      // Show/hide clear filters button
+      const clearBtn = document.getElementById("clear-filters-btn");
+      if (state.query || state.source || state.noImage || state.unverified) {
+        clearBtn.style.display = "block";
+      } else {
+        clearBtn.style.display = "none";
+      }
+
+      // Update count
+      document.getElementById("article-count").textContent = filtered.length;
+
+      // Pagination
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.perPage));
+      
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+
+      const startIndex = (state.page - 1) * state.perPage;
+      const pageItems = filtered.slice(startIndex, startIndex + state.perPage);
+
+      const grid = document.getElementById("news-grid");
+      const paginationNav = document.getElementById("pagination-nav");
+      const emptyState = document.getElementById("empty-state");
+
+      if (totalItems === 0) {
+        grid.style.display = "none";
+        paginationNav.style.display = "none";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      grid.style.display = "grid";
+      
+      if (totalPages > 1) {
+        paginationNav.style.display = "flex";
+        document.getElementById("prev-btn").disabled = (state.page === 1);
+        document.getElementById("next-btn").disabled = (state.page === totalPages);
+        document.getElementById("page-info").textContent = `${state.page} / ${totalPages}`;
+      } else {
+        paginationNav.style.display = "none";
+      }
+
+      // Render cards
+      grid.innerHTML = "";
+      pageItems.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "news-card";
+
+        const imageFrame = document.createElement("a");
+        imageFrame.href = item.url;
+        imageFrame.target = "_blank";
+        imageFrame.rel = "noopener noreferrer";
+        imageFrame.className = "image-frame";
+
+        if (item.image_path) {
+          const img = document.createElement("img");
+          img.src = `images/${item.image_path}`;
+          img.alt = "";
+          img.loading = "lazy";
+          imageFrame.appendChild(img);
+        } else {
+          const placeholder = document.createElement("span");
+          placeholder.className = "placeholder";
+          placeholder.textContent = "NO IMAGE";
+          imageFrame.appendChild(placeholder);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const sourceSpan = document.createElement("span");
+        sourceSpan.textContent = item.source;
+        const timeEl = document.createElement("time");
+        timeEl.textContent = formatTime(item.published_at || item.fetched_at);
+        meta.appendChild(sourceSpan);
+        meta.appendChild(timeEl);
+
+        const cardContent = document.createElement("div");
+        cardContent.className = "card-content";
+        const h2 = document.createElement("h2");
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.title;
+        h2.appendChild(link);
+        const p = document.createElement("p");
+        p.textContent = item.summary || "Nguồn RSS không cung cấp mô tả.";
+        cardContent.appendChild(h2);
+        cardContent.appendChild(p);
+
+        body.appendChild(meta);
+        body.appendChild(cardContent);
+
+        // Tags & scores badge
+        if (item.category || (item.relevance_score !== undefined && item.relevance_score !== null)) {
+          const badgeDiv = document.createElement("div");
+          badgeDiv.style.marginTop = "10px";
+          badgeDiv.style.display = "flex";
+          badgeDiv.style.gap = "8px";
+          badgeDiv.style.fontSize = "11px";
+
+          if (item.category) {
+            const catSpan = document.createElement("span");
+            catSpan.style.background = "var(--line)";
+            catSpan.style.padding = "2px 6px";
+            catSpan.style.borderRadius = "4px";
+            catSpan.style.color = "var(--text)";
+            catSpan.textContent = `Tag: ${item.category}`;
+            badgeDiv.appendChild(catSpan);
+          }
+          if (item.relevance_score !== undefined && item.relevance_score !== null) {
+            const relSpan = document.createElement("span");
+            relSpan.style.background = "var(--line)";
+            relSpan.style.padding = "2px 6px";
+            relSpan.style.borderRadius = "4px";
+            relSpan.style.color = "var(--accent)";
+            relSpan.textContent = `Độ liên quan: ${item.relevance_score}/5`;
+            badgeDiv.appendChild(relSpan);
+          }
+          body.appendChild(badgeDiv);
+        }
+
+        card.appendChild(imageFrame);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      updateUrlParams();
+    }
+
+    // Handles forms/inputs
+    function handleFilterSubmit() {
+      state.query = document.getElementById("search-input").value.trim();
+      state.page = 1;
+      render();
+    }
+
+    function handleFilterChange() {
+      state.source = document.getElementById("source-select").value;
+      state.noImage = document.getElementById("filter-no-image").checked;
+      state.unverified = document.getElementById("filter-unverified").checked;
+      state.page = 1;
+      render();
+    }
+
+    function clearAllFilters(e) {
+      if (e) e.preventDefault();
+      state.query = "";
+      state.source = "";
+      state.noImage = false;
+      state.unverified = false;
+      state.page = 1;
+      
+      document.getElementById("search-input").value = "";
+      document.getElementById("source-select").value = "";
+      document.getElementById("filter-no-image").checked = false;
+      document.getElementById("filter-unverified").checked = false;
+      
+      render();
+    }
+
+    function changePage(direction) {
+      state.page += direction;
+      render();
+      document.querySelector(".control-panel").scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Real-time keyword filter
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.query = e.target.value.trim();
+      state.page = 1;
+      render();
+    });
+
+    // Theme Management
+    function initTheme() {
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        updateThemeIcon("light");
+      } else {
+        document.body.classList.remove("light-mode");
+        updateThemeIcon("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      const currentTheme = isLight ? "light" : "dark";
+      localStorage.setItem("theme", currentTheme);
+      updateThemeIcon(currentTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById("theme-icon");
+      if (!icon) return;
+      if (theme === "light") {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      }
+    }
+
+    // Sidebar Collapse
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("collapsed");
+      localStorage.setItem("sidebar-collapsed", sidebar.classList.contains("collapsed") ? "1" : "0");
+    }
+
+    function initSidebarState() {
+      const sidebar = document.getElementById("sidebar");
+      const isCollapsed = localStorage.getItem("sidebar-collapsed") === "1";
+      if (isCollapsed && window.innerWidth > 768) {
+        sidebar.classList.add("collapsed");
+      }
+    }
+
+    // Run init
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

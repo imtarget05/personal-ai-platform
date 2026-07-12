@@ -1,0 +1,222 @@
+{
+  "name": "Social Media Automation — Personal AI Platform",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{"field": "hours", "hoursInterval": 6}]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate content based on mode\nconst mode = $input.first().json.mode || 'facebook';\nconst topics = [\n  'AI Agents tự động hóa 2024',\n  'Cách kiếm tiền với AI cá nhân',\n  'Mô hình RAG nâng cao',\n  'Tự động hóa nội dung 24/7',\n  'Local LLM vs Cloud LLM',\n  'Build hệ thống AI cá nhân'\n];\nconst topic = topics[Math.floor(Math.random() * topics.length)];\nreturn [{json: {mode, topic, timestamp: new Date().toISOString()}}];"
+      },
+      "name": "Content Generator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1.1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "model": "={{ $env.OLLAMA_MODEL || 'qwen2.5:14b' }}",
+        "options": {},
+        "prompt": "=Bạn là một social media expert. Viết {{ $json.mode === 'tiktok' ? 'kịch bản video TikTok 60 giây' : $json.mode === 'youtube' ? 'kịch bản video YouTube 5 phút' : 'bài đăng Facebook' }} về chủ đề: {{ $json.topic }}.\n\nYêu cầu:\n- Tiếng Việt\n- Có hook mạnh ở đầu\n- CTA rõ ràng ở cuối\n- {{ $json.mode === 'facebook' ? 'Kèm hashtags' : 'Kèm timestamp cho từng đoạn' }}\n- {{ $json.mode === 'tiktok' ? 'Text overlay cho từng scene' : '' }}\n\nKÈM THEO:\n- QR code ngân hàng: {{ $env.BANK_QR_URL }}\n- Email liên hệ: {{ $env.PERSONAL_EMAIL }}\n- STK: {{ $env.BANK_ACCOUNT }}\n- Ngân hàng: {{ $env.BANK_NAME }}"
+      },
+      "name": "Ollama LLM",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse LLM output into structured content\nconst raw = $input.first().json.response;\nconst mode = $input.first().json.mode;\n\n// Extract sections\nconst lines = raw.split('\\n');\nconst hook = lines.slice(0, 3).join('\\n');\nconst body = lines.slice(3, -5).join('\\n');\nconst cta = lines.slice(-5).join('\\n');\n\n// Add QR and contact info\nconst footer = `\\n---\\n💳 Ủng hộ: ${$env.BANK_NAME}\\n📧 Liên hệ: ${$env.PERSONAL_EMAIL}\\n🏦 STK: ${$env.BANK_ACCOUNT}\\n📱 QR: ${$env.BANK_QR_URL}`;\n\nconst finalContent = mode === 'tiktok' ? \n  `[VIDEO SCRIPT]\\n${hook}\\n\\n${body}\\n\\n${cta}\\n${footer}` :
+  mode === 'youtube' ?
+  `[YOUTUBE SCRIPT]\\n${hook}\\n\\n${body}\\n\\n${cta}\\n${footer}` :
+  `[FACEBOOK POST]\\n${hook}\\n\\n${body}\\n\\n${cta}\\n${footer}`;\n\nreturn [{json: {mode, content: finalContent, raw, topic: $input.first().json.topic}}];"
+      },
+      "name": "Format Content",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1.1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "tiktok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Is TikTok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1050, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "youtube",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "name": "Is YouTube?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1050, 400]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.TIKTOK_API_URL }}",
+        "method": "POST",
+        "body": {
+          "content": "={{ $json.content }}",
+          "title": "={{ $json.topic }}"
+        },
+        "headers": {
+          "Authorization": "Bearer {{ $env.TIKTOK_ACCESS_TOKEN }}"
+        }
+      },
+      "name": "Post TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1250, 150]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.YOUTUBE_API_URL }}",
+        "method": "POST",
+        "body": {
+          "content": "={{ $json.content }}",
+          "title": "={{ $json.topic }}"
+        },
+        "headers": {
+          "Authorization": "Bearer {{ $env.YOUTUBE_ACCESS_TOKEN }}"
+        }
+      },
+      "name": "Post YouTube",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1250, 350]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.FACEBOOK_API_URL }}",
+        "method": "POST",
+        "body": {
+          "content": "={{ $json.content }}",
+          "title": "={{ $json.topic }}"
+        },
+        "headers": {
+          "Authorization": "Bearer {{ $env.FACEBOOK_ACCESS_TOKEN }}"
+        }
+      },
+      "name": "Post Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1250, 550]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.PERSONAL_EMAIL }}",
+        "toEmail": "={{ $env.NOTIFICATION_EMAIL }}",
+        "subject": "=[Social Auto] {{ $json.mode.toUpperCase() }} posted: {{ $json.topic }}",
+        "text": "=Content posted automatically:\n\nPlatform: {{ $json.mode }}\nTopic: {{ $json.topic }}\n\nPreview:\n{{ $json.content.substring(0, 500) }}...\n\n---\nPosted at: {{ new Date().toISOString() }}\nBy: Personal AI Platform",
+        "options": {}
+      },
+      "name": "Notify Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [1450, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "method": "POST",
+        "body": {
+          "text": "=✅ Social Auto: {{ $json.mode.toUpperCase() }} posted\n📌 {{ $json.topic }}\n👤 Người gửi: {{ $env.PERSONAL_NAME }}\n💰 QR: {{ $env.BANK_QR_URL }}\n📧 {{ $env.PERSONAL_EMAIL }}"
+        }
+      },
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1450, 450]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{"node": "Content Generator", "type": "main", "index": 0}]]
+    },
+    "Content Generator": {
+      "main": [[{"node": "Ollama LLM", "type": "main", "index": 0}]]
+    },
+    "Ollama LLM": {
+      "main": [[{"node": "Format Content", "type": "main", "index": 0}]]
+    },
+    "Format Content": {
+      "main": [
+        [{"node": "Is TikTok?", "type": "main", "index": 0}],
+        [{"node": "Is YouTube?", "type": "main", "index": 0}]
+      ]
+    },
+    "Is TikTok?": {
+      "main": [
+        [{"node": "Post TikTok", "type": "main", "index": 0}],
+        [{"node": "Post Facebook", "type": "main", "index": 0}]
+      ]
+    },
+    "Is YouTube?": {
+      "main": [
+        [{"node": "Post YouTube", "type": "main", "index": 0}],
+        [{"node": "Post Facebook", "type": "main", "index": 0}]
+      ]
+    },
+    "Post TikTok": {
+      "main": [[{"node": "Notify Email", "type": "main", "index": 0}]]
+    },
+    "Post YouTube": {
+      "main": [[{"node": "Notify Email", "type": "main", "index": 0}]]
+    },
+    "Post Facebook": {
+      "main": [[{"node": "Notify Slack", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": []
+}

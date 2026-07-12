@@ -1,0 +1,27 @@
+name = "pap-edge-gateway"
+main = "src/index.js"
+compatibility_date = "2024-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Lưu ý: production bindings cần thay đúng ID thật khi deploy.
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+[triggers]
+crons = ["0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pap-db"
+database_id = "your-d1-database-id"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "your-kv-namespace-id"
+
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "pap-storage"
+
+[env.production.workers_dev]
+disable = false

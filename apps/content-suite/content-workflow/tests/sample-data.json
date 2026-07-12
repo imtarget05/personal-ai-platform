@@ -1,0 +1,212 @@
+[
+  {
+    "topic": "Cách học tiếng Anh hiệu quả tại nhà cho người bận rộn",
+    "keywords": "học tiếng Anh, phương pháp học tiếng Anh, tiếng Anh tại nhà",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Top 10 công cụ AI tốt nhất cho marketer năm 2026",
+    "keywords": "AI marketing, công cụ AI, marketing automation",
+    "type": "linkedin",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Review Samsung Galaxy S26 Ultra: Có đáng mua không?",
+    "keywords": "Samsung S26 Ultra, review điện thoại, flagship 2026",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "5 bí quyết viết caption Instagram thu hút hàng nghìn lượt thích",
+    "keywords": "caption Instagram, viết caption hay, Instagram marketing",
+    "type": "caption",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Hướng dẫn đầu tư chứng khoán cho người mới bắt đầu 2026",
+    "keywords": "đầu tư chứng khoán, cổ phiếu, tài chính cá nhân",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Cách tạo landing page có tỷ lệ chuyển đổi cao",
+    "keywords": "landing page, conversion rate, tỷ lệ chuyển đổi",
+    "type": "blog",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Xu hướng marketing kỹ thuật số năm 2026",
+    "keywords": "digital marketing, xu hướng marketing, marketing 2026",
+    "type": "email",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "5 sai lầm phổ biến khi viết CV xin việc khiến bạn bị loại ngay vòng đầu",
+    "keywords": "viết CV, xin việc, CV đẹp",
+    "type": "linkedin",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Cách chụp ảnh đẹp chuyên nghiệp bằng điện thoại Android",
+    "keywords": "chụp ảnh điện thoại, nhiếp ảnh, tips chụp ảnh",
+    "type": "youtube",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Bí quyết làm việc hiệu quả khi Work From Home",
+    "keywords": "work from home, WFH, làm việc tại nhà",
+    "type": "blog",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Hướng dẫn SEO on-page cơ bản cho người mới bắt đầu",
+    "keywords": "SEO on-page, SEO cơ bản, tối ưu SEO",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "Cách viết email marketing có open rate trên 30%",
+    "keywords": "email marketing, open rate, email newsletter",
+    "type": "email",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Review AirPods Pro 3: Trải nghiệm thực tế sau 1 tháng dùng",
+    "keywords": "AirPods Pro 3, tai nghe Apple, review tai nghe",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Chiến lược content marketing B2B hiệu quả trong năm 2026",
+    "keywords": "content marketing B2B, chiến lược content, B2B marketing",
+    "type": "linkedin",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Cách xây dựng personal brand trên LinkedIn từ con số 0",
+    "keywords": "personal brand, LinkedIn, xây dựng thương hiệu cá nhân",
+    "type": "youtube",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "Hướng dẫn setup home studio để quay YouTube chuyên nghiệp",
+    "keywords": "home studio, setup YouTube, quay video tại nhà",
+    "type": "blog",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Top 5 khóa học lập trình online tốt nhất năm 2026",
+    "keywords": "khóa học lập trình, học code, lập trình online",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Cách tối ưu Google My Business cho cửa hàng nhỏ",
+    "keywords": "Google My Business, SEO local, tối ưu GMB",
+    "type": "email",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Bộ sưu tập túi xách handmade da thật – Thủ công Việt Nam",
+    "keywords": "túi xách da thật, handmade, túi xách Việt Nam",
+    "type": "product",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "Cách tạo kênh YouTube từ 0 đến 1000 subscribers trong 90 ngày",
+    "keywords": "tạo kênh YouTube, tăng subscribers, YouTube từ đầu",
+    "type": "youtube",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Hướng dẫn email automation với Mailchimp từng bước",
+    "keywords": "Mailchimp, email automation, email marketing tool",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Top tool thiết kế đồ họa miễn phí tốt nhất cho non-designer",
+    "keywords": "Canva, thiết kế đồ họa, công cụ thiết kế miễn phí",
+    "type": "linkedin",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Chiến lược định giá sản phẩm SaaS: Từ $0 đến $99/tháng",
+    "keywords": "pricing SaaS, chiến lược giá, SaaS pricing",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "Cách build audience trên TikTok cho thương hiệu B2C",
+    "keywords": "TikTok marketing, build audience, TikTok brand",
+    "type": "caption",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Hướng dẫn A/B testing landing page để tăng conversion 50%",
+    "keywords": "A/B testing, landing page, tối ưu conversion",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Review Notion AI: Công cụ viết tốt hay chỉ là hype?",
+    "keywords": "Notion AI, review Notion, công cụ viết AI",
+    "type": "youtube",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  },
+  {
+    "topic": "Cách viết blog post chuẩn SEO từng bước chi tiết",
+    "keywords": "viết blog, SEO blog, blog chuẩn SEO",
+    "type": "blog",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Quang Huy"
+  },
+  {
+    "topic": "Newsletter tuần: 5 insight về AI và tương lai của content creation",
+    "keywords": "AI content, tương lai content, AI newsletter",
+    "type": "email",
+    "model": "openai/gpt-4o-mini",
+    "editor": "Bảo Châu"
+  },
+  {
+    "topic": "Giày sneaker cao cấp handcrafted – Limited Edition 2026",
+    "keywords": "sneaker cao cấp, giày limited, giày thủ công",
+    "type": "product",
+    "model": "anthropic/claude-3.5-sonnet",
+    "editor": "Minh Anh"
+  },
+  {
+    "topic": "Từ marketer đến AI automation specialist: Hành trình 6 tháng của tôi",
+    "keywords": "AI automation, upskill, career development",
+    "type": "linkedin",
+    "model": "openai/gpt-4o",
+    "editor": "Thu Hằng"
+  }
+]

@@ -1,0 +1,164 @@
+{
+  "name": "01 – New Topic Trigger & AI Generate",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "startIndex": 2,
+        "options": { "returnFirstMatch": false }
+      },
+      "name": "Watch Google Sheets",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 4,
+      "position": [240, 300],
+      "id": "node-1",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json['Status'] }}", "operation": "equals", "value2": "Pending" }]
+        }
+      },
+      "name": "Filter: Status = Pending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "id": "node-2"
+    },
+    {
+      "parameters": {
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $vars.OPENROUTER_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "HTTP-Referer", "value": "https://ai-content-workflow.local" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "={{ $json['AI Model'] || 'anthropic/claude-3.5-sonnet' }}"
+            },
+            {
+              "name": "messages",
+              "value": "=[{\"role\":\"user\",\"content\":\"Viết outline chi tiết cho bài {{ $json['Content Type'] }} về '{{ $json['Topic'] }}'. Từ khóa: {{ $json['Keywords'] }}. Format H1/H2/H3. Tiếng Việt.\"}]"
+            },
+            { "name": "max_tokens", "value": 1000 }
+          ]
+        },
+        "options": { "timeout": 60000 }
+      },
+      "name": "OpenRouter: Generate Outline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [680, 200],
+      "id": "node-3"
+    },
+    {
+      "parameters": {
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $vars.OPENROUTER_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "={{ $('Watch Google Sheets').item.json['AI Model'] || 'anthropic/claude-3.5-sonnet' }}"
+            },
+            {
+              "name": "messages",
+              "value": "=[{\"role\":\"user\",\"content\":\"Dựa trên outline sau, viết bài {{ $('Watch Google Sheets').item.json['Content Type'] }} hoàn chỉnh về '{{ $('Watch Google Sheets').item.json['Topic'] }}'. Outline:\\n{{ $json.choices[0].message.content }}\\n\\nViết tiếng Việt, chuẩn SEO, tự nhiên.\"}]"
+            },
+            { "name": "max_tokens", "value": 3500 }
+          ]
+        },
+        "options": { "timeout": 120000 }
+      },
+      "name": "OpenRouter: Generate Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [900, 200],
+      "id": "node-4"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "dataMode": "autoMapInputData",
+        "options": { "cellFormat": "USER_ENTERED" },
+        "dataToSend": {
+          "values": [
+            { "column": "Status", "value": "Draft Ready" },
+            { "column": "Tokens Used", "value": "={{ $json.usage.total_tokens }}" },
+            { "column": "Cost (USD)", "value": "={{ ($json.usage.prompt_tokens * 0.000003 + $json.usage.completion_tokens * 0.000015).toFixed(6) }}" }
+          ]
+        }
+      },
+      "name": "Sheets: Update Status → Draft Ready",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1120, 200],
+      "id": "node-5",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "dataToSend": {
+          "values": [{ "column": "Status", "value": "Error" }]
+        }
+      },
+      "name": "Sheets: Update Status → Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [680, 420],
+      "id": "node-6",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    }
+  ],
+  "connections": {
+    "Watch Google Sheets": {
+      "main": [[{ "node": "Filter: Status = Pending", "type": "main", "index": 0 }]]
+    },
+    "Filter: Status = Pending": {
+      "main": [
+        [{ "node": "OpenRouter: Generate Outline", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "OpenRouter: Generate Outline": {
+      "main": [[{ "node": "OpenRouter: Generate Draft", "type": "main", "index": 0 }]],
+      "error": [[{ "node": "Sheets: Update Status → Error", "type": "main", "index": 0 }]]
+    },
+    "OpenRouter: Generate Draft": {
+      "main": [[{ "node": "Sheets: Update Status → Draft Ready", "type": "main", "index": 0 }]],
+      "error": [[{ "node": "Sheets: Update Status → Error", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "saveManualExecutions": true, "callerPolicy": "workflowsFromSameOwner" },
+  "staticData": null,
+  "meta": {
+    "description": "Workflow 1: Khi có topic mới (Status=Pending) → Generate outline + draft qua OpenRouter API → Update status về Draft Ready",
+    "version": "1.0",
+    "tags": ["content", "ai", "openrouter"]
+  }
+}

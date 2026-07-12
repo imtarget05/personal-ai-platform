@@ -1,0 +1,92 @@
+{
+  "name": "03 – Archive Approved Content to Notion",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] },
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "startIndex": 2
+      },
+      "name": "Watch Sheets: Approved",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 4,
+      "position": [240, 300],
+      "id": "node-1",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json['Status'] }}", "operation": "equals", "value2": "Approved" }]
+        }
+      },
+      "name": "Filter: Status = Approved",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "id": "node-2"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": "={{ $vars.NOTION_DATABASE_ID }}",
+        "title": "={{ $json['Topic'] }}",
+        "propertiesUi": {
+          "propertyValues": [
+            { "key": "ID", "type": "rich_text", "textValue": "={{ $json['ID'] }}" },
+            { "key": "Loại Content", "type": "select", "selectValue": "={{ $json['Content Type'] }}" },
+            { "key": "Từ Khóa", "type": "rich_text", "textValue": "={{ $json['Keywords'] }}" },
+            { "key": "AI Model", "type": "select", "selectValue": "={{ $json['AI Model'] }}" },
+            { "key": "Status", "type": "select", "selectValue": "Archived" },
+            { "key": "Tokens Dùng", "type": "number", "numberValue": "={{ parseInt($json['Tokens Used']) || 0 }}" },
+            { "key": "Chi Phí (USD)", "type": "number", "numberValue": "={{ parseFloat($json['Cost (USD)']) || 0 }}" },
+            { "key": "Ngày Tạo", "type": "date", "dateValue": "={{ new Date().toISOString().split('T')[0] }}" },
+            { "key": "Google Sheets", "type": "url", "urlValue": "=https://docs.google.com/spreadsheets/d/{{ $vars.GOOGLE_SHEETS_ID }}" },
+            { "key": "URL Publish", "type": "url", "urlValue": "={{ $json['Published URL'] }}" }
+          ]
+        }
+      },
+      "name": "Notion: Create Page",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.1,
+      "position": [680, 300],
+      "id": "node-3",
+      "credentials": { "notionApi": { "id": "notion-creds", "name": "Notion" } }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": "={{ $vars.GOOGLE_SHEETS_ID }}",
+        "range": "Pipeline!A:N",
+        "keyRow": 1,
+        "dataToSend": {
+          "values": [{ "column": "Status", "value": "Archived" }]
+        }
+      },
+      "name": "Sheets: Update → Archived",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [900, 300],
+      "id": "node-4",
+      "credentials": { "googleSheetsOAuth2Api": { "id": "google-creds", "name": "Google Sheets" } }
+    }
+  ],
+  "connections": {
+    "Watch Sheets: Approved": {
+      "main": [[{ "node": "Filter: Status = Approved", "type": "main", "index": 0 }]]
+    },
+    "Filter: Status = Approved": {
+      "main": [[{ "node": "Notion: Create Page", "type": "main", "index": 0 }], []]
+    },
+    "Notion: Create Page": {
+      "main": [[{ "node": "Sheets: Update → Archived", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "description": "Workflow 3: Khi content được Approved → Tạo page trong Notion database → Update status về Archived",
+    "version": "1.0"
+  }
+}

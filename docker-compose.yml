@@ -1,0 +1,388 @@
+version: '3.8'
+
+# Profiles:
+#   core        — db, cache, vector, gateway, chat-ui
+#   ai          — ollama + llm-router
+#   messaging   — kafka/zookeeper/rabbitmq
+#   n8n         — n8n workflow
+#   monitoring  — prometheus/grafana/langfuse
+#   knowledge-os
+#   frontend
+#   apps        — news, hermes, harness, repo-assistant, n8n-orchestrator
+
+x-common: &common
+  restart: unless-stopped
+  networks:
+    - personal-ai-network
+
+services:
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    profiles: [core]
+
+  qdrant:
+    <<: *common
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    profiles: [core]
+
+  postgres:
+    <<: *common
+    image: postgres:16-alpine
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pap}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pap_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-pap_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pap} -d ${POSTGRES_DB:-pap_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    profiles: [core]
+
+  ollama:
+    <<: *common
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-2}
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-2}
+      OLLAMA_KEEP_ALIVE: 24h
+      OLLAMA_FLASH_ATTENTION: 1
+      OLLAMA_GPU_LAYERS: ${OLLAMA_GPU_LAYERS:-0}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    profiles: [ai]
+
+  llm-router:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-router
+    ports:
+      - "8010:8010"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+      HF_INFERENCE_URL: https://api-inference.huggingface.co/models
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_BASE_URL: https://openrouter.ai/api/v1
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-3.5-sonnet}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./apps/ollama-bridge:/app/apps/ollama-bridge:ro
+    command: uvicorn apps.ollama-bridge.llm_router:create_app --factory --host 0.0.0.0 --port 8010
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    profiles: [ai]
+
+  aiops-gateway:
+    <<: *common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aiops-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      KAFKA_BROKERS: ${KAFKA_BROKERS:-kafka:29092}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    volumes:
+      - ./agents:/app/agents:ro
+      - ./apps/ollama-bridge:/app/apps/ollama-bridge:ro
+      - ./lanes:/app/lanes:ro
+      - ./orchestration:/app/orchestration:ro
+      - ./packages/shared-python:/app/packages/shared-python:ro
+      - ./integration:/app/integration:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    profiles: [core]
+
+  zookeeper:
+    <<: *common
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    profiles: [messaging]
+
+  kafka:
+    <<: *common
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    depends_on:
+      - zookeeper
+    profiles: [messaging]
+
+  rabbitmq:
+    <<: *common
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-user}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-password}
+    profiles: [messaging]
+
+  n8n:
+    <<: *common
+    image: n8nio/n8n:latest
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_BASIC_AUTH_ACTIVE: true
+      N8N_BASIC_AUTH_USER: ${N8N_USER:-admin}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_PASSWORD:-admin}
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://localhost:5678/}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    profiles: [n8n]
+
+  langfuse-db:
+    <<: *common
+    image: postgres:16-alpine
+    container_name: langfuse-db
+    environment:
+      POSTGRES_USER: ${LANGFUSE_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-postgrespassword}
+      POSTGRES_DB: ${LANGFUSE_DB:-langfuse}
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    profiles: [monitoring]
+
+  langfuse:
+    <<: *common
+    image: langfuse/langfuse:2
+    container_name: langfuse
+    depends_on:
+      - langfuse-db
+    ports:
+      - "3001:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${LANGFUSE_DB_USER:-postgres}:${LANGFUSE_DB_PASSWORD:-postgrespassword}@langfuse-db:5432/${LANGFUSE_DB:-langfuse}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-dev-secret-key-with-32-characters-long}
+      SALT: ${SALT:-dev-salt-with-32-characters-long}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3001}
+      TELEMETRY_ENABLED: false
+    profiles: [monitoring]
+
+  prometheus:
+    <<: *common
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    profiles: [monitoring]
+
+  grafana:
+    <<: *common
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./infra/grafana:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    profiles: [monitoring]
+
+  knowledge-os-backend:
+    <<: *common
+    build:
+      context: ./apps/knowledge-os/backend
+      dockerfile: Dockerfile
+    container_name: knowledge-os-backend
+    ports:
+      - "8001:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+    depends_on:
+      - postgres
+      - qdrant
+    profiles: [knowledge-os]
+
+  chat-ui:
+    <<: *common
+    image: nginx:alpine
+    container_name: chat-ui
+    ports:
+      - "3000:80"
+    volumes:
+      - ./apps/chat-ui/public:/usr/share/nginx/html:ro
+    profiles: [frontend]
+
+  news-crawler:
+    <<: *common
+    build:
+      context: ./apps/news
+      dockerfile: Dockerfile
+    container_name: news-crawler
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    profiles: [apps]
+
+  hermes:
+    <<: *common
+    build:
+      context: ./apps/hermes
+      dockerfile: Dockerfile
+    container_name: hermes
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+    profiles: [apps]
+
+  harness:
+    <<: *common
+    build:
+      context: ./apps/harness
+      dockerfile: Dockerfile
+    container_name: harness
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    profiles: [apps]
+
+  repo-assistant:
+    <<: *common
+    build:
+      context: ./apps/repo-assistant
+      dockerfile: Dockerfile
+    container_name: repo-assistant
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+    depends_on:
+      - postgres
+    profiles: [apps]
+
+  n8n-orchestrator:
+    <<: *common
+    build:
+      context: ./apps/n8n-orchestrator
+      dockerfile: Dockerfile
+    container_name: n8n-orchestrator
+    ports:
+      - "8020:8020"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-pap}:${POSTGRES_PASSWORD:-pap_secret}@postgres:5432/${POSTGRES_DB:-pap_db}
+      N8N_URL: http://n8n:5678
+    depends_on:
+      - postgres
+      - n8n:
+          condition: service_started
+    profiles: [apps]
+
+networks:
+  personal-ai-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  qdrant_data:
+  postgres_data:
+  n8n_data:
+  langfuse_db_data:
+  prometheus_data:
+  grafana_data:

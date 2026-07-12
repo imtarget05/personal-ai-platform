@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Personal AI</title>
+  <style>
+    :root {
+      --bg: #f7f7f5; --panel: #fff; --panel-soft: #f1f1ee; --text: #20211f;
+      --muted: #73746f; --line: #e5e5e0; --accent: #171816; --green: #10a37f;
+      --shadow: 0 14px 44px rgba(31, 32, 29, .09); --sidebar: 272px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, textarea, input { font: inherit; }
+    button { color: inherit; }
+    .icon { width: 19px; height: 19px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .app { height: 100dvh; display: grid; grid-template-columns: var(--sidebar) 1fr; }
+    .sidebar { min-width: 0; background: #efefec; padding: 12px; display: flex; flex-direction: column; border-right: 1px solid rgba(0,0,0,.03); transition: width .24s, transform .24s; }
+    .brand-row { height: 42px; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .brand { flex: 1; display: flex; align-items: center; gap: 10px; padding: 7px 8px; font-weight: 650; }
+    .logo { width: 28px; height: 28px; display: grid; place-items: center; color: #fff; background: #1f201e; border-radius: 9px; font-size: 13px; }
+    .icon-btn, .nav-btn, .menu-item { border: 0; background: transparent; cursor: pointer; }
+    .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; }
+    .icon-btn:hover, .nav-btn:hover, .menu-item:hover { background: rgba(0,0,0,.055); }
+    .new-chat { width: 100%; border: 0; background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.04); border-radius: 11px; padding: 10px 11px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 560; }
+    .new-chat .shortcut { margin-left: auto; color: #999; font-size: 12px; }
+    .section-label { margin: 20px 8px 7px; color: #92938e; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+    .history { overflow-y: auto; min-height: 0; scrollbar-width: thin; }
+    .history-item { width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: transparent; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: #494a46; }
+    .sidebar-spacer { flex: 1; }
+    .account { display: flex; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 11px; cursor: pointer; }
+    .account:hover { background: rgba(0,0,0,.055); }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(140deg,#dbd8cd,#aaa89f); color: white; font-weight: 700; }
+    .account-copy { min-width: 0; flex: 1; }
+    .account-copy strong, .account-copy span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .account-copy span { font-size: 11px; color: var(--muted); }
+    .workspace { min-width: 0; position: relative; display: flex; flex-direction: column; background: var(--panel); }
+    .topbar { height: 58px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; z-index: 5; }
+    .mobile-menu { display: none; }
+    .model-button { border: 0; background: transparent; border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 15px; font-weight: 620; }
+    .model-button:hover { background: var(--panel-soft); }
+    .model-button span { color: #858680; font-weight: 500; }
+    .top-spacer { flex: 1; }
+    .status { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; padding: 7px 9px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #c59a3b; }
+    .dot.online { background: var(--green); }
+    .dot.offline { background: #df554d; }
+    .share { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 7px 11px; cursor: pointer; }
+    .chat-shell { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .messages { flex: 1; overflow-y: auto; padding: 26px max(24px, calc((100% - 760px)/2)) 170px; scroll-behavior: smooth; }
+    .welcome { min-height: calc(100dvh - 250px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: 3vh; }
+    .welcome-mark { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; margin-bottom: 18px; background: #20211f; color: white; font-weight: 700; font-size: 19px; box-shadow: 0 8px 24px rgba(0,0,0,.13); }
+    .welcome h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.035em; font-weight: 660; }
+    .welcome p { max-width: 480px; margin: 9px 0 24px; color: var(--muted); font-size: 15px; }
+    .suggestions { width: min(100%, 650px); display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .suggestion { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 13px; padding: 12px 14px; cursor: pointer; transition: border .2s, background .2s; }
+    .suggestion:hover { border-color: #cbccc6; background: #fafaf8; }
+    .suggestion strong { display: block; font-size: 13px; }
+    .suggestion span { color: var(--muted); font-size: 12px; }
+    .message { max-width: 760px; margin: 0 auto 28px; display: flex; gap: 14px; animation: rise .2s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+    .message.user { justify-content: flex-end; }
+    .bubble { min-width: 0; max-width: 82%; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .user .bubble { background: #f0f0ed; border-radius: 18px; padding: 10px 15px; }
+    .ai-avatar { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: #20211f; color: white; font-size: 11px; font-weight: 700; }
+    .assistant-content { flex: 1; min-width: 0; padding-top: 3px; }
+    .message-meta { color: #969792; font-size: 11px; margin-top: 8px; }
+    .thinking { display: flex; gap: 5px; align-items: center; height: 24px; color: var(--muted); }
+    .thinking i { width: 5px; height: 5px; background: #8d8e89; border-radius: 50%; animation: pulse 1.2s infinite; }
+    .thinking i:nth-child(2) { animation-delay: .15s; }.thinking i:nth-child(3) { animation-delay: .3s; }
+    @keyframes pulse { 0%,70%,100%{opacity:.28;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)} }
+    .composer-wrap { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; padding: 16px max(20px, calc((100% - 790px)/2)) max(13px, env(safe-area-inset-bottom)); background: linear-gradient(0deg,#fff 72%,rgba(255,255,255,0)); }
+    .composer { border: 1px solid #deded9; background: var(--panel); border-radius: 22px; padding: 10px 10px 9px 13px; box-shadow: 0 7px 24px rgba(0,0,0,.08); }
+    .attachment-preview { display: none; gap: 8px; padding: 2px 0 9px; overflow-x: auto; }
+    .attachment-preview.active { display: flex; }
+    .attachment-card { position: relative; flex: none; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--panel-soft); }
+    .attachment-card img { width: 100%; height: 100%; object-fit: cover; }
+    .attachment-card button { position: absolute; top: 3px; right: 3px; border: 0; width: 19px; height: 19px; border-radius: 50%; color: white; background: rgba(0,0,0,.7); cursor: pointer; line-height: 18px; }
+    textarea { width: 100%; max-height: 180px; min-height: 29px; resize: none; border: 0; outline: 0; padding: 3px 3px 0; color: var(--text); background: transparent; font-size: 15px; line-height: 1.55; }
+    textarea::placeholder { color: #999a95; }
+    .composer-tools { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+    .tool-button { height: 34px; border: 0; background: transparent; border-radius: 10px; padding: 0 9px; display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; }
+    .tool-button:hover { background: var(--panel-soft); }
+    .tool-button.active { color: #176b55; background: #e8f5f0; }
+    .send { margin-left: auto; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; }
+    .send:disabled { background: #d3d3cf; cursor: default; }
+    .disclaimer { text-align: center; color: #a0a19c; font-size: 11px; padding-top: 7px; }
+    .popover { display: none; position: absolute; z-index: 20; width: 280px; padding: 7px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.98); box-shadow: var(--shadow); backdrop-filter: blur(16px); }
+    .popover.open { display: block; animation: pop .14s ease; }
+    @keyframes pop { from { opacity:0; transform: translateY(4px) scale(.98); } }
+    .plugin-menu { left: max(20px, calc((100% - 790px)/2)); bottom: 104px; }
+    .mode-menu { left: 16px; top: 51px; }
+    .menu-title { padding: 8px 10px 5px; color: #979893; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
+    .menu-item { width: 100%; padding: 9px 10px; display: flex; align-items: center; gap: 11px; border-radius: 9px; text-align: left; }
+    .menu-icon { width: 31px; height: 31px; display: grid; place-items: center; flex: none; border-radius: 9px; background: #f1f1ee; }
+    .menu-copy { flex: 1; min-width: 0; }
+    .menu-copy strong, .menu-copy span { display: block; }
+    .menu-copy strong { font-size: 13px; }.menu-copy span { color: var(--muted); font-size: 11px; }
+    .check { color: var(--green); font-weight: 700; }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 125px; transform: translateX(-50%) translateY(8px); background: #252623; color: #fff; padding: 9px 13px; border-radius: 9px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .2s; font-size: 12px; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .app { display: block; }.sidebar { position: fixed; inset: 0 auto 0 0; width: min(86vw,310px); z-index: 30; box-shadow: var(--shadow); transform: translateX(-105%); }.sidebar.open { transform: translateX(0); }
+      .mobile-menu { display: grid; }.share, .status span:last-child { display: none; }.topbar { padding: 0 9px; }
+      .messages { padding: 18px 15px 158px; }.welcome { min-height: calc(100dvh - 230px); }.suggestions { grid-template-columns: 1fr; }.suggestion:nth-child(n+3){display:none;}
+      .composer-wrap { padding-left: 10px; padding-right: 10px; }.tool-button .tool-label { display: none; }.plugin-menu { left: 10px; bottom: 104px; width: calc(100% - 20px); }.mode-menu { left: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row"><div class="brand"><div class="logo">AI</div> Personal AI</div><button class="icon-btn" id="close-sidebar" aria-label="Đóng thanh bên"><svg class="icon"><path d="m15 5-10 10M5 5l10 10"/></svg></button></div>
+      <button class="new-chat" id="new-chat"><svg class="icon"><path d="M12 5v14M5 12h14"/></svg> Cuộc trò chuyện mới <span class="shortcut">⌘ K</span></button>
+      <div class="section-label">Gần đây</div><div class="history" id="history"></div>
+      <div class="sidebar-spacer"></div>
+      <div class="account" id="account"><div class="avatar">M</div><div class="account-copy"><strong>Không gian cá nhân</strong><span id="account-status">Đang kết nối hệ thống</span></div><svg class="icon"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="open-sidebar" aria-label="Mở thanh bên"><svg class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="model-button" id="mode-button">Personal AI <span id="mode-label">Auto</span><svg class="icon" style="width:15px"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="top-spacer"></div><div class="status"><i class="dot" id="status-dot"></i><span id="status-text">Đang kiểm tra</span></div><button class="share" id="share">Chia sẻ</button>
+      </header>
+      <section class="chat-shell"><div class="messages" id="messages"></div></section>
+      <div class="composer-wrap">
+        <div class="composer">
+          <div class="attachment-preview" id="attachment-preview"></div>
+          <textarea id="prompt" rows="1" placeholder="Hỏi bất kỳ điều gì" aria-label="Nội dung yêu cầu"></textarea>
+          <div class="composer-tools">
+            <button class="tool-button" id="attach" title="Thêm ảnh hoặc tệp"><svg class="icon"><path d="M12 5v14M5 12h14"/></svg></button>
+            <input class="sr-only" id="file-input" type="file" accept="image/*" multiple>
+            <button class="tool-button" id="plugins"><svg class="icon"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/><circle cx="12" cy="12" r="3"/></svg><span class="tool-label" id="plugin-label">Công cụ</span></button>
+            <button class="tool-button" id="research"><svg class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span class="tool-label">Deep Research</span></button>
+            <button class="send" id="send" aria-label="Gửi" disabled><svg class="icon"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+          </div>
+        </div><div class="disclaimer">Personal AI có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</div>
+      </div>
+      <div class="popover mode-menu" id="mode-menu"></div><div class="popover plugin-menu" id="plugin-menu"></div>
+    </main>
+  </div><div class="toast" id="toast"></div>
+  <script>
+    const API_BASE = window.PERSONAL_AI_API_URL || 'http://localhost:8000';
+    const modes = [
+      {id:'auto', name:'Auto', icon:'✦', desc:'Tự chọn agent phù hợp'}, {id:'research', name:'Research', icon:'⌕', desc:'Tìm kiếm và phân tích sâu'},
+      {id:'content', name:'Content', icon:'✎', desc:'Viết và biên tập nội dung'}, {id:'code', name:'Coding', icon:'‹›', desc:'Lập trình và review code'},
+      {id:'social', name:'Social', icon:'◎', desc:'Nội dung mạng xã hội'}, {id:'trading', name:'Trading', icon:'↗', desc:'Phân tích thị trường'}, {id:'self', name:'Self-improve', icon:'◌', desc:'Học tập và phát triển'}
+    ];
+    const plugins = [
+      {id:'image', mode:'auto', icon:'▧', name:'Tạo ảnh', desc:'Stable Diffusion hoặc DALL·E', prefix:'Tạo một hình ảnh: '},
+      {id:'research', mode:'research', icon:'⌕', name:'Deep Research', desc:'Nghiên cứu nhiều bước, tổng hợp sâu'},
+      {id:'code', mode:'code', icon:'‹›', name:'Code workspace', desc:'Viết, phân tích và review code'},
+      {id:'content', mode:'content', icon:'✎', name:'Content studio', desc:'Bài viết, kịch bản và kế hoạch'},
+      {id:'social', mode:'social', icon:'◎', name:'Social publisher', desc:'YouTube, TikTok và Facebook'},
+      {id:'trading', mode:'trading', icon:'↗', name:'Market analyst', desc:'Phân tích dữ liệu và xu hướng'}
+    ];
+    let mode = 'auto', selectedPlugin = null, deepResearch = false, attachments = [], busy = false;
+    let sessionId = localStorage.getItem('personal-ai-session') || null;
+    let conversations = JSON.parse(localStorage.getItem('personal-ai-history') || '[]');
+    const $ = id => document.getElementById(id);
+    const icon = (value) => `<span class="menu-icon">${value}</span>`;
+
+    function renderWelcome() {
+      $('messages').innerHTML = `<div class="welcome"><div class="welcome-mark">AI</div><h1>Hôm nay bạn muốn làm gì?</h1><p>Một nơi tập trung để suy nghĩ, nghiên cứu, sáng tạo và vận hành công việc của bạn.</p><div class="suggestions">
+        <button class="suggestion" data-prompt="Nghiên cứu sâu các xu hướng AI đáng chú ý gần đây"><strong>Nghiên cứu một chủ đề</strong><span>Tổng hợp nguồn và rút ra insight</span></button>
+        <button class="suggestion" data-prompt="Giúp tôi lên kế hoạch chi tiết cho dự án mới"><strong>Lập một kế hoạch</strong><span>Chia nhỏ mục tiêu thành hành động</span></button>
+        <button class="suggestion" data-prompt="Viết một bài giới thiệu sản phẩm rõ ràng và thuyết phục"><strong>Sáng tạo nội dung</strong><span>Viết, sửa và phát triển ý tưởng</span></button>
+        <button class="suggestion" data-prompt="Review đoạn code sau và đề xuất cách cải thiện: "><strong>Làm việc với code</strong><span>Phân tích lỗi và tối ưu giải pháp</span></button></div></div>`;
+      document.querySelectorAll('.suggestion').forEach(b => b.onclick = () => { $('prompt').value=b.dataset.prompt; autoResize(); $('prompt').focus(); updateSend(); });
+    }
+    function renderMenus() {
+      $('mode-menu').innerHTML = `<div class="menu-title">Chế độ</div>` + modes.map(m => `<button class="menu-item" data-mode="${m.id}">${icon(m.icon)}<span class="menu-copy"><strong>${m.name}</strong><span>${m.desc}</span></span>${mode===m.id?'<span class="check">✓</span>':''}</button>`).join('');
+      $('plugin-menu').innerHTML = `<div class="menu-title">Plugins</div>` + plugins.map(p => `<button class="menu-item" data-plugin="${p.id}">${icon(p.icon)}<span class="menu-copy"><strong>${p.name}</strong><span>${p.desc}</span></span>${selectedPlugin===p.id?'<span class="check">✓</span>':''}</button>`).join('');
+      document.querySelectorAll('[data-mode]').forEach(b => b.onclick=()=>setMode(b.dataset.mode));
+      document.querySelectorAll('[data-plugin]').forEach(b => b.onclick=()=>selectPlugin(b.dataset.plugin));
+    }
+    function setMode(value) { mode=value; deepResearch=value==='research'; selectedPlugin=null; updateToolState(); closePopovers(); renderMenus(); }
+    function selectPlugin(id) { const p=plugins.find(x=>x.id===id); selectedPlugin=selectedPlugin===id?null:id; if(selectedPlugin){mode=p.mode;deepResearch=id==='research';if(p.prefix&&!$('prompt').value)$('prompt').value=p.prefix;} updateToolState(); autoResize(); updateSend(); closePopovers(); renderMenus(); }
+    function updateToolState() { const current=modes.find(m=>m.id===mode); $('mode-label').textContent=current.name; $('research').classList.toggle('active',deepResearch); $('plugins').classList.toggle('active',!!selectedPlugin); $('plugin-label').textContent=selectedPlugin?plugins.find(p=>p.id===selectedPlugin).name:'Công cụ'; }
+    function togglePopover(id) { const el=$(id), open=!el.classList.contains('open'); closePopovers(); if(open)el.classList.add('open'); }
+    function closePopovers(){ document.querySelectorAll('.popover.open').forEach(x=>x.classList.remove('open')); }
+    function autoResize(){ const el=$('prompt'); el.style.height='auto';el.style.height=Math.min(el.scrollHeight,180)+'px'; }
+    function updateSend(){ $('send').disabled=busy||(!$('prompt').value.trim()&&!attachments.length); }
+    function toast(text){$('toast').textContent=text;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);}
+    function renderHistory(){ $('history').innerHTML=conversations.length?conversations.slice(0,12).map((c,i)=>`<button class="history-item" data-history="${i}">${escapeHtml(c.title)}</button>`).join(''):'<div style="padding:8px 10px;color:#9a9b96;font-size:12px">Chưa có cuộc trò chuyện</div>'; }
+    function escapeHtml(v){ const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML; }
+    function appendMessage(role, content, meta=''){
+      if($('messages').querySelector('.welcome'))$('messages').innerHTML=''; const row=document.createElement('div');row.className=`message ${role}`;
+      if(role==='user') row.innerHTML=`<div class="bubble">${escapeHtml(content)}</div>`;
+      else row.innerHTML=`<div class="ai-avatar">AI</div><div class="assistant-content"><div class="body">${escapeHtml(content)}</div><div class="message-meta">${escapeHtml(meta)}</div></div>`;
+      $('messages').appendChild(row);$('messages').scrollTop=$('messages').scrollHeight;return row;
+    }
+    function addPending(){ const row=appendMessage('ai','','');row.querySelector('.body').innerHTML='<div class="thinking"><i></i><i></i><i></i></div>';return row; }
+    function saveConversation(prompt){conversations.unshift({title:prompt.slice(0,55),sessionId,date:Date.now()});conversations=conversations.slice(0,30);localStorage.setItem('personal-ai-history',JSON.stringify(conversations));renderHistory();}
+    async function addFiles(files){
+      for(const file of [...files].slice(0,4-attachments.length)){if(!file.type.startsWith('image/'))continue;if(file.size>5*1024*1024){toast(`${file.name} lớn hơn 5 MB`);continue;} const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});attachments.push({name:file.name,type:file.type,size:file.size,data_url:data});} renderAttachments();updateSend();
+    }
+    function renderAttachments(){const box=$('attachment-preview');box.classList.toggle('active',attachments.length>0);box.innerHTML=attachments.map((a,i)=>`<div class="attachment-card"><img src="${a.data_url}" alt="${escapeHtml(a.name)}"><button data-remove="${i}" aria-label="Xóa">×</button></div>`).join('');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{attachments.splice(+b.dataset.remove,1);renderAttachments();updateSend()});}
+    async function checkHealth(){const dot=$('status-dot'),label=$('status-text');try{const controller=new AbortController();setTimeout(()=>controller.abort(),4000);const r=await fetch(`${API_BASE}/health`,{signal:controller.signal});if(!r.ok)throw Error();const h=await r.json();dot.className=`dot ${h.status==='ok'?'online':''}`;label.textContent=h.status==='ok'?'Sẵn sàng':'Đang giới hạn';$('account-status').textContent=h.status==='ok'?'Hệ thống sẵn sàng':'Một số dịch vụ đang giới hạn';}catch(e){dot.className='dot offline';label.textContent='Ngoại tuyến';$('account-status').textContent='Gateway chưa kết nối';}}
+    async function send(){
+      const text=$('prompt').value.trim();if(busy||(!text&&!attachments.length))return;const sentAttachments=attachments;const display=text||(sentAttachments.length?`Đã gửi ${sentAttachments.length} ảnh`:'');appendMessage('user',display);$('prompt').value='';attachments=[];renderAttachments();autoResize();busy=true;updateSend();const pending=addPending();
+      try{const response=await fetch(`${API_BASE}/api/v1/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:text||'Hãy phân tích hình ảnh được đính kèm.',session_id:sessionId,mode,context:{mode,deep_research:deepResearch,plugin:selectedPlugin,attachments:sentAttachments}})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);pending.querySelector('.body').textContent=data.final_output||'Không có nội dung trả về.';const model=data.sub_results?.find(x=>x.model_used)?.model_used;pending.querySelector('.message-meta').textContent=[modes.find(m=>m.id===mode).name,model,data.total_latency_sec!=null?`${data.total_latency_sec}s`:null].filter(Boolean).join(' · ');if(data.session_id){sessionId=data.session_id;localStorage.setItem('personal-ai-session',sessionId)}saveConversation(display);
+      }catch(error){const hint=error instanceof TypeError?'Gateway chưa chạy tại localhost:8000. Hãy chạy “make local-api” hoặc “make dev”.':error.message;pending.querySelector('.body').textContent=`Không thể sử dụng AI: ${hint}`;pending.querySelector('.message-meta').textContent='Có lỗi kết nối';}finally{busy=false;updateSend();$('prompt').focus();}
+    }
+    $('mode-button').onclick=e=>{e.stopPropagation();togglePopover('mode-menu')};$('plugins').onclick=e=>{e.stopPropagation();togglePopover('plugin-menu')};$('research').onclick=()=>{deepResearch=!deepResearch;if(deepResearch){mode='research';selectedPlugin='research'}else{mode='auto';selectedPlugin=null}updateToolState();renderMenus()};
+    $('attach').onclick=()=>$('file-input').click();$('file-input').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('send').onclick=send;$('prompt').oninput=()=>{autoResize();updateSend()};$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+    $('new-chat').onclick=()=>{sessionId=null;localStorage.removeItem('personal-ai-session');mode='auto';selectedPlugin=null;deepResearch=false;attachments=[];renderAttachments();updateToolState();renderMenus();renderWelcome();$('sidebar').classList.remove('open')};
+    $('open-sidebar').onclick=()=>$('sidebar').classList.add('open');$('close-sidebar').onclick=()=>$('sidebar').classList.remove('open');$('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép liên kết')}catch(e){toast('Không thể sao chép liên kết')}};$('account').onclick=()=>toast('Các công cụ hệ thống được ẩn để giao diện luôn gọn');
+    document.onclick=e=>{if(!e.target.closest('.popover')&&!e.target.closest('#mode-button')&&!e.target.closest('#plugins'))closePopovers()};document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('new-chat').click()}if(e.key==='Escape')closePopovers()});
+    renderWelcome();renderHistory();renderMenus();updateToolState();checkHealth();setInterval(checkHealth,30000);
+  </script>
+</body>
+</html>

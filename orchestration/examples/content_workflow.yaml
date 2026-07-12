@@ -1,0 +1,56 @@
+id: "youtube_to_social_workflow"
+name: "YouTube Script to Social Posts"
+description: "Phân tích script, tạo YouTube title/desc, tạo TikTok/FB posts song song, và optimize FB post"
+default_model: "ollama/qwen2.5"
+fallback_model: "openai/gpt-4o"
+max_iterations: 5
+
+steps:
+  - id: "step_1_extract"
+    name: "Extract Key Points"
+    step_type: "prompt_chain"
+    output_key: "key_points"
+    config:
+      template: "Extract 5 main bullet points from this raw script:\n{input}"
+      max_iterations: 1
+
+  - id: "step_2_router"
+    name: "Route Content Type"
+    step_type: "router"
+    depends_on: ["key_points"]
+    output_key: "routed_content"
+    config:
+      classifier_prompt: "Based on these key points:\n{key_points}\nIs this content mostly 'educational', 'entertainment', or 'vlog'?"
+      default_route: "educational"
+      routes:
+        - name: "educational"
+          description: "Educational content"
+          prompt_template: "Format these key points as an educational summary:\n{key_points}"
+        - name: "entertainment"
+          description: "Entertainment content"
+          prompt_template: "Format these key points as a fun, engaging summary:\n{key_points}"
+
+  - id: "step_3_parallel_social"
+    name: "Generate Social Posts Parallel"
+    step_type: "parallel"
+    depends_on: ["routed_content"]
+    output_key: "social_drafts"
+    config:
+      aggregator_prompt: "Combine these social media drafts into a single report:\n{task_outputs}"
+      tasks:
+        - name: "tiktok"
+          prompt_template: "Write a 30s TikTok script based on:\n{routed_content}"
+        - name: "facebook"
+          prompt_template: "Write a short Facebook post based on:\n{routed_content}"
+        - name: "linkedin"
+          prompt_template: "Write a professional LinkedIn post based on:\n{routed_content}"
+
+  - id: "step_4_optimize_linkedin"
+    name: "Optimize LinkedIn Post"
+    step_type: "evaluator_optimizer"
+    depends_on: ["social_drafts"] # Cần filter ra linkedin draft trong code thực tế
+    output_key: "final_linkedin"
+    config:
+      generator_prompt: "Improve this LinkedIn post based on feedback:\nFeedback: {feedback}\nCurrent drafts: {social_drafts}"
+      evaluator_prompt: "Does this LinkedIn post {generation} have a strong hook, clear value, and call to action? Rate pass/fail."
+      max_iterations: 3
