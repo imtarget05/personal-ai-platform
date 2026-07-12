@@ -817,6 +817,7 @@ class Orchestrator:
         self._context_pipeline = None
         self._root_agent = None
         self._synthesis_agent = None
+        self._internet_search = None
 
     @property
     def router(self):
@@ -859,6 +860,17 @@ class Orchestrator:
         return self._context_pipeline
 
     @property
+    def internet_search(self):
+        """InternetSearchTool: bổ sung evidence từ internet khi RAG nội bộ không đủ."""
+        if self._internet_search is None:
+            from agents.web_research import InternetSearchTool
+            import os
+            self._internet_search = InternetSearchTool(
+                tavily_api_key=os.getenv("TAVILY_API_KEY")
+            )
+        return self._internet_search
+
+    @property
     def root_agent(self):
         if self._root_agent is None:
             from agents.root_agent import get_root_agent
@@ -878,6 +890,7 @@ class Orchestrator:
                 router=self.router,
                 vector_store=self.vector_store,
                 mcp_bridge=self.mcp_bridge,
+                internet_search=self.internet_search,
             )
         return self._synthesis_agent
 
@@ -1075,6 +1088,10 @@ class Orchestrator:
     ) -> OrchestratorResult:
         """Handle deep research with evidence gathering and citations."""
         logger.info(f"[Orchestrator] Using Synthesis Research Agent")
+
+        # Bổ sung internet search vào synthesis agent để tự động tìm web
+        # khi RAG nội bộ không đủ evidence.
+        self.synthesis_agent.internet_search = self.internet_search
 
         research_result = await self.synthesis_agent.research(request)
         total_latency = round(time.time() - start, 2)

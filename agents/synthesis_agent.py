@@ -330,10 +330,11 @@ class SynthesisResearchAgent:
       6. Citation — add proper source attribution
     """
 
-    def __init__(self, router=None, vector_store=None, mcp_bridge=None):
+    def __init__(self, router=None, vector_store=None, mcp_bridge=None, internet_search=None):
         self.router = router
         self.vector_store = vector_store
         self.mcp_bridge = mcp_bridge
+        self.internet_search = internet_search
         self.quality_checker = EvidenceQualityChecker()
         self.draft_builder = DraftBuilder(router)
         self.citation_formatter = CitationFormatter()
@@ -536,6 +537,24 @@ Provide a well-structured report with: overview, key findings, detailed analysis
                 if isinstance(res, list):
                     evidence.extend(res)
 
+        # Source 3: Internet search (Tavily / web) — only when local RAG thin
+        # or to enrich evidence for broad / fresh topics.
+        if self.internet_search and len(evidence) < max_count:
+            try:
+                web_items = await self.internet_search.search(
+                    query, max_results=max(1, max_count - len(evidence))
+                )
+                for item in web_items:
+                    evidence.append({
+                        "text": item.content,
+                        "source": item.source or "web",
+                        "source_url": item.source,
+                        "relevance_score": item.relevance_score,
+                        "metadata": getattr(item, "metadata", {}),
+                    })
+            except Exception as e:
+                logger.warning(f"Internet search error: {e}")
+
         # Deduplicate and limit
         seen = set()
         unique_evidence = []
@@ -556,7 +575,7 @@ Provide a well-structured report with: overview, key findings, detailed analysis
 _default_synthesis_agent: Optional[SynthesisResearchAgent] = None
 
 
-def get_synthesis_agent(router=None, vector_store=None, mcp_bridge=None) -> SynthesisResearchAgent:
+def get_synthesis_agent(router=None, vector_store=None, mcp_bridge=None, internet_search=None) -> SynthesisResearchAgent:
     """Get singleton synthesis agent."""
     global _default_synthesis_agent
     if _default_synthesis_agent is None:
@@ -564,5 +583,6 @@ def get_synthesis_agent(router=None, vector_store=None, mcp_bridge=None) -> Synt
             router=router,
             vector_store=vector_store,
             mcp_bridge=mcp_bridge,
+            internet_search=internet_search,
         )
     return _default_synthesis_agent
