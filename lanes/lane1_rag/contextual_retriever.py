@@ -155,10 +155,10 @@ class ContextualRetriever:
         return re.sub(r"\s+", " ", text).strip()[:180]
 
     def _to_bm25_text(self, prefix: str, chunk: str) -> str:
-        # Chuẩn hóa nhẹ cho BM25: lowercase, bỏ ký tự tiếng Anh thừa, bỏ dấu bằng unaccent logic basic.
+        # Giữ nguyên dấu; DB layer dùng unaccent extension khi build tsvector.
+        # Chỉ lowercase + collapse whitespace để chuẩn hóa input.
         raw = f"{prefix} {chunk}"
         raw = raw.lower()
-        raw = re.sub(r"[^\w\sàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", " ", raw, flags=re.UNICODE)
         raw = re.sub(r"\s+", " ", raw).strip()
         return raw
 
@@ -324,13 +324,15 @@ class ContextualRetriever:
     async def _keyword_search(self, query: str, top_k: int, user_filter: str) -> List[Dict[str, Any]]:
         q = self._to_bm25_text("", query)
         lexeme = " | ".join(q.split())
+        if not lexeme.strip():
+            return []
         rows = await self._db.fetch(
             """
             SELECT id, prefix_text, chunk_text, bm25_text, meta,
                    ts_rank(bm25_index, websearch_to_tsquery('simple', $1)) AS bm25_score
             FROM contextual_chunks
             WHERE user_id = $2
-            ORDER BY bm25_index DESC, bm25_score DESC
+            ORDER BY bm25_score DESC
             LIMIT $3
             """,
             lexeme,
@@ -349,7 +351,9 @@ class ContextualRetriever:
             pass
         # Fallback Ollama embeddings
         base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-        model = os.getenv("OLLAMA_EMBEDDING_MODEL", "qwen2.5:14b")
+        # Many Ollama setups don't ship a default embedding model. Use a lightweight
+        # sentence-embedding-capable model if present, otherwise fallback to pseudo-vector.
+        model = os.getenv("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text")
         try:
             import httpx
             async with httpx.AsyncClient(timeout=20.0) as client:
@@ -366,11 +370,12 @@ class ContextualRetriever:
         # Fallback deterministic pseudo-vector
         return self._pseudo_vector(text)
 
-    def _pseudo_vector(self, text: str, dim: int = 384) -> List[float]:
+    def _pseudo_vector(self, text: str, dim: Optional[int] = None) -> List[float]:
+        d = dim if dim is not None else self.embedding_dim
         v = []
         seed = sum(ord(c) for c in text)
         x = (seed % 1000) / 1000.0 + 0.1
-        for _ in range(dim):
+        for _ in range(d):
             x = (x * 9301 + 49297) % 233280
             v.append(x / 233280.0)
         return v

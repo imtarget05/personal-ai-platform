@@ -14,13 +14,11 @@
  * - RATE_LIMIT_MAX: requests per window
  */
 
-const ALLOWED_METHODS = ['GET', 'POST', 'OPTIONS'];
-
 function corsHeaders() {
   return {
     'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'content-type, authorization, x-api-key',
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'content-type, authorization, x-api-key, x-requested-with',
+    'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'access-control-max-age': '86400',
   };
 }
@@ -37,7 +35,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders() });
+      return new Response(null, { status: 204, headers: corsHeaders() });
     }
 
     if (url.pathname === '/health' || url.pathname === '/api/v1/health') {
@@ -53,7 +51,8 @@ export default {
       });
     }
 
-    // Rate limit
+    // Rate limit (best-effort). Note: KV does not provide atomic increment,
+    // so concurrent requests on the same IP may slightly exceed the limit.
     const rateLimitKey = `rl:${url.hostname}:${request.headers.get('cf-connecting-ip')}`;
     let used = 0;
     try {
@@ -96,8 +95,13 @@ export default {
 
     const proxyHeaders = new Headers(request.headers);
     proxyHeaders.set('host', backendUrl.host);
+    // Pass CF client IP to backend without exposing internal CF headers.
+    const cfIp = request.headers.get('cf-connecting-ip');
+    if (cfIp) {
+      proxyHeaders.set('x-forwarded-for', cfIp);
+      proxyHeaders.set('x-real-ip', cfIp);
+    }
     proxyHeaders.delete('cf-connecting-ip');
-    proxyHeaders.delete('x-forwarded-for');
 
     const init = {
       method: request.method,

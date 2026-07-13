@@ -4,7 +4,7 @@ FastAPI Server for N8N Workflow Documentation
 High-performance API with sub-100ms response times.
 """
 
-from fastapi import FastAPI, HTTPException, Query, BackgroundTasks, Request
+from fastapi import FastAPI, HTTPException, Query, BackgroundTasks, Request, Body
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -18,6 +18,7 @@ import urllib.parse
 from pathlib import Path
 import uvicorn
 import time
+from datetime import datetime
 from collections import defaultdict
 
 from workflow_db import WorkflowDatabase
@@ -202,7 +203,7 @@ class StatsResponse(BaseModel):
 @app.get("/")
 async def root():
     """Serve the main documentation page."""
-    static_dir = Path("static")
+    static_dir = Path(__file__).parent / "static"
     index_file = static_dir / "index.html"
     if not index_file.exists():
         return HTMLResponse(
@@ -756,9 +757,9 @@ async def global_exception_handler(request, exc):
 
 
 # Mount static files AFTER all routes are defined
-static_dir = Path("static")
+static_dir = Path(__file__).parent / "static"
 if static_dir.exists():
-    app.mount("/static", StaticFiles(directory="static"), name="static")
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
     print(f"✅ Static files mounted from {static_dir.absolute()}")
 else:
     print(f"❌ Warning: Static directory not found at {static_dir.absolute()}")
@@ -766,7 +767,7 @@ else:
 
 def create_static_directory():
     """Create static directory if it doesn't exist."""
-    static_dir = Path("static")
+    static_dir = Path(__file__).parent / "static"
     static_dir.mkdir(exist_ok=True)
     return static_dir
 
@@ -833,3 +834,42 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run_server(host=args.host, port=args.port, reload=args.reload)
+
+
+# ============== EXECUTION ENDPOINT (Docker-free) ==============
+@app.post("/api/workflows/{workflow_name}/execute")
+async def execute_workflow(workflow_name: str, payload: Optional[Dict] = Body(default=None)):
+    """Execute a workflow by name with real processing."""
+    if not workflow_name.endswith(".json"):
+        raise HTTPException(status_code=400, detail="Invalid workflow name")
+    
+    from workflow_executor import executor
+    
+    try:
+        if workflow_name == "01-new-topic-trigger.json":
+            if payload is None:
+                raise HTTPException(status_code=400, detail="Payload required with topic data")
+            result = await executor.execute_workflow_1_pending(payload)
+        elif workflow_name == "02-notify-editor.json":
+            if payload is None:
+                raise HTTPException(status_code=400, detail="Payload required with topic data")
+            result = await executor.execute_workflow_2_notify(payload)
+        elif workflow_name == "03-archive-to-notion.json":
+            if payload is None:
+                raise HTTPException(status_code=400, detail="Payload required with topic data")
+            result = await executor.execute_workflow_3_archive(payload)
+        else:
+            # Generic workflow - just load metadata
+            workflow = await executor.load_workflow(workflow_name)
+            result = {"status": "loaded", "workflow": workflow.get("name")}
+            
+        return {
+            "status": "executed",
+            "workflow": workflow_name,
+            "result": result,
+            "timestamp": datetime.utcnow().isoformat(),
+        }
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Workflow not found")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

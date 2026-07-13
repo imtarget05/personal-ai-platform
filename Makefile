@@ -259,5 +259,9 @@ stack-frontend:
 	@echo "🖥️ Starting frontend stack..."
 	docker compose up -d --profile frontend
 
+stack-shipyard:
+	@echo "🚢 Starting Shipyard Dashboard..."
+	docker compose up -d --profile shipyard
+
 stack-full: stack-core stack-ai stack-n8n stack-apps
 	@echo "✅ Full stack started (without monitoring/knowledge-os/frontend). Use stack-monitoring / stack-knowledge-os / stack-frontend as needed."

@@ -136,6 +136,27 @@ personal-ai-platform/
 - Auto-restart Docker containers
 - Slack alerts khi service down
 
+### 6. AI Model Catalog (Production Ready)
+**Coding Models:**
+- Qwen3-Coder 32B/7B: Rất mạnh cho coding chuyên biệt, hợp viết mới, refactor, function calling
+- DeepSeek R1: Mạnh về suy luận, debug logic khó, giải bài toán nhiều bước
+- Llama 3.3 8B: Cho tác vụ lập trình tổng quát, boilerplate, refactor vừa phải
+
+**Content Writing Models:**
+- Qwen3 4B/7B: Viết content nhanh, outline, SEO draft, caption, bài social
+- Hermes-3: Bám prompt tốt, trả lời tự nhiên cho content workflow
+
+**Image Generation Models:**
+- SDXL Base 1.0: Chất lượng cao, hệ sinh thái rộng
+- DreamShaper 8: Nhẹ hơn, phù hợp máy yếu
+- Realistic Vision v5.1: Ảnh chân thực, product shot, portrait
+- Anything v5: Hợp anime/illustration
+
+**Video Generation Models:**
+- Wan 2.1: Text-to-video, image-to-video local
+- HunyuanVideo: Video chất lượng cao
+- LTX Video: Tạo clip ngắn từ prompt
+
 ---
 
 ## ⚙️ Environment Variables
@@ -180,6 +201,7 @@ QDRANT_URL=http://...
 
 **Model mới từ OpenAI - chạy local hoàn toàn:**
 - **gpt-oss-20b**: ~20B parameters, 128k context - phù hợp với 24GB RAM
+- **gpt-oss-20b-2m**: ~20B parameters, **2M context** với YaRN RoPE scaling
 - **gpt-oss-120b**: ~120B parameters - bỏ qua (cần GPU cao)
 
 ### Cách sử dụng LOCAL (không cần API key):
@@ -192,23 +214,32 @@ make up
 pip install transformers accelerate optimum bitsandbytes
 huggingface-cli download openai/gpt-oss-20b --local-dir models/gpt-oss-20b
 
-# 3. Hoặc sử dụng Ollama (khi hỗ trợ)
-# ollama pull gpt-oss-20b
+# 3. Hoặc sử dụng script tự động
+make setup-llm-gpt-oss
 
-# 4. Gọi trong code:
-router.generate("prompt", model="gpt-oss-20b")  # Chế độ local mặc định
+# 4. Gọi trong code - 128k context:
+router.generate("prompt", model="gpt-oss-20b")
+
+# 5. Gọi với 2M context (cho văn bản dài):
+router.generate("prompt", model="gpt-oss-20b-2m", context_window=2000000)
 ```
 
 ### Ưu điểm GPT-OSS (Local):
 - ✅ License Apache 2.0 (mở, có thể fine-tune)
-- ✅ Context 128k dài
+- ✅ Context 128k dài (hoặc 2M với YaRN scaling)
 - ✅ Hỗ trợ tool-calling tốt
 - ✅ Chạy được trên 24GB RAM với quantization (q4_k_m)
 - ✅ Không cần API key, chi phí = 0
 
-### Yêu cầu phần cứng:
-- RAM: 24GB (đủ để chạy gpt-oss-20b với quantization)
-- GPU: Tùy chọn (nếu có GPU sẽ nhanh hơn)
+### Context 2M - YaRN RoPE Scaling:
+Khi dùng `gpt-oss-20b-2m`, hệ thống sẽ tự động áp dụng YaRN scaling để mở rộng context từ 128k lên 2 triệu token.
+
+### Hugging Face API (tùy chọn - cho inference nhanh hơn):
+Nếu có Hugging Face API key, có thể dùng inference API:
+```bash
+export HF_TOKEN=your_hf_token
+router.generate("prompt", model="hf-gpt-oss-20b", use_api=true)
+```
 
 ---
 

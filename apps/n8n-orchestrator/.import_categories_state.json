@@ -1,0 +1,2852 @@
+{
+  "imported": {
+    "Activecampaign": {
+      "file": "0057_Activecampaign_Create_Triggered.json",
+      "category": "Activecampaign",
+      "id": "HFLhVkkzMAm3KSKp",
+      "name": "[Activecampaign] Receive updates when a new account is added by an admin in ActiveCampaign",
+      "status": "imported",
+      "score": 32
+    },
+    "Acuityscheduling": {
+      "file": "1002_Acuityscheduling_Automate_Triggered.json",
+      "category": "Acuityscheduling",
+      "id": "I9MAsE7bnL64wlxp",
+      "name": "[Acuityscheduling] Acuityschedulingtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Affinity": {
+      "file": "1085_Affinity_Create_Triggered.json",
+      "category": "Affinity",
+      "id": "DVeMTsJWoEnowWMX",
+      "name": "[Affinity] Receive updates when a new list is created in Affinity",
+      "status": "imported",
+      "score": 32
+    },
+    "Amqp": {
+      "file": "0138_Amqp_Send_Triggered.json",
+      "category": "Amqp",
+      "id": "mwPu9RQwPkD14GOF",
+      "name": "[Amqp] Receive messages for an ActiveMQ queue via AMQP Trigger",
+      "status": "imported",
+      "score": 32
+    },
+    "Apitemplateio": {
+      "file": "1224_Apitemplateio_Typeform_Automation_Triggered.json",
+      "category": "Apitemplateio",
+      "id": "ZEpw6QtkU9SvmrQd",
+      "name": "[Apitemplateio] Production Workflow",
+      "status": "imported",
+      "score": 33
+    },
+    "Asana": {
+      "file": "0241_Asana_Notion_Create_Triggered.json",
+      "category": "Asana",
+      "id": "5iUP2ZVVcAWxgvF5",
+      "name": "[Asana] If Workflow",
+      "status": "imported",
+      "score": 41
+    },
+    "Autopilot": {
+      "file": "1227_Autopilot_Automate.json",
+      "category": "Autopilot",
+      "id": "47KcBmFmLoUjOPTZ",
+      "name": "[Autopilot] Autopilot Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Awsrekognition": {
+      "file": "0150_Awsrekognition_GoogleSheets_Automation_Webhook.json",
+      "category": "Awsrekognition",
+      "id": "x3tEk1BAdnKU3vHX",
+      "name": "[Awsrekognition] Production Workflow",
+      "status": "imported",
+      "score": 38
+    },
+    "Awss3": {
+      "file": "0149_Awss3_Wait_Automate_Triggered.json",
+      "category": "Awss3",
+      "id": "A2C4VbPG4MfTMmQy",
+      "name": "[Awss3] Googlesheets Workflow",
+      "status": "imported",
+      "score": 39
+    },
+    "Awssns": {
+      "file": "0984_Awssns_Automate_Triggered.json",
+      "category": "Awssns",
+      "id": "lyeZH4TS3ZqWQORN",
+      "name": "[Awssns] Awssnstrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Awstextract": {
+      "file": "0148_Awstextract_Telegram_Automate_Triggered.json",
+      "category": "Awstextract",
+      "id": "s6BcCa8MkE6m9Jtk",
+      "name": "[Awstextract] Awstextract Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Beeminder": {
+      "file": "0403_Beeminder_Strava_Create_Triggered.json",
+      "category": "Beeminder",
+      "id": "cCkt82ZZmich0SqP",
+      "name": "[Beeminder] Add a datapoint to Beeminder when new activity is added to Strava",
+      "status": "imported",
+      "score": 33
+    },
+    "Bitbucket": {
+      "file": "0999_Bitbucket_Automate_Triggered.json",
+      "category": "Bitbucket",
+      "id": "SC1CKMUx57zz1dPf",
+      "name": "[Bitbucket] Bitbuckettrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Bitwarden": {
+      "file": "0003_Bitwarden_Automate.json",
+      "category": "Bitwarden",
+      "id": "QA5fACN2qoGWZmVy",
+      "name": "[Bitwarden] Bitwarden Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Box": {
+      "file": "1031_Box_Automate_Triggered.json",
+      "category": "Box",
+      "id": "gMd9N6I5FcYfRH4M",
+      "name": "[Box] Boxtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Calcslive": {
+      "file": "2058_Calcslive_Engineering_Calculations_Manual.json",
+      "category": "Calcslive",
+      "id": "kIc5xU236MrAhBI6",
+      "name": "[Calcslive] CalcsLive Demo Workflow Template",
+      "status": "imported",
+      "score": 27
+    },
+    "Calendly": {
+      "file": "0660_Calendly_Noop_Create_Triggered.json",
+      "category": "Calendly",
+      "id": "w8ebBgINHskPwAZU",
+      "name": "[Calendly] Klicktipp Workflow",
+      "status": "imported",
+      "score": 60
+    },
+    "Chargebee": {
+      "file": "0041_Chargebee_Update_Triggered.json",
+      "category": "Chargebee",
+      "id": "oDrYVFEL8ciy1qKs",
+      "name": "[Chargebee] Receive updates for events in Chargebee",
+      "status": "imported",
+      "score": 32
+    },
+    "Clockify": {
+      "file": "0750_Clockify_Webhook_Sync_Webhook.json",
+      "category": "Clockify",
+      "id": "WVZoFlviT66wPHjf",
+      "name": "[Clockify] Syncro to Clockify",
+      "status": "imported",
+      "score": 83
+    },
+    "Coingecko": {
+      "file": "0177_Coingecko_Cron_Update_Scheduled.json",
+      "category": "Coingecko",
+      "id": "DJiywcsnGsh4UO4K",
+      "name": "[Coingecko] Update Crypto Values",
+      "status": "imported",
+      "score": 39
+    },
+    "Comparedatasets": {
+      "file": "0623_Comparedatasets_Manual_Create_Triggered.json",
+      "category": "Comparedatasets",
+      "id": "Z5VA0GZO1q3rgVYv",
+      "name": "[Comparedatasets] Comparedatasets Workflow",
+      "status": "imported",
+      "score": 43
+    },
+    "Convertkit": {
+      "file": "0723_Convertkit_Create_Triggered.json",
+      "category": "Convertkit",
+      "id": "PTiU5XX1sVM9e0UG",
+      "name": "[Convertkit] Receive updates when a subscriber is added through a form in ConvertKit",
+      "status": "imported",
+      "score": 32
+    },
+    "Copper": {
+      "file": "1006_Copper_Automate_Triggered.json",
+      "category": "Copper",
+      "id": "Oxfhdj9JCewgUOQm",
+      "name": "[Copper] Coppertrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Create": {
+      "file": "1124_Create.json",
+      "category": "Create",
+      "id": "gcFYZQhgaVtFyGFH",
+      "name": "[Create] Function Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    "Cron": {
+      "file": "0822_Cron_Postgres_Automation_Scheduled.json",
+      "category": "Cron",
+      "id": "zrRKKU90WVOghEW9",
+      "name": "[Cron] Postgres Data Ingestion",
+      "status": "imported",
+      "score": 84
+    },
+    "Crypto": {
+      "file": "0042_Crypto_Airtable_Update_Webhook.json",
+      "category": "Crypto",
+      "id": "WjJqtdfSMurKPLlW",
+      "name": "[Crypto] Production Workflow",
+      "status": "imported",
+      "score": 77
+    },
+    "Customerio": {
+      "file": "0738_Customerio_Update_Triggered.json",
+      "category": "Customerio",
+      "id": "wgYcPeImfLHlkMpI",
+      "name": "[Customerio] Receive updates when a subscriber unsubscribes in Customer.io",
+      "status": "imported",
+      "score": 32
+    },
+    "Dropbox": {
+      "file": "0969_Dropbox_Manual_Automate_Webhook.json",
+      "category": "Dropbox",
+      "id": "IMux7OqH5luxJEy6",
+      "name": "[Dropbox] Workflow management",
+      "status": "imported",
+      "score": 110
+    },
+    "Emelia": {
+      "file": "1214_Emelia_Automate.json",
+      "category": "Emelia",
+      "id": "1ICvhaYmIRGxIH8N",
+      "name": "[Emelia] Emelia Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Eventbrite": {
+      "file": "1007_Eventbrite_Automate_Triggered.json",
+      "category": "Eventbrite",
+      "id": "rZ3Jy5iqlHdTmrAF",
+      "name": "[Eventbrite] Eventbritetrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Export": {
+      "file": "1597_Export.json",
+      "category": "Export",
+      "id": "gP7jmkpUtOldxo1I",
+      "name": "[Export] Unnamed Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Facebook": {
+      "file": "0123_Facebook_Mattermost_Update_Triggered.json",
+      "category": "Facebook",
+      "id": "C3wI9i0itbG92fwq",
+      "name": "[Facebook] Receive a Mattermost message when a user updates their profile on Facebook",
+      "status": "imported",
+      "score": 33
+    },
+    "Facebookleadads": {
+      "file": "0896_Facebookleadads_Stickynote_Automate_Triggered.json",
+      "category": "Facebookleadads",
+      "id": "NpPUCt7tfkCqZGFR",
+      "name": "[Facebookleadads] Stickynote Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    "Flow": {
+      "file": "0133_Flow_Update_Triggered.json",
+      "category": "Flow",
+      "id": "0cyNB8jME5L8OQl3",
+      "name": "[Flow] Receive updates for specified tasks in Flow",
+      "status": "imported",
+      "score": 32
+    },
+    "Getresponse": {
+      "file": "1202_Getresponse_Airtable_Import_Triggered.json",
+      "category": "Getresponse",
+      "id": "32YofT6cYtYPbPiD",
+      "name": "[Getresponse] Airtable Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    "Github": {
+      "file": "1068_GitHub_Slack_Automation_Triggered.json",
+      "category": "Github",
+      "id": "kQz1R1WfTenrYPZJ",
+      "name": "[Github] Extranet Releases",
+      "status": "imported",
+      "score": 83
+    },
+    "Gotowebinar": {
+      "file": "1213_Gotowebinar_Automate.json",
+      "category": "Gotowebinar",
+      "id": "4b5IZY20Vh3ZmtrP",
+      "name": "[Gotowebinar] Gotowebinar Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Graphql": {
+      "file": "0116_Graphql_Discord_Automate_Scheduled.json",
+      "category": "Graphql",
+      "id": "rP1PzxgtDLSh9X7B",
+      "name": "[Graphql] Cron Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Gumroad": {
+      "file": "0843_Gumroad_Update_Triggered.json",
+      "category": "Gumroad",
+      "id": "QY0WLftNGWKyL54c",
+      "name": "[Gumroad] Receive updates when a sale is made in Gumroad",
+      "status": "imported",
+      "score": 32
+    },
+    "Helpscout": {
+      "file": "1079_Helpscout_Create_Triggered.json",
+      "category": "Helpscout",
+      "id": "S2BIVSDFFYqmLNQD",
+      "name": "[Helpscout] Receive updates when a customer is created in HelpScout",
+      "status": "imported",
+      "score": 32
+    },
+    "Humanticai": {
+      "file": "0043_Humanticai_Calendly_Automate_Triggered.json",
+      "category": "Humanticai",
+      "id": "jvoT2qiZeFP9BiwE",
+      "name": "[Humanticai] Notion Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Interval": {
+      "file": "0211_Interval_Amqp_Automation_Scheduled.json",
+      "category": "Interval",
+      "id": "1DyjeRQcoRK0jl7Z",
+      "name": "[Interval] Smart Factory Data Generator",
+      "status": "imported",
+      "score": 35
+    },
+    "Invoiceninja": {
+      "file": "1004_Invoiceninja_Automate_Triggered.json",
+      "category": "Invoiceninja",
+      "id": "RI5yKl7SoGsOnZWH",
+      "name": "[Invoiceninja] Invoiceninjatrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Jotform": {
+      "file": "1010_Jotform_Automate_Triggered.json",
+      "category": "Jotform",
+      "id": "vFBcFvaVnyAJGxtX",
+      "name": "[Jotform] Jotformtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Keap": {
+      "file": "1023_Keap_Automate_Triggered.json",
+      "category": "Keap",
+      "id": "ps0LF5ty4u8tmJrP",
+      "name": "[Keap] Keaptrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Mailcheck": {
+      "file": "0026_Mailcheck_Airtable_Monitor.json",
+      "category": "Mailcheck",
+      "id": "w3dxJfLEuae47UzT",
+      "name": "[Mailcheck] Airtable Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Mailchimp": {
+      "file": "0345_Mailchimp_Cron_Create_Scheduled.json",
+      "category": "Mailchimp",
+      "id": "jw40patGETjahVL5",
+      "name": "[Mailchimp] Create entry in Mailchimp from Airtable",
+      "status": "imported",
+      "score": 34
+    },
+    "Matrix": {
+      "file": "1236_Matrix_Cron_Automate_Scheduled.json",
+      "category": "Matrix",
+      "id": "cLkOO18ELet2sKBL",
+      "name": "[Matrix] Coffee Bot (Matrix)",
+      "status": "imported",
+      "score": 86
+    },
+    "Mattermost": {
+      "file": "0301_Mattermost_Noop_Automation_Webhook.json",
+      "category": "Mattermost",
+      "id": "cDUUKMke8RSo19xW",
+      "name": "[Mattermost] Gender Inclusive Language",
+      "status": "imported",
+      "score": 85
+    },
+    "Microsoftexcel": {
+      "file": "0258_Microsoftexcel_Manual_Create_Triggered.json",
+      "category": "Microsoftexcel",
+      "id": "LDXq71kTXN5uF8tt",
+      "name": "[Microsoftexcel] Manualtrigger Workflow",
+      "status": "imported",
+      "score": 43
+    },
+    "Mqtt": {
+      "file": "0992_Mqtt_Send_Triggered.json",
+      "category": "Mqtt",
+      "id": "yooxDb8JRK4rg8kv",
+      "name": "[Mqtt] Receive messages for a MQTT queue",
+      "status": "imported",
+      "score": 32
+    },
+    "N8ntrainingcustomermessenger": {
+      "file": "0230_N8Ntrainingcustomermessenger_Wait_Create_Triggered.json",
+      "category": "N8ntrainingcustomermessenger",
+      "id": "xRCHBH1s79UKL9UY",
+      "name": "[N8ntrainingcustomermessenger] Manualtrigger Workflow",
+      "status": "imported",
+      "score": 44
+    },
+    "Netlify": {
+      "file": "0103_Netlify_Airtable_Automate_Triggered.json",
+      "category": "Netlify",
+      "id": "jFuZqCN9r9poZGvb",
+      "name": "[Netlify] Netlifytrigger Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    "Nocodb": {
+      "file": "0193_Nocodb_Telegram_Create_Webhook.json",
+      "category": "Nocodb",
+      "id": "cpwdy1nhEKD5Bosk",
+      "name": "[Nocodb] Production Workflow",
+      "status": "imported",
+      "score": 49
+    },
+    "Noop": {
+      "file": "0083_Noop_HTTP_Automation_Webhook.json",
+      "category": "Noop",
+      "id": "rtxoDNFpRagSATWt",
+      "name": "[Noop] Plex Automatic Throttler",
+      "status": "imported",
+      "score": 102
+    },
+    "Notion": {
+      "file": "0142_Notion_Webhook_Create_Webhook.json",
+      "category": "Notion",
+      "id": "LGxaKipnqwcMFn5h",
+      "name": "[Notion] Production Workflow",
+      "status": "imported",
+      "score": 54
+    },
+    "Onfleet": {
+      "file": "0187_Onfleet_GoogleDrive_Create_Triggered.json",
+      "category": "Onfleet",
+      "id": "McUetnA4gXQmrYpc",
+      "name": "[Onfleet] Create an Onfleet task when a file in Google Drive is updated",
+      "status": "imported",
+      "score": 33
+    },
+    "Openweathermap": {
+      "file": "1101_Openweathermap_Twilio_Automate_Scheduled.json",
+      "category": "Openweathermap",
+      "id": "HDS3X9hP1cUbZiFn",
+      "name": "[Openweathermap] Creating your first workflow",
+      "status": "imported",
+      "score": 86
+    },
+    "Paypal": {
+      "file": "0965_Paypal_Update_Triggered.json",
+      "category": "Paypal",
+      "id": "gl8t1E621BntIQ5Z",
+      "name": "[Paypal] Receive updates when a billing plan is activated in PayPal",
+      "status": "imported",
+      "score": 32
+    },
+    "Posthog": {
+      "file": "1217_Posthog_Webhook_Automate_Webhook.json",
+      "category": "Posthog",
+      "id": "ZCdjSPGvS4DO57Y4",
+      "name": "[Posthog] Production Workflow",
+      "status": "imported",
+      "score": 33
+    },
+    "Postmark": {
+      "file": "0968_Postmark_Update_Triggered.json",
+      "category": "Postmark",
+      "id": "d9C5sBb75EtnC38s",
+      "name": "[Postmark] Receive updates when an email is bounced or opened",
+      "status": "imported",
+      "score": 32
+    },
+    "Process": {
+      "file": "0009_Process.json",
+      "category": "Process",
+      "id": "KkMFKA83F4FMEo3Q",
+      "name": "[Process] Function Workflow",
+      "status": "imported",
+      "score": 37
+    },
+    "Quickbooks": {
+      "file": "1208_Quickbooks_Automate.json",
+      "category": "Quickbooks",
+      "id": "NzaBdTjUAtNAxbj9",
+      "name": "[Quickbooks] Quickbooks Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Raindrop": {
+      "file": "1209_Raindrop_Automate.json",
+      "category": "Raindrop",
+      "id": "WZMQ1C5J1v8BQdWy",
+      "name": "[Raindrop] Raindrop Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Readbinaryfile": {
+      "file": "0749_Readbinaryfile_Movebinarydata_Send_Scheduled.json",
+      "category": "Readbinaryfile",
+      "id": "6SBdh2LeobsRzuva",
+      "name": "[Readbinaryfile] SIGNL4 Alert",
+      "status": "imported",
+      "score": 90
+    },
+    "Shopify": {
+      "file": "0268_Shopify_Zendesk_Create_Triggered.json",
+      "category": "Shopify",
+      "id": "a4aBmlSjfAQ1YzJa",
+      "name": "[Shopify] Set Workflow",
+      "status": "imported",
+      "score": 40
+    },
+    "Slack": {
+      "file": "0940_Slack_Manual_Automation_Scheduled.json",
+      "category": "Slack",
+      "id": "G1VMsSHOlnskoFFV",
+      "name": "[Slack] Orlen",
+      "status": "imported",
+      "score": 101
+    },
+    "Splitinbatches": {
+      "file": "0070_Splitinbatches_Notion_Export_Scheduled.json",
+      "category": "Splitinbatches",
+      "id": "poACVkz0eofBkJkh",
+      "name": "[Splitinbatches] Archive empty pages in Notion Database",
+      "status": "imported",
+      "score": 41
+    },
+    "Sse": {
+      "file": "1084_Sse_Automation_Triggered.json",
+      "category": "Sse",
+      "id": "TvJ8if9bgD4ahxP4",
+      "name": "[Sse] Ssetrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Surveymonkey": {
+      "file": "1020_Surveymonkey_Automate_Triggered.json",
+      "category": "Surveymonkey",
+      "id": "pDonuyD7T9JIgDiW",
+      "name": "[Surveymonkey] Surveymonkeytrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    "Taiga": {
+      "file": "1114_Taiga_Update_Triggered.json",
+      "category": "Taiga",
+      "id": "RhIPEhmOjaVRQOfU",
+      "name": "[Taiga] Receive updates when an event occurs in Taiga",
+      "status": "imported",
+      "score": 32
+    },
+    "Templates": {
+      "name": "[Templates] Scalable Webhook Orchestrator",
+      "status": "skipped"
+    },
+    "Thehive": {
+      "file": "0205_Thehive_Update_Triggered.json",
+      "category": "Thehive",
+      "id": "00xnz4wjwAm3IlCQ",
+      "name": "[Thehive] Receive updates when an event occurs in TheHive",
+      "status": "imported",
+      "score": 32
+    },
+    "Toggl": {
+      "file": "0147_Toggl_Create_Triggered.json",
+      "category": "Toggl",
+      "id": "V0G8lgk1NqcqDpXP",
+      "name": "[Toggl] Get new time entries from Toggl",
+      "status": "imported",
+      "score": 32
+    },
+    "Travisci": {
+      "file": "0060_Travisci_GitHub_Automate_Triggered.json",
+      "category": "Travisci",
+      "id": "9TVoiQ6xiufUUtkR",
+      "name": "[Travisci] Githubtrigger Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Twilio": {
+      "file": "0354_Twilio_Typeform_Send_Triggered.json",
+      "category": "Twilio",
+      "id": "RWS5rrAdBSPETNLs",
+      "name": "[Twilio] Send Typeforms leads via Whatsapp (Twilio)",
+      "status": "imported",
+      "score": 84
+    },
+    "Twitter": {
+      "file": "1212_Twitter_Slack_Automation_Scheduled.json",
+      "category": "Twitter",
+      "id": "WNY38yYzIPqoTQNf",
+      "name": "[Twitter] Scrape Twitter for mentions of company",
+      "status": "imported",
+      "score": 88
+    },
+    "Typeform": {
+      "file": "0215_Typeform_Clickup_Automation_Triggered.json",
+      "category": "Typeform",
+      "id": "Dw3iP5y0sp95EDBX",
+      "name": "[Typeform] User Request Management",
+      "status": "imported",
+      "score": 88
+    },
+    "Uptimerobot": {
+      "file": "0050_Uptimerobot_Automate.json",
+      "category": "Uptimerobot",
+      "id": "0BYD8c1BcgZGqIpe",
+      "name": "[Uptimerobot] Uptimerobot Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Webflow": {
+      "file": "0953_Webflow_Update_Triggered.json",
+      "category": "Webflow",
+      "id": "0tbcTSV5o9wg6x8y",
+      "name": "[Webflow] Receive updates when a form submission occurs in your Webflow website",
+      "status": "imported",
+      "score": 32
+    },
+    "Wise": {
+      "file": "1229_Wise_Automate.json",
+      "category": "Wise",
+      "id": "RAsH5eJg77kjuoTt",
+      "name": "[Wise] Wise Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    "Woocommerce": {
+      "file": "1151_Woocommerce_Slack_Create_Triggered.json",
+      "category": "Woocommerce",
+      "id": "ACGeo9qdN6M4TPow",
+      "name": "[Woocommerce] New WooCommerce order to Slack",
+      "status": "imported",
+      "score": 34
+    },
+    "Writebinaryfile": {
+      "file": "0010_Writebinaryfile_Create.json",
+      "category": "Writebinaryfile",
+      "id": "nFeEvro7x1U1pC4I",
+      "name": "[Writebinaryfile] Writebinaryfile Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    "Wufoo": {
+      "file": "1129_Wufoo_Update_Triggered.json",
+      "category": "Wufoo",
+      "id": "VS0R4rXA1hPVsLhl",
+      "name": "[Wufoo] Receive updates when a form is submitted in Wufoo",
+      "status": "imported",
+      "score": 32
+    },
+    "Youtube": {
+      "file": "0197_Youtube_Telegram_Send_Scheduled.json",
+      "category": "Youtube",
+      "id": "J85yRMlC5G6gkYJZ",
+      "name": "[Youtube] Set Workflow",
+      "status": "imported",
+      "score": 37
+    },
+    "Zohocrm": {
+      "file": "0086_Zohocrm_Trello_Create_Triggered.json",
+      "category": "Zohocrm",
+      "id": "K8qtsTokL10GMVZN",
+      "name": "[Zohocrm] Zohocrm Workflow",
+      "status": "imported",
+      "score": 40
+    },
+    "Figma": {
+      "file": "1069_Figma_Stickynote_Update_Triggered.json",
+      "category": "Figma",
+      "id": "0O40FpsARL6tghmu",
+      "name": "[Figma] Automate Figma Versioning and Jira Updates with n8n Webhook Integration",
+      "status": "imported",
+      "score": 85
+    },
+    "Gmailtool": {
+      "file": "1613_Gmailtool_Stickynote_Automation_Triggered.json",
+      "category": "Gmailtool",
+      "id": "CNclLhANVo03jAIK",
+      "name": "[Gmailtool] Gmail MCP Server",
+      "status": "imported",
+      "score": 109
+    },
+    "Hunter": {
+      "file": "0361_Hunter_Noop_Send_Triggered.json",
+      "category": "Hunter",
+      "id": "LSxnBszDdtGb3GBZ",
+      "name": "[Hunter] Email form",
+      "status": "imported",
+      "score": 88
+    },
+    "Jira": {
+      "file": "1769_Jira_Stickynote_Sync_Triggered.json",
+      "category": "Jira",
+      "id": "aXR7A6rMIDMzNQsw",
+      "name": "[Jira] Sync Jira issues with subsequent comments to Notion database",
+      "status": "imported",
+      "score": 41
+    },
+    "Mailjet": {
+      "file": "1956_Mailjet_Gmail_Create_Triggered.json",
+      "category": "Mailjet",
+      "id": "tGyMgSD9YvafQCTc",
+      "name": "[Mailjet] Forward Netflix emails to multiple email addresses with GMail and Mailjet",
+      "status": "imported",
+      "score": 38
+    },
+    "Trello": {
+      "file": "1302_Trello_Limit_Automate_Scheduled.json",
+      "category": "Trello",
+      "id": "j94PdRwVqzVlaFfL",
+      "name": "[Trello] Scheduletrigger Workflow",
+      "status": "imported",
+      "score": 116
+    }
+  },
+  "details": [
+    {
+      "file": "0057_Activecampaign_Create_Triggered.json",
+      "category": "Activecampaign",
+      "id": "HFLhVkkzMAm3KSKp",
+      "name": "[Activecampaign] Receive updates when a new account is added by an admin in ActiveCampaign",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1002_Acuityscheduling_Automate_Triggered.json",
+      "category": "Acuityscheduling",
+      "id": "I9MAsE7bnL64wlxp",
+      "name": "[Acuityscheduling] Acuityschedulingtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1085_Affinity_Create_Triggered.json",
+      "category": "Affinity",
+      "id": "DVeMTsJWoEnowWMX",
+      "name": "[Affinity] Receive updates when a new list is created in Affinity",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0681_Aggregate_HTTP_Create_Webhook.json",
+      "category": "Aggregate",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.4cc416aa-50bd-4b60-ae51-887c4ee97c88 (unknown_connection_source): Connection source \\\"4cc416aa-50bd-4b60-ae51-887c4ee97c88\\\" does not reference an existing node; connections.4cc416aa-50bd-4b60-ae51-887c4ee97c88.main[0][0].node (unknown_connectio",
+      "score": 86
+    },
+    {
+      "file": "0756_Airtable_Create_Triggered.json",
+      "category": "Airtable",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e47a166f-3e70-433e-ad0d-2100309cac92 (unknown_connection_source): Connection source \\\"e47a166f-3e70-433e-ad0d-2100309cac92\\\" does not reference an existing node; connections.e47a166f-3e70-433e-ad0d-2100309cac92.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1261_Airtabletool_Stickynote_Automation_Triggered.json",
+      "category": "Airtabletool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 66
+    },
+    {
+      "file": "1681_Airtoptool_Slack_Automation_Triggered.json",
+      "category": "Airtoptool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 125
+    },
+    {
+      "file": "0138_Amqp_Send_Triggered.json",
+      "category": "Amqp",
+      "id": "mwPu9RQwPkD14GOF",
+      "name": "[Amqp] Receive messages for an ActiveMQ queue via AMQP Trigger",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1224_Apitemplateio_Typeform_Automation_Triggered.json",
+      "category": "Apitemplateio",
+      "id": "ZEpw6QtkU9SvmrQd",
+      "name": "[Apitemplateio] Production Workflow",
+      "status": "imported",
+      "score": 33
+    },
+    {
+      "file": "0241_Asana_Notion_Create_Triggered.json",
+      "category": "Asana",
+      "id": "5iUP2ZVVcAWxgvF5",
+      "name": "[Asana] If Workflow",
+      "status": "imported",
+      "score": 41
+    },
+    {
+      "file": "1060_Automate_Webhook.json",
+      "category": "Automate",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 54
+    },
+    {
+      "file": "1265_Automation_Triggered.json",
+      "category": "Automation",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a8f0ad1-1c00-4043-b3e5-c88521140a1a (unknown_connection_source): Connection source \\\"7a8f0ad1-1c00-4043-b3e5-c88521140a1a\\\" does not reference an existing node; connections.7a8f0ad1-1c00-4043-b3e5-c88521140a1a.main[0][0].node (unknown_connectio",
+      "score": 51
+    },
+    {
+      "file": "1227_Autopilot_Automate.json",
+      "category": "Autopilot",
+      "id": "47KcBmFmLoUjOPTZ",
+      "name": "[Autopilot] Autopilot Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "0150_Awsrekognition_GoogleSheets_Automation_Webhook.json",
+      "category": "Awsrekognition",
+      "id": "x3tEk1BAdnKU3vHX",
+      "name": "[Awsrekognition] Production Workflow",
+      "status": "imported",
+      "score": 38
+    },
+    {
+      "file": "0149_Awss3_Wait_Automate_Triggered.json",
+      "category": "Awss3",
+      "id": "A2C4VbPG4MfTMmQy",
+      "name": "[Awss3] Googlesheets Workflow",
+      "status": "imported",
+      "score": 39
+    },
+    {
+      "file": "0984_Awssns_Automate_Triggered.json",
+      "category": "Awssns",
+      "id": "lyeZH4TS3ZqWQORN",
+      "name": "[Awssns] Awssnstrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0148_Awstextract_Telegram_Automate_Triggered.json",
+      "category": "Awstextract",
+      "id": "s6BcCa8MkE6m9Jtk",
+      "name": "[Awstextract] Awstextract Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "0525_Bannerbear_Discord_Create_Webhook.json",
+      "category": "Bannerbear",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.dea26687-4060-488b-a09f-e21900fec2fc (unknown_connection_source): Connection source \\\"dea26687-4060-488b-a09f-e21900fec2fc\\\" does not reference an existing node; connections.dea26687-4060-488b-a09f-e21900fec2fc.main[0][0].node (unknown_connectio",
+      "score": 61
+    },
+    {
+      "file": "1822_Baserow_Stickynote_Automation_Webhook.json",
+      "category": "Baserow",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 54
+    },
+    {
+      "file": "0403_Beeminder_Strava_Create_Triggered.json",
+      "category": "Beeminder",
+      "id": "cCkt82ZZmich0SqP",
+      "name": "[Beeminder] Add a datapoint to Beeminder when new activity is added to Strava",
+      "status": "imported",
+      "score": 33
+    },
+    {
+      "file": "0999_Bitbucket_Automate_Triggered.json",
+      "category": "Bitbucket",
+      "id": "SC1CKMUx57zz1dPf",
+      "name": "[Bitbucket] Bitbuckettrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0910_Bitly_Datetime_Update_Webhook.json",
+      "category": "Bitly",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196 (unknown_connection_source): Connection source \\\"b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196\\\" does not reference an existing node; connections.b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196.main[0][0].node (unknown_connectio",
+      "score": 255
+    },
+    {
+      "file": "0003_Bitwarden_Automate.json",
+      "category": "Bitwarden",
+      "id": "QA5fACN2qoGWZmVy",
+      "name": "[Bitwarden] Bitwarden Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "1031_Box_Automate_Triggered.json",
+      "category": "Box",
+      "id": "gMd9N6I5FcYfRH4M",
+      "name": "[Box] Boxtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "2058_Calcslive_Engineering_Calculations_Manual.json",
+      "category": "Calcslive",
+      "id": "kIc5xU236MrAhBI6",
+      "name": "[Calcslive] CalcsLive Demo Workflow Template",
+      "status": "imported",
+      "score": 27
+    },
+    {
+      "file": "0660_Calendly_Noop_Create_Triggered.json",
+      "category": "Calendly",
+      "id": "w8ebBgINHskPwAZU",
+      "name": "[Calendly] Klicktipp Workflow",
+      "status": "imported",
+      "score": 60
+    },
+    {
+      "file": "0041_Chargebee_Update_Triggered.json",
+      "category": "Chargebee",
+      "id": "oDrYVFEL8ciy1qKs",
+      "name": "[Chargebee] Receive updates for events in Chargebee",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0469_Clickup_Respondtowebhook_Create_Webhook.json",
+      "category": "Clickup",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c39381ac-4795-4408-9383-7bae62755569 (unknown_connection_source): Connection source \\\"c39381ac-4795-4408-9383-7bae62755569\\\" does not reference an existing node; connections.c39381ac-4795-4408-9383-7bae62755569.main[0][0].node (unknown_connectio",
+      "score": 61
+    },
+    {
+      "file": "0750_Clockify_Webhook_Sync_Webhook.json",
+      "category": "Clockify",
+      "id": "WVZoFlviT66wPHjf",
+      "name": "[Clockify] Syncro to Clockify",
+      "status": "imported",
+      "score": 83
+    },
+    {
+      "file": "1836_Code_Googledocs_Automation_Webhook.json",
+      "category": "Code",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 195
+    },
+    {
+      "file": "0177_Coingecko_Cron_Update_Scheduled.json",
+      "category": "Coingecko",
+      "id": "DJiywcsnGsh4UO4K",
+      "name": "[Coingecko] Update Crypto Values",
+      "status": "imported",
+      "score": 39
+    },
+    {
+      "file": "0623_Comparedatasets_Manual_Create_Triggered.json",
+      "category": "Comparedatasets",
+      "id": "Z5VA0GZO1q3rgVYv",
+      "name": "[Comparedatasets] Comparedatasets Workflow",
+      "status": "imported",
+      "score": 43
+    },
+    {
+      "file": "1294_Compression_Manual_Automation_Webhook.json",
+      "category": "Compression",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 68
+    },
+    {
+      "file": "0723_Convertkit_Create_Triggered.json",
+      "category": "Convertkit",
+      "id": "PTiU5XX1sVM9e0UG",
+      "name": "[Convertkit] Receive updates when a subscriber is added through a form in ConvertKit",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1985_Converttofile_HTTP_Automation_Webhook.json",
+      "category": "Converttofile",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 92
+    },
+    {
+      "file": "1006_Copper_Automate_Triggered.json",
+      "category": "Copper",
+      "id": "Oxfhdj9JCewgUOQm",
+      "name": "[Copper] Coppertrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0972_Cortex_Emailreadimap_Send.json",
+      "category": "Cortex",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a1b8f208-fd19-4b4e-b3b1-840b77c28440 (unknown_connection_source): Connection source \\\"a1b8f208-fd19-4b4e-b3b1-840b77c28440\\\" does not reference an existing node; connections.a1b8f208-fd19-4b4e-b3b1-840b77c28440.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "1124_Create.json",
+      "category": "Create",
+      "id": "gcFYZQhgaVtFyGFH",
+      "name": "[Create] Function Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "0822_Cron_Postgres_Automation_Scheduled.json",
+      "category": "Cron",
+      "id": "zrRKKU90WVOghEW9",
+      "name": "[Cron] Postgres Data Ingestion",
+      "status": "imported",
+      "score": 84
+    },
+    {
+      "file": "0042_Crypto_Airtable_Update_Webhook.json",
+      "category": "Crypto",
+      "id": "WjJqtdfSMurKPLlW",
+      "name": "[Crypto] Production Workflow",
+      "status": "imported",
+      "score": 77
+    },
+    {
+      "file": "0738_Customerio_Update_Triggered.json",
+      "category": "Customerio",
+      "id": "wgYcPeImfLHlkMpI",
+      "name": "[Customerio] Receive updates when a subscriber unsubscribes in Customer.io",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1296_Datetime_Splitout_Process.json",
+      "category": "Datetime",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 146
+    },
+    {
+      "file": "1184_Debughelper_HTTP_Create_Webhook.json",
+      "category": "Debughelper",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 77
+    },
+    {
+      "file": "2054_Deep_Research_Report_Generation_With_Open_Router_Google_Search_Webhook_Telegram_and_Notion.json",
+      "category": "Deep",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 113
+    },
+    {
+      "file": "2028_Discord_Hunter_Automate_Triggered.json",
+      "category": "Discord",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 58
+    },
+    {
+      "file": "1913_Discordtool_Stickynote_Automation_Webhook.json",
+      "category": "Discordtool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 122
+    },
+    {
+      "file": "0969_Dropbox_Manual_Automate_Webhook.json",
+      "category": "Dropbox",
+      "id": "IMux7OqH5luxJEy6",
+      "name": "[Dropbox] Workflow management",
+      "status": "imported",
+      "score": 110
+    },
+    {
+      "file": "0575_Editimage_Manual_Update_Webhook.json",
+      "category": "Editimage",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.d60214c6-c67e-4433-9121-4d54f782b19d (unknown_connection_source): Connection source \\\"d60214c6-c67e-4433-9121-4d54f782b19d\\\" does not reference an existing node; connections.d60214c6-c67e-4433-9121-4d54f782b19d.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0616_Elasticsearch_Cron_Create_Webhook.json",
+      "category": "Elasticsearch",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a2c6bd3d-c65d-4653-8183-9525a4c3af79 (unknown_connection_source): Connection source \\\"a2c6bd3d-c65d-4653-8183-9525a4c3af79\\\" does not reference an existing node; connections.a2c6bd3d-c65d-4653-8183-9525a4c3af79.main[0][0].node (unknown_connectio",
+      "score": 50
+    },
+    {
+      "file": "1427_Emailreadimap_Manual_Send_Webhook.json",
+      "category": "Emailreadimap",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 86
+    },
+    {
+      "file": "1628_Emailsend_Code_Automation_Webhook.json",
+      "category": "Emailsend",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 91
+    },
+    {
+      "file": "1214_Emelia_Automate.json",
+      "category": "Emelia",
+      "id": "1ICvhaYmIRGxIH8N",
+      "name": "[Emelia] Emelia Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "0945_Error_Code_Send_Triggered.json",
+      "category": "Error",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 109
+    },
+    {
+      "file": "1007_Eventbrite_Automate_Triggered.json",
+      "category": "Eventbrite",
+      "id": "rZ3Jy5iqlHdTmrAF",
+      "name": "[Eventbrite] Eventbritetrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0534_Executecommand_Localfile_Process_Triggered.json",
+      "category": "Executecommand",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c92e3d01-4385-4e99-a9a7-77279b3d9cb3 (unknown_connection_source): Connection source \\\"c92e3d01-4385-4e99-a9a7-77279b3d9cb3\\\" does not reference an existing node; connections.c92e3d01-4385-4e99-a9a7-77279b3d9cb3.main[0][0].node (unknown_connectio",
+      "score": 62
+    },
+    {
+      "file": "0569_Executeworkflow_Telegram_Update_Triggered.json",
+      "category": "Executeworkflow",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91 (unknown_connection_source): Connection source \\\"5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91\\\" does not reference an existing node; connections.5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91.main[0][0].node (unknown_connectio",
+      "score": 95
+    },
+    {
+      "file": "1754_Executiondata_Slack_Automate_Webhook.json",
+      "category": "Executiondata",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 111
+    },
+    {
+      "file": "1597_Export.json",
+      "category": "Export",
+      "id": "gP7jmkpUtOldxo1I",
+      "name": "[Export] Unnamed Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0646_Extractfromfile_Form_Export_Webhook.json",
+      "category": "Extractfromfile",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b82476c8-b285-467f-b344-e1f667f42479 (unknown_connection_source): Connection source \\\"b82476c8-b285-467f-b344-e1f667f42479\\\" does not reference an existing node; connections.b82476c8-b285-467f-b344-e1f667f42479.main[0][0].node (unknown_connectio",
+      "score": 118
+    },
+    {
+      "file": "0123_Facebook_Mattermost_Update_Triggered.json",
+      "category": "Facebook",
+      "id": "C3wI9i0itbG92fwq",
+      "name": "[Facebook] Receive a Mattermost message when a user updates their profile on Facebook",
+      "status": "imported",
+      "score": 33
+    },
+    {
+      "file": "0896_Facebookleadads_Stickynote_Automate_Triggered.json",
+      "category": "Facebookleadads",
+      "id": "NpPUCt7tfkCqZGFR",
+      "name": "[Facebookleadads] Stickynote Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "1069_Figma_Stickynote_Update_Triggered.json",
+      "category": "Figma",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 85
+    },
+    {
+      "file": "1570_Filter_Summarize_Automation_Triggered.json",
+      "category": "Filter",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 104
+    },
+    {
+      "file": "0133_Flow_Update_Triggered.json",
+      "category": "Flow",
+      "id": "0cyNB8jME5L8OQl3",
+      "name": "[Flow] Receive updates for specified tasks in Flow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1420_Form_Extractfromfile_Automate_Triggered.json",
+      "category": "Form",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 113
+    },
+    {
+      "file": "0266_Functionitem_Zendesk_Create_Webhook.json",
+      "category": "Functionitem",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a8a3bf3-9f57-40ad-a31f-45522264f101 (unknown_connection_source): Connection source \\\"7a8a3bf3-9f57-40ad-a31f-45522264f101\\\" does not reference an existing node; connections.7a8a3bf3-9f57-40ad-a31f-45522264f101.main[0][0].node (unknown_connectio",
+      "score": 112
+    },
+    {
+      "file": "1202_Getresponse_Airtable_Import_Triggered.json",
+      "category": "Getresponse",
+      "id": "32YofT6cYtYPbPiD",
+      "name": "[Getresponse] Airtable Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "1068_GitHub_Slack_Automation_Triggered.json",
+      "category": "Github",
+      "id": "kQz1R1WfTenrYPZJ",
+      "name": "[Github] Extranet Releases",
+      "status": "imported",
+      "score": 83
+    },
+    {
+      "file": "1895_Gitlab_Code_Automation_Webhook.json",
+      "category": "Gitlab",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 88
+    },
+    {
+      "file": "1914_Gmail_Stickynote_Send_Triggered.json",
+      "category": "Gmail",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 111
+    },
+    {
+      "file": "1613_Gmailtool_Stickynote_Automation_Triggered.json",
+      "category": "Gmailtool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 109
+    },
+    {
+      "file": "0475_Googleanalytics_Code_Automate_Scheduled.json",
+      "category": "Googleanalytics",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 89
+    },
+    {
+      "file": "0806_Googlebigquery_Stickynote_Automate_Triggered.json",
+      "category": "Googlebigquery",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.53b36910-966f-45ba-a425-a3260a55059f (unknown_connection_source): Connection source \\\"53b36910-966f-45ba-a425-a3260a55059f\\\" does not reference an existing node; connections.53b36910-966f-45ba-a425-a3260a55059f.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0647_GoogleCalendar_Form_Create_Triggered.json",
+      "category": "Googlecalendar",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.22e03fec-bd56-4fc3-864a-f1e81a864cb5 (unknown_connection_source): Connection source \\\"22e03fec-bd56-4fc3-864a-f1e81a864cb5\\\" does not reference an existing node; connections.22e03fec-bd56-4fc3-864a-f1e81a864cb5.main[0][0].node (unknown_connectio",
+      "score": 151
+    },
+    {
+      "file": "1872_Googlecalendartool_Automation_Triggered.json",
+      "category": "Googlecalendartool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 104
+    },
+    {
+      "file": "1239_Googlecontacts_Schedule_Send_Scheduled.json",
+      "category": "Googlecontacts",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 53
+    },
+    {
+      "file": "1287_Googledocs_Googledrivetool_Monitor_Triggered.json",
+      "category": "Googledocs",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 116
+    },
+    {
+      "file": "1673_GoogleDrive_GoogleSheets_Automation_Triggered.json",
+      "category": "Googledrive",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 108
+    },
+    {
+      "file": "0875_Googledrivetool_Extractfromfile_Import_Triggered.json",
+      "category": "Googledrivetool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6be1ff49-5edc-42d2-87de-09d207ee7733 (unknown_connection_source): Connection source \\\"6be1ff49-5edc-42d2-87de-09d207ee7733\\\" does not reference an existing node; connections.6be1ff49-5edc-42d2-87de-09d207ee7733.main[0][0].node (unknown_connectio",
+      "score": 63
+    },
+    {
+      "file": "1661_GoogleSheets_Stickynote_Monitor_Triggered.json",
+      "category": "Googlesheets",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 106
+    },
+    {
+      "file": "1133_Googlesheetstool_Automation_Triggered.json",
+      "category": "Googlesheetstool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 54
+    },
+    {
+      "file": "0754_Googleslides_Noop_Automation_Triggered.json",
+      "category": "Googleslides",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 113
+    },
+    {
+      "file": "0881_Googletasks_HTTP_Update_Webhook.json",
+      "category": "Googletasks",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b1b1616c-68f7-4911-b58d-8792ac4e822c (unknown_connection_source): Connection source \\\"b1b1616c-68f7-4911-b58d-8792ac4e822c\\\" does not reference an existing node; connections.b1b1616c-68f7-4911-b58d-8792ac4e822c.main[0][0].node (unknown_connectio",
+      "score": 62
+    },
+    {
+      "file": "1103_Googletaskstool_Telegram_Automation_Webhook.json",
+      "category": "Googletaskstool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 103
+    },
+    {
+      "file": "0788_Googletranslate_Noop_Create_Webhook.json",
+      "category": "Googletranslate",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.9cfa6722-ff5e-4ee2-a4ca-2b4175767c84 (unknown_connection_source): Connection source \\\"9cfa6722-ff5e-4ee2-a4ca-2b4175767c84\\\" does not reference an existing node; connections.9cfa6722-ff5e-4ee2-a4ca-2b4175767c84.main[0][0].node (unknown_connectio",
+      "score": 67
+    },
+    {
+      "file": "1213_Gotowebinar_Automate.json",
+      "category": "Gotowebinar",
+      "id": "4b5IZY20Vh3ZmtrP",
+      "name": "[Gotowebinar] Gotowebinar Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "0116_Graphql_Discord_Automate_Scheduled.json",
+      "category": "Graphql",
+      "id": "rP1PzxgtDLSh9X7B",
+      "name": "[Graphql] Cron Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "0479_Grist_Stickynote_Create_Webhook.json",
+      "category": "Grist",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.93eba4f0-218d-47d3-a55f-09d490d5e0bb (unknown_connection_source): Connection source \\\"93eba4f0-218d-47d3-a55f-09d490d5e0bb\\\" does not reference an existing node; connections.93eba4f0-218d-47d3-a55f-09d490d5e0bb.main[0][0].node (unknown_connectio",
+      "score": 52
+    },
+    {
+      "file": "0843_Gumroad_Update_Triggered.json",
+      "category": "Gumroad",
+      "id": "QY0WLftNGWKyL54c",
+      "name": "[Gumroad] Receive updates when a sale is made in Gumroad",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1079_Helpscout_Create_Triggered.json",
+      "category": "Helpscout",
+      "id": "S2BIVSDFFYqmLNQD",
+      "name": "[Helpscout] Receive updates when a customer is created in HelpScout",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0739_HTTP_Form_Automate_Webhook.json",
+      "category": "Http",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 145
+    },
+    {
+      "file": "0920_HubSpot_Splitout_Create_Webhook.json",
+      "category": "Hubspot",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b9256d00-9dff-432a-a678-e71a4074b26c (unknown_connection_source): Connection source \\\"b9256d00-9dff-432a-a678-e71a4074b26c\\\" does not reference an existing node; connections.b9256d00-9dff-432a-a678-e71a4074b26c.main[0][0].node (unknown_connectio",
+      "score": 106
+    },
+    {
+      "file": "0043_Humanticai_Calendly_Automate_Triggered.json",
+      "category": "Humanticai",
+      "id": "jvoT2qiZeFP9BiwE",
+      "name": "[Humanticai] Notion Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "0361_Hunter_Noop_Send_Triggered.json",
+      "category": "Hunter",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 88
+    },
+    {
+      "file": "0413_Intercom_Code_Create_Webhook.json",
+      "category": "Intercom",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.236436e0-1fc9-4411-b34c-946246ecbe19 (unknown_connection_source): Connection source \\\"236436e0-1fc9-4411-b34c-946246ecbe19\\\" does not reference an existing node; connections.236436e0-1fc9-4411-b34c-946246ecbe19.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0211_Interval_Amqp_Automation_Scheduled.json",
+      "category": "Interval",
+      "id": "1DyjeRQcoRK0jl7Z",
+      "name": "[Interval] Smart Factory Data Generator",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "1004_Invoiceninja_Automate_Triggered.json",
+      "category": "Invoiceninja",
+      "id": "RI5yKl7SoGsOnZWH",
+      "name": "[Invoiceninja] Invoiceninjatrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1769_Jira_Stickynote_Sync_Triggered.json",
+      "category": "Jira",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 41
+    },
+    {
+      "file": "0604_Jiratool_Schedule_Create_Scheduled.json",
+      "category": "Jiratool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.645799b0-7ddb-4acb-a95d-3b04eadff445 (unknown_connection_source): Connection source \\\"645799b0-7ddb-4acb-a95d-3b04eadff445\\\" does not reference an existing node; connections.645799b0-7ddb-4acb-a95d-3b04eadff445.main[0][0].node (unknown_connectio",
+      "score": 92
+    },
+    {
+      "file": "1010_Jotform_Automate_Triggered.json",
+      "category": "Jotform",
+      "id": "vFBcFvaVnyAJGxtX",
+      "name": "[Jotform] Jotformtrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1023_Keap_Automate_Triggered.json",
+      "category": "Keap",
+      "id": "ps0LF5ty4u8tmJrP",
+      "name": "[Keap] Keaptrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0504_Lemlist_Slack_Create_Webhook.json",
+      "category": "Lemlist",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.79d17d20-a60a-4b5a-a83c-821cac265b17 (unknown_connection_source): Connection source \\\"79d17d20-a60a-4b5a-a83c-821cac265b17\\\" does not reference an existing node; connections.79d17d20-a60a-4b5a-a83c-821cac265b17.main[0][0].node (unknown_connectio",
+      "score": 73
+    },
+    {
+      "file": "1711_Limit_Code_Automate_Webhook.json",
+      "category": "Limit",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 265
+    },
+    {
+      "file": "1951_Linkedin_Webhook_Automate_Webhook.json",
+      "category": "Linkedin",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 141
+    },
+    {
+      "file": "0535_Localfile_Manual_Create_Webhook.json",
+      "category": "Localfile",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.1fd14832-aafe-4d72-b4f2-7afc72df97dc (unknown_connection_source): Connection source \\\"1fd14832-aafe-4d72-b4f2-7afc72df97dc\\\" does not reference an existing node; connections.1fd14832-aafe-4d72-b4f2-7afc72df97dc.main[0][0].node (unknown_connectio",
+      "score": 94
+    },
+    {
+      "file": "0026_Mailcheck_Airtable_Monitor.json",
+      "category": "Mailcheck",
+      "id": "w3dxJfLEuae47UzT",
+      "name": "[Mailcheck] Airtable Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "0345_Mailchimp_Cron_Create_Scheduled.json",
+      "category": "Mailchimp",
+      "id": "jw40patGETjahVL5",
+      "name": "[Mailchimp] Create entry in Mailchimp from Airtable",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "1874_Mailerlite_Gumroad_Automation_Webhook.json",
+      "category": "Mailerlite",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 103
+    },
+    {
+      "file": "1956_Mailjet_Gmail_Create_Triggered.json",
+      "category": "Mailjet",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 38
+    },
+    {
+      "file": "0933_Manual_Stickynote_Create_Webhook.json",
+      "category": "Manual",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 116
+    },
+    {
+      "file": "1240_Markdown_Stickynote_Send.json",
+      "category": "Markdown",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 72
+    },
+    {
+      "file": "1236_Matrix_Cron_Automate_Scheduled.json",
+      "category": "Matrix",
+      "id": "cLkOO18ELet2sKBL",
+      "name": "[Matrix] Coffee Bot (Matrix)",
+      "status": "imported",
+      "score": 86
+    },
+    {
+      "file": "0301_Mattermost_Noop_Automation_Webhook.json",
+      "category": "Mattermost",
+      "id": "cDUUKMke8RSo19xW",
+      "name": "[Mattermost] Gender Inclusive Language",
+      "status": "imported",
+      "score": 85
+    },
+    {
+      "file": "1526_Mautic_Webhook_Automation_Webhook.json",
+      "category": "Mautic",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 131
+    },
+    {
+      "file": "0258_Microsoftexcel_Manual_Create_Triggered.json",
+      "category": "Microsoftexcel",
+      "id": "LDXq71kTXN5uF8tt",
+      "name": "[Microsoftexcel] Manualtrigger Workflow",
+      "status": "imported",
+      "score": 43
+    },
+    {
+      "file": "0276_Microsoftonedrive_Readbinaryfile_Automation_Webhook.json",
+      "category": "Microsoftonedrive",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8 (unknown_connection_source): Connection source \\\"6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8\\\" does not reference an existing node; connections.6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8.main[0][0].node (unknown_connectio",
+      "score": 69
+    },
+    {
+      "file": "1870_Microsoftoutlook_GoogleCalendar_Automation_Triggered.json",
+      "category": "Microsoftoutlook",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 113
+    },
+    {
+      "file": "1494_Microsofttodo_Webhook_Automation_Webhook.json",
+      "category": "Microsofttodo",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 140
+    },
+    {
+      "file": "1551_Mondaycom_Schedule_Send_Scheduled.json",
+      "category": "Mondaycom",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 94
+    },
+    {
+      "file": "0511_Mongodbtool_Stickynote_Automation_Triggered.json",
+      "category": "Mongodbtool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 105
+    },
+    {
+      "file": "0992_Mqtt_Send_Triggered.json",
+      "category": "Mqtt",
+      "id": "yooxDb8JRK4rg8kv",
+      "name": "[Mqtt] Receive messages for a MQTT queue",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1350_Mysqltool_Stickynote_Automate_Webhook.json",
+      "category": "Mysqltool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 68
+    },
+    {
+      "file": "0230_N8Ntrainingcustomermessenger_Wait_Create_Triggered.json",
+      "category": "N8ntrainingcustomermessenger",
+      "id": "xRCHBH1s79UKL9UY",
+      "name": "[N8ntrainingcustomermessenger] Manualtrigger Workflow",
+      "status": "imported",
+      "score": 44
+    },
+    {
+      "file": "0103_Netlify_Airtable_Automate_Triggered.json",
+      "category": "Netlify",
+      "id": "jFuZqCN9r9poZGvb",
+      "name": "[Netlify] Netlifytrigger Workflow",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "0193_Nocodb_Telegram_Create_Webhook.json",
+      "category": "Nocodb",
+      "id": "cpwdy1nhEKD5Bosk",
+      "name": "[Nocodb] Production Workflow",
+      "status": "imported",
+      "score": 49
+    },
+    {
+      "file": "0083_Noop_HTTP_Automation_Webhook.json",
+      "category": "Noop",
+      "id": "rtxoDNFpRagSATWt",
+      "name": "[Noop] Plex Automatic Throttler",
+      "status": "imported",
+      "score": 102
+    },
+    {
+      "file": "0142_Notion_Webhook_Create_Webhook.json",
+      "category": "Notion",
+      "id": "LGxaKipnqwcMFn5h",
+      "name": "[Notion] Production Workflow",
+      "status": "imported",
+      "score": 54
+    },
+    {
+      "file": "0977_Odoo_Code_Import_Scheduled.json",
+      "category": "Odoo",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 75
+    },
+    {
+      "file": "0187_Onfleet_GoogleDrive_Create_Triggered.json",
+      "category": "Onfleet",
+      "id": "McUetnA4gXQmrYpc",
+      "name": "[Onfleet] Create an Onfleet task when a file in Google Drive is updated",
+      "status": "imported",
+      "score": 33
+    },
+    {
+      "file": "0248_Openai_Telegram_Automate_Triggered.json",
+      "category": "Openai",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 112
+    },
+    {
+      "file": "1101_Openweathermap_Twilio_Automate_Scheduled.json",
+      "category": "Openweathermap",
+      "id": "HDS3X9hP1cUbZiFn",
+      "name": "[Openweathermap] Creating your first workflow",
+      "status": "imported",
+      "score": 86
+    },
+    {
+      "file": "0965_Paypal_Update_Triggered.json",
+      "category": "Paypal",
+      "id": "gl8t1E621BntIQ5Z",
+      "name": "[Paypal] Receive updates when a billing plan is activated in PayPal",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0251_Pipedrive_Spreadsheetfile_Create_Triggered.json",
+      "category": "Pipedrive",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.97b052c3-2a98-4dee-973a-f170a5e575c8 (unknown_connection_source): Connection source \\\"97b052c3-2a98-4dee-973a-f170a5e575c8\\\" does not reference an existing node; connections.97b052c3-2a98-4dee-973a-f170a5e575c8.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1752_Postgres_Wordpress_Automation_Webhook.json",
+      "category": "Postgres",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 115
+    },
+    {
+      "file": "0656_Postgrestool_Stickynote_Send_Triggered.json",
+      "category": "Postgrestool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c20d6e57-eb41-4682-a7f5-5bb4323df476 (unknown_connection_source): Connection source \\\"c20d6e57-eb41-4682-a7f5-5bb4323df476\\\" does not reference an existing node; connections.c20d6e57-eb41-4682-a7f5-5bb4323df476.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1217_Posthog_Webhook_Automate_Webhook.json",
+      "category": "Posthog",
+      "id": "ZCdjSPGvS4DO57Y4",
+      "name": "[Posthog] Production Workflow",
+      "status": "imported",
+      "score": 33
+    },
+    {
+      "file": "0968_Postmark_Update_Triggered.json",
+      "category": "Postmark",
+      "id": "d9C5sBb75EtnC38s",
+      "name": "[Postmark] Receive updates when an email is bounced or opened",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0009_Process.json",
+      "category": "Process",
+      "id": "KkMFKA83F4FMEo3Q",
+      "name": "[Process] Function Workflow",
+      "status": "imported",
+      "score": 37
+    },
+    {
+      "file": "1208_Quickbooks_Automate.json",
+      "category": "Quickbooks",
+      "id": "NzaBdTjUAtNAxbj9",
+      "name": "[Quickbooks] Quickbooks Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "1209_Raindrop_Automate.json",
+      "category": "Raindrop",
+      "id": "WZMQ1C5J1v8BQdWy",
+      "name": "[Raindrop] Raindrop Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "0749_Readbinaryfile_Movebinarydata_Send_Scheduled.json",
+      "category": "Readbinaryfile",
+      "id": "6SBdh2LeobsRzuva",
+      "name": "[Readbinaryfile] SIGNL4 Alert",
+      "status": "imported",
+      "score": 90
+    },
+    {
+      "file": "0171_Readbinaryfiles_Code_Automation_Webhook.json",
+      "category": "Readbinaryfiles",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 62
+    },
+    {
+      "file": "1933_Redis_Code_Create_Webhook.json",
+      "category": "Redis",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 103
+    },
+    {
+      "file": "1854_Removeduplicates_Converttofile_Automation_Webhook.json",
+      "category": "Removeduplicates",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 79
+    },
+    {
+      "file": "1466_Respondtowebhook_Stickynote_Automation_Webhook.json",
+      "category": "Respondtowebhook",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 163
+    },
+    {
+      "file": "1186_Rssfeedread_Telegram_Create_Triggered.json",
+      "category": "Rssfeedread",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 76
+    },
+    {
+      "file": "1738_Schedule_Comparedatasets_Automation_Scheduled.json",
+      "category": "Schedule",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 121
+    },
+    {
+      "file": "0804_Send_Triggered.json",
+      "category": "Send",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.cc1619ec-6f49-45e6-8a7b-440da7ee5bc5 (unknown_connection_source): Connection source \\\"cc1619ec-6f49-45e6-8a7b-440da7ee5bc5\\\" does not reference an existing node; connections.cc1619ec-6f49-45e6-8a7b-440da7ee5bc5.main[0][0].node (unknown_connectio",
+      "score": 52
+    },
+    {
+      "file": "0268_Shopify_Zendesk_Create_Triggered.json",
+      "category": "Shopify",
+      "id": "a4aBmlSjfAQ1YzJa",
+      "name": "[Shopify] Set Workflow",
+      "status": "imported",
+      "score": 40
+    },
+    {
+      "file": "0055_Signl4_Interval_Create_Scheduled.json",
+      "category": "Signl4",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. nodes[3].name (duplicate_node_name): Duplicate node name \\\"Function\\\"\"}",
+      "score": 54
+    },
+    {
+      "file": "0940_Slack_Manual_Automation_Scheduled.json",
+      "category": "Slack",
+      "id": "G1VMsSHOlnskoFFV",
+      "name": "[Slack] Orlen",
+      "status": "imported",
+      "score": 101
+    },
+    {
+      "file": "0070_Splitinbatches_Notion_Export_Scheduled.json",
+      "category": "Splitinbatches",
+      "id": "poACVkz0eofBkJkh",
+      "name": "[Splitinbatches] Archive empty pages in Notion Database",
+      "status": "imported",
+      "score": 41
+    },
+    {
+      "file": "1146_Splitout_Code_Automation_Webhook.json",
+      "category": "Splitout",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 185
+    },
+    {
+      "file": "1084_Sse_Automation_Triggered.json",
+      "category": "Sse",
+      "id": "TvJ8if9bgD4ahxP4",
+      "name": "[Sse] Ssetrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1907_Stickynote_Converttofile_Automation_Triggered.json",
+      "category": "Stickynote",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 215
+    },
+    {
+      "file": "0392_Stopanderror_GitHub_Automate_Webhook.json",
+      "category": "Stopanderror",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/staticData must match format \\\"jsonString\\\", request/body/staticData must be object, request/body/staticData must match a schema in anyOf\"}",
+      "score": 155
+    },
+    {
+      "file": "0584_Strapi_Splitout_Create_Webhook.json",
+      "category": "Strapi",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e21d2a42-021f-4f8e-889d-68a851e9e688 (unknown_connection_source): Connection source \\\"e21d2a42-021f-4f8e-889d-68a851e9e688\\\" does not reference an existing node; connections.e21d2a42-021f-4f8e-889d-68a851e9e688.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "1829_Summarize_Respondtowebhook_Automation_Webhook.json",
+      "category": "Summarize",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 94
+    },
+    {
+      "file": "0564_Supabase_Stickynote_Create_Triggered.json",
+      "category": "Supabase",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.54065cc9-047c-4741-95f6-cec3e352abd7 (unknown_connection_source): Connection source \\\"54065cc9-047c-4741-95f6-cec3e352abd7\\\" does not reference an existing node; connections.54065cc9-047c-4741-95f6-cec3e352abd7.main[0][0].node (unknown_connectio",
+      "score": 68
+    },
+    {
+      "file": "1020_Surveymonkey_Automate_Triggered.json",
+      "category": "Surveymonkey",
+      "id": "pDonuyD7T9JIgDiW",
+      "name": "[Surveymonkey] Surveymonkeytrigger Workflow",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1114_Taiga_Update_Triggered.json",
+      "category": "Taiga",
+      "id": "RhIPEhmOjaVRQOfU",
+      "name": "[Taiga] Receive updates when an event occurs in Taiga",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1182_Telegram_Webhook_Automation_Webhook.json",
+      "category": "Telegram",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 204
+    },
+    {
+      "file": "1575_Telegramtool_Woocommercetool_Automate_Webhook.json",
+      "category": "Telegramtool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 86
+    },
+    {
+      "file": "0205_Thehive_Update_Triggered.json",
+      "category": "Thehive",
+      "id": "00xnz4wjwAm3IlCQ",
+      "name": "[Thehive] Receive updates when an event occurs in TheHive",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "1749_Todoist_Schedule_Send_Scheduled.json",
+      "category": "Todoist",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 90
+    },
+    {
+      "file": "0147_Toggl_Create_Triggered.json",
+      "category": "Toggl",
+      "id": "V0G8lgk1NqcqDpXP",
+      "name": "[Toggl] Get new time entries from Toggl",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0060_Travisci_GitHub_Automate_Triggered.json",
+      "category": "Travisci",
+      "id": "9TVoiQ6xiufUUtkR",
+      "name": "[Travisci] Githubtrigger Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "1302_Trello_Limit_Automate_Scheduled.json",
+      "category": "Trello",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 116
+    },
+    {
+      "file": "0354_Twilio_Typeform_Send_Triggered.json",
+      "category": "Twilio",
+      "id": "RWS5rrAdBSPETNLs",
+      "name": "[Twilio] Send Typeforms leads via Whatsapp (Twilio)",
+      "status": "imported",
+      "score": 84
+    },
+    {
+      "file": "1212_Twitter_Slack_Automation_Scheduled.json",
+      "category": "Twitter",
+      "id": "WNY38yYzIPqoTQNf",
+      "name": "[Twitter] Scrape Twitter for mentions of company",
+      "status": "imported",
+      "score": 88
+    },
+    {
+      "file": "1744_Twittertool_Automation_Triggered.json",
+      "category": "Twittertool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 53
+    },
+    {
+      "file": "0215_Typeform_Clickup_Automation_Triggered.json",
+      "category": "Typeform",
+      "id": "Dw3iP5y0sp95EDBX",
+      "name": "[Typeform] User Request Management",
+      "status": "imported",
+      "score": 88
+    },
+    {
+      "file": "0050_Uptimerobot_Automate.json",
+      "category": "Uptimerobot",
+      "id": "0BYD8c1BcgZGqIpe",
+      "name": "[Uptimerobot] Uptimerobot Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "1977_Wait_Splitout_Automation_Webhook.json",
+      "category": "Wait",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 175
+    },
+    {
+      "file": "0953_Webflow_Update_Triggered.json",
+      "category": "Webflow",
+      "id": "0tbcTSV5o9wg6x8y",
+      "name": "[Webflow] Receive updates when a form submission occurs in your Webflow website",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0829_Webhook_Code_Create_Webhook.json",
+      "category": "Webhook",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910 (unknown_connection_source): Connection source \\\"6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910\\\" does not reference an existing node; connections.6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910.main[0][0].node (unknown_connectio",
+      "score": 305
+    },
+    {
+      "file": "2030_Whatsapp_Respondtowebhook_Automate_Webhook.json",
+      "category": "Whatsapp",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 123
+    },
+    {
+      "file": "1229_Wise_Automate.json",
+      "category": "Wise",
+      "id": "RAsH5eJg77kjuoTt",
+      "name": "[Wise] Wise Workflow",
+      "status": "imported",
+      "score": 36
+    },
+    {
+      "file": "1151_Woocommerce_Slack_Create_Triggered.json",
+      "category": "Woocommerce",
+      "id": "ACGeo9qdN6M4TPow",
+      "name": "[Woocommerce] New WooCommerce order to Slack",
+      "status": "imported",
+      "score": 34
+    },
+    {
+      "file": "1599_Woocommercetool_Manual_Automation_Webhook.json",
+      "category": "Woocommercetool",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 80
+    },
+    {
+      "file": "1550_Wordpress_Manual_Automation_Webhook.json",
+      "category": "Wordpress",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/versionId is read-only\"}",
+      "score": 66
+    },
+    {
+      "file": "0010_Writebinaryfile_Create.json",
+      "category": "Writebinaryfile",
+      "id": "nFeEvro7x1U1pC4I",
+      "name": "[Writebinaryfile] Writebinaryfile Workflow",
+      "status": "imported",
+      "score": 35
+    },
+    {
+      "file": "1129_Wufoo_Update_Triggered.json",
+      "category": "Wufoo",
+      "id": "VS0R4rXA1hPVsLhl",
+      "name": "[Wufoo] Receive updates when a form is submitted in Wufoo",
+      "status": "imported",
+      "score": 32
+    },
+    {
+      "file": "0081_Xml_Respondtowebhook_Automate_Webhook.json",
+      "category": "Xml",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33 (unknown_connection_source): Connection source \\\"6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33\\\" does not reference an existing node; connections.6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33.main[0][0].node (unknown_connectio",
+      "score": 59
+    },
+    {
+      "file": "0197_Youtube_Telegram_Send_Scheduled.json",
+      "category": "Youtube",
+      "id": "J85yRMlC5G6gkYJZ",
+      "name": "[Youtube] Set Workflow",
+      "status": "imported",
+      "score": 37
+    },
+    {
+      "file": "0274_Zendesk_Asana_Create_Webhook.json",
+      "category": "Zendesk",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031 (unknown_connection_source): Connection source \\\"bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031\\\" does not reference an existing node; connections.bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031.main[0][0].node (unknown_connectio",
+      "score": 52
+    },
+    {
+      "file": "0086_Zohocrm_Trello_Create_Triggered.json",
+      "category": "Zohocrm",
+      "id": "K8qtsTokL10GMVZN",
+      "name": "[Zohocrm] Zohocrm Workflow",
+      "status": "imported",
+      "score": 40
+    },
+    {
+      "file": "0681_Aggregate_HTTP_Create_Webhook.json",
+      "category": "Aggregate",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.4cc416aa-50bd-4b60-ae51-887c4ee97c88 (unknown_connection_source): Connection source \\\"4cc416aa-50bd-4b60-ae51-887c4ee97c88\\\" does not reference an existing node; connections.4cc416aa-50bd-4b60-ae51-887c4ee97c88.main[0][0].node (unknown_connectio",
+      "score": 86
+    },
+    {
+      "file": "0756_Airtable_Create_Triggered.json",
+      "category": "Airtable",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e47a166f-3e70-433e-ad0d-2100309cac92 (unknown_connection_source): Connection source \\\"e47a166f-3e70-433e-ad0d-2100309cac92\\\" does not reference an existing node; connections.e47a166f-3e70-433e-ad0d-2100309cac92.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1261_Airtabletool_Stickynote_Automation_Triggered.json",
+      "category": "Airtabletool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.3a6fcc4e-46ed-4f80-a9ce-f955e3d47222 (unknown_connection_source): Connection source \\\"3a6fcc4e-46ed-4f80-a9ce-f955e3d47222\\\" does not reference an existing node; connections.3a6fcc4e-46ed-4f80-a9ce-f955e3d47222.main[0][0].node (unknown_connectio",
+      "score": 66
+    },
+    {
+      "file": "1681_Airtoptool_Slack_Automation_Triggered.json",
+      "category": "Airtoptool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.5bc4020c-f677-45c2-b9f6-dc6cf847df1e (unknown_connection_source): Connection source \\\"5bc4020c-f677-45c2-b9f6-dc6cf847df1e\\\" does not reference an existing node; connections.5bc4020c-f677-45c2-b9f6-dc6cf847df1e.main[0][0].node (unknown_connectio",
+      "score": 125
+    },
+    {
+      "file": "1060_Automate_Webhook.json",
+      "category": "Automate",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.f4883308-3e4a-49b1-82f5-c18dc2121c47 (unknown_connection_source): Connection source \\\"f4883308-3e4a-49b1-82f5-c18dc2121c47\\\" does not reference an existing node; connections.f4883308-3e4a-49b1-82f5-c18dc2121c47.main[0][0].node (unknown_connectio",
+      "score": 54
+    },
+    {
+      "file": "1265_Automation_Triggered.json",
+      "category": "Automation",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a8f0ad1-1c00-4043-b3e5-c88521140a1a (unknown_connection_source): Connection source \\\"7a8f0ad1-1c00-4043-b3e5-c88521140a1a\\\" does not reference an existing node; connections.7a8f0ad1-1c00-4043-b3e5-c88521140a1a.main[0][0].node (unknown_connectio",
+      "score": 51
+    },
+    {
+      "file": "0525_Bannerbear_Discord_Create_Webhook.json",
+      "category": "Bannerbear",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.dea26687-4060-488b-a09f-e21900fec2fc (unknown_connection_source): Connection source \\\"dea26687-4060-488b-a09f-e21900fec2fc\\\" does not reference an existing node; connections.dea26687-4060-488b-a09f-e21900fec2fc.main[0][0].node (unknown_connectio",
+      "score": 61
+    },
+    {
+      "file": "1822_Baserow_Stickynote_Automation_Webhook.json",
+      "category": "Baserow",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.3a5e6b2b-8cbd-41e0-9452-b60647554db6 (unknown_connection_source): Connection source \\\"3a5e6b2b-8cbd-41e0-9452-b60647554db6\\\" does not reference an existing node; connections.3a5e6b2b-8cbd-41e0-9452-b60647554db6.main[0][0].node (unknown_connectio",
+      "score": 54
+    },
+    {
+      "file": "0910_Bitly_Datetime_Update_Webhook.json",
+      "category": "Bitly",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196 (unknown_connection_source): Connection source \\\"b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196\\\" does not reference an existing node; connections.b3c90dbc-f92a-4bbe-ae2c-837ad7fa5196.main[0][0].node (unknown_connectio",
+      "score": 255
+    },
+    {
+      "file": "0469_Clickup_Respondtowebhook_Create_Webhook.json",
+      "category": "Clickup",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c39381ac-4795-4408-9383-7bae62755569 (unknown_connection_source): Connection source \\\"c39381ac-4795-4408-9383-7bae62755569\\\" does not reference an existing node; connections.c39381ac-4795-4408-9383-7bae62755569.main[0][0].node (unknown_connectio",
+      "score": 61
+    },
+    {
+      "file": "1836_Code_Googledocs_Automation_Webhook.json",
+      "category": "Code",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.ebe74988-4444-468a-8724-754f2e476374 (unknown_connection_source): Connection source \\\"ebe74988-4444-468a-8724-754f2e476374\\\" does not reference an existing node; connections.ebe74988-4444-468a-8724-754f2e476374.main[0][0].node (unknown_connectio",
+      "score": 195
+    },
+    {
+      "file": "1294_Compression_Manual_Automation_Webhook.json",
+      "category": "Compression",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.0deacd0d-45cb-4738-8da0-9d1251858867 (unknown_connection_source): Connection source \\\"0deacd0d-45cb-4738-8da0-9d1251858867\\\" does not reference an existing node; connections.0deacd0d-45cb-4738-8da0-9d1251858867.main[0][0].node (unknown_connectio",
+      "score": 68
+    },
+    {
+      "file": "1985_Converttofile_HTTP_Automation_Webhook.json",
+      "category": "Converttofile",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a250b24-0318-4c76-b03f-000ae41cdb0f (unknown_connection_source): Connection source \\\"7a250b24-0318-4c76-b03f-000ae41cdb0f\\\" does not reference an existing node; connections.7a250b24-0318-4c76-b03f-000ae41cdb0f.main[0][0].node (unknown_connectio",
+      "score": 92
+    },
+    {
+      "file": "0972_Cortex_Emailreadimap_Send.json",
+      "category": "Cortex",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a1b8f208-fd19-4b4e-b3b1-840b77c28440 (unknown_connection_source): Connection source \\\"a1b8f208-fd19-4b4e-b3b1-840b77c28440\\\" does not reference an existing node; connections.a1b8f208-fd19-4b4e-b3b1-840b77c28440.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "1296_Datetime_Splitout_Process.json",
+      "category": "Datetime",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.ce9ce59c-3cf6-45db-97fc-825cb8516da8 (unknown_connection_source): Connection source \\\"ce9ce59c-3cf6-45db-97fc-825cb8516da8\\\" does not reference an existing node; connections.ce9ce59c-3cf6-45db-97fc-825cb8516da8.main[0][0].node (unknown_connectio",
+      "score": 146
+    },
+    {
+      "file": "1184_Debughelper_HTTP_Create_Webhook.json",
+      "category": "Debughelper",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a66e8f27-ebf5-460b-898f-b91017d37883 (unknown_connection_source): Connection source \\\"a66e8f27-ebf5-460b-898f-b91017d37883\\\" does not reference an existing node; connections.a66e8f27-ebf5-460b-898f-b91017d37883.main[0][0].node (unknown_connectio",
+      "score": 77
+    },
+    {
+      "file": "2054_Deep_Research_Report_Generation_With_Open_Router_Google_Search_Webhook_Telegram_and_Notion.json",
+      "category": "Deep",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.64d8824c-2914-4f46-b0ca-9dff584970d7 (unknown_connection_source): Connection source \\\"64d8824c-2914-4f46-b0ca-9dff584970d7\\\" does not reference an existing node; connections.64d8824c-2914-4f46-b0ca-9dff584970d7.main[0][0].node (unknown_connectio",
+      "score": 113
+    },
+    {
+      "file": "2028_Discord_Hunter_Automate_Triggered.json",
+      "category": "Discord",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.94f6684f-925b-4ded-a79f-ff44771ee992 (unknown_connection_source): Connection source \\\"94f6684f-925b-4ded-a79f-ff44771ee992\\\" does not reference an existing node; connections.94f6684f-925b-4ded-a79f-ff44771ee992.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1913_Discordtool_Stickynote_Automation_Webhook.json",
+      "category": "Discordtool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6f61b18a-8d96-4acb-994a-45ef32c10f16 (unknown_connection_source): Connection source \\\"6f61b18a-8d96-4acb-994a-45ef32c10f16\\\" does not reference an existing node; connections.6f61b18a-8d96-4acb-994a-45ef32c10f16.main[0][0].node (unknown_connectio",
+      "score": 122
+    },
+    {
+      "file": "0575_Editimage_Manual_Update_Webhook.json",
+      "category": "Editimage",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.d60214c6-c67e-4433-9121-4d54f782b19d (unknown_connection_source): Connection source \\\"d60214c6-c67e-4433-9121-4d54f782b19d\\\" does not reference an existing node; connections.d60214c6-c67e-4433-9121-4d54f782b19d.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0616_Elasticsearch_Cron_Create_Webhook.json",
+      "category": "Elasticsearch",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a2c6bd3d-c65d-4653-8183-9525a4c3af79 (unknown_connection_source): Connection source \\\"a2c6bd3d-c65d-4653-8183-9525a4c3af79\\\" does not reference an existing node; connections.a2c6bd3d-c65d-4653-8183-9525a4c3af79.main[0][0].node (unknown_connectio",
+      "score": 50
+    },
+    {
+      "file": "1427_Emailreadimap_Manual_Send_Webhook.json",
+      "category": "Emailreadimap",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.21a0c991-65dc-483e-9b98-5cedaba7ae13 (unknown_connection_source): Connection source \\\"21a0c991-65dc-483e-9b98-5cedaba7ae13\\\" does not reference an existing node; connections.21a0c991-65dc-483e-9b98-5cedaba7ae13.main[0][0].node (unknown_connectio",
+      "score": 86
+    },
+    {
+      "file": "1628_Emailsend_Code_Automation_Webhook.json",
+      "category": "Emailsend",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.3228372f-ac40-4898-8bf5-09a4f37fde85 (unknown_connection_source): Connection source \\\"3228372f-ac40-4898-8bf5-09a4f37fde85\\\" does not reference an existing node; connections.3228372f-ac40-4898-8bf5-09a4f37fde85.main[0][0].node (unknown_connectio",
+      "score": 91
+    },
+    {
+      "file": "0945_Error_Code_Send_Triggered.json",
+      "category": "Error",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a71d3052-a89b-4e8e-baee-7fe245575f42 (unknown_connection_source): Connection source \\\"a71d3052-a89b-4e8e-baee-7fe245575f42\\\" does not reference an existing node; connections.a71d3052-a89b-4e8e-baee-7fe245575f42.main[0][0].node (unknown_connectio",
+      "score": 109
+    },
+    {
+      "file": "0534_Executecommand_Localfile_Process_Triggered.json",
+      "category": "Executecommand",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c92e3d01-4385-4e99-a9a7-77279b3d9cb3 (unknown_connection_source): Connection source \\\"c92e3d01-4385-4e99-a9a7-77279b3d9cb3\\\" does not reference an existing node; connections.c92e3d01-4385-4e99-a9a7-77279b3d9cb3.main[0][0].node (unknown_connectio",
+      "score": 62
+    },
+    {
+      "file": "0569_Executeworkflow_Telegram_Update_Triggered.json",
+      "category": "Executeworkflow",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91 (unknown_connection_source): Connection source \\\"5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91\\\" does not reference an existing node; connections.5d9cf2ce-4808-4d44-9f0d-2c15d8dcea91.main[0][0].node (unknown_connectio",
+      "score": 95
+    },
+    {
+      "file": "1754_Executiondata_Slack_Automate_Webhook.json",
+      "category": "Executiondata",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.363b9823-5c97-4da6-889f-4fa83fac539f (unknown_connection_source): Connection source \\\"363b9823-5c97-4da6-889f-4fa83fac539f\\\" does not reference an existing node; connections.363b9823-5c97-4da6-889f-4fa83fac539f.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "0646_Extractfromfile_Form_Export_Webhook.json",
+      "category": "Extractfromfile",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b82476c8-b285-467f-b344-e1f667f42479 (unknown_connection_source): Connection source \\\"b82476c8-b285-467f-b344-e1f667f42479\\\" does not reference an existing node; connections.b82476c8-b285-467f-b344-e1f667f42479.main[0][0].node (unknown_connectio",
+      "score": 118
+    },
+    {
+      "file": "1069_Figma_Stickynote_Update_Triggered.json",
+      "category": "Figma",
+      "id": "0O40FpsARL6tghmu",
+      "name": "[Figma] Automate Figma Versioning and Jira Updates with n8n Webhook Integration",
+      "status": "imported",
+      "score": 85
+    },
+    {
+      "file": "1570_Filter_Summarize_Automation_Triggered.json",
+      "category": "Filter",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.1f93c3e6-2d53-46b4-9ce9-1350e660ba82 (unknown_connection_source): Connection source \\\"1f93c3e6-2d53-46b4-9ce9-1350e660ba82\\\" does not reference an existing node; connections.1f93c3e6-2d53-46b4-9ce9-1350e660ba82.main[0][0].node (unknown_connectio",
+      "score": 104
+    },
+    {
+      "file": "1420_Form_Extractfromfile_Automate_Triggered.json",
+      "category": "Form",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e77fbc32-5ee9-49b4-93d5-f2ffda134b08 (unknown_connection_source): Connection source \\\"e77fbc32-5ee9-49b4-93d5-f2ffda134b08\\\" does not reference an existing node; connections.e77fbc32-5ee9-49b4-93d5-f2ffda134b08.main[0][0].node (unknown_connectio",
+      "score": 113
+    },
+    {
+      "file": "0266_Functionitem_Zendesk_Create_Webhook.json",
+      "category": "Functionitem",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a8a3bf3-9f57-40ad-a31f-45522264f101 (unknown_connection_source): Connection source \\\"7a8a3bf3-9f57-40ad-a31f-45522264f101\\\" does not reference an existing node; connections.7a8a3bf3-9f57-40ad-a31f-45522264f101.main[0][0].node (unknown_connectio",
+      "score": 112
+    },
+    {
+      "file": "1895_Gitlab_Code_Automation_Webhook.json",
+      "category": "Gitlab",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a82f2b02-538b-4531-921c-d25f1edb97ef (unknown_connection_source): Connection source \\\"a82f2b02-538b-4531-921c-d25f1edb97ef\\\" does not reference an existing node; connections.a82f2b02-538b-4531-921c-d25f1edb97ef.main[0][0].node (unknown_connectio",
+      "score": 88
+    },
+    {
+      "file": "1914_Gmail_Stickynote_Send_Triggered.json",
+      "category": "Gmail",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.48d0ee27-d4d6-4db4-843c-d9c18b934945 (unknown_connection_source): Connection source \\\"48d0ee27-d4d6-4db4-843c-d9c18b934945\\\" does not reference an existing node; connections.48d0ee27-d4d6-4db4-843c-d9c18b934945.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "1613_Gmailtool_Stickynote_Automation_Triggered.json",
+      "category": "Gmailtool",
+      "id": "CNclLhANVo03jAIK",
+      "name": "[Gmailtool] Gmail MCP Server",
+      "status": "imported",
+      "score": 109
+    },
+    {
+      "file": "0475_Googleanalytics_Code_Automate_Scheduled.json",
+      "category": "Googleanalytics",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.cc1c37f3-6354-4413-9ee1-473509fc23e7 (unknown_connection_source): Connection source \\\"cc1c37f3-6354-4413-9ee1-473509fc23e7\\\" does not reference an existing node; connections.cc1c37f3-6354-4413-9ee1-473509fc23e7.main[0][0].node (unknown_connectio",
+      "score": 89
+    },
+    {
+      "file": "0806_Googlebigquery_Stickynote_Automate_Triggered.json",
+      "category": "Googlebigquery",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.53b36910-966f-45ba-a425-a3260a55059f (unknown_connection_source): Connection source \\\"53b36910-966f-45ba-a425-a3260a55059f\\\" does not reference an existing node; connections.53b36910-966f-45ba-a425-a3260a55059f.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0647_GoogleCalendar_Form_Create_Triggered.json",
+      "category": "Googlecalendar",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.22e03fec-bd56-4fc3-864a-f1e81a864cb5 (unknown_connection_source): Connection source \\\"22e03fec-bd56-4fc3-864a-f1e81a864cb5\\\" does not reference an existing node; connections.22e03fec-bd56-4fc3-864a-f1e81a864cb5.main[0][0].node (unknown_connectio",
+      "score": 151
+    },
+    {
+      "file": "1872_Googlecalendartool_Automation_Triggered.json",
+      "category": "Googlecalendartool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.54e84792-4f4a-4501-8aae-e40f06e958c1 (unknown_connection_source): Connection source \\\"54e84792-4f4a-4501-8aae-e40f06e958c1\\\" does not reference an existing node; connections.54e84792-4f4a-4501-8aae-e40f06e958c1.main[0][0].node (unknown_connectio",
+      "score": 104
+    },
+    {
+      "file": "1239_Googlecontacts_Schedule_Send_Scheduled.json",
+      "category": "Googlecontacts",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.df65de90-d931-450e-bed1-bf8b4f79a090 (unknown_connection_source): Connection source \\\"df65de90-d931-450e-bed1-bf8b4f79a090\\\" does not reference an existing node; connections.df65de90-d931-450e-bed1-bf8b4f79a090.main[0][0].node (unknown_connectio",
+      "score": 53
+    },
+    {
+      "file": "1287_Googledocs_Googledrivetool_Monitor_Triggered.json",
+      "category": "Googledocs",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.92b75a8f-da03-4545-91ef-da29b88f1cef (unknown_connection_source): Connection source \\\"92b75a8f-da03-4545-91ef-da29b88f1cef\\\" does not reference an existing node; connections.92b75a8f-da03-4545-91ef-da29b88f1cef.main[0][0].node (unknown_connectio",
+      "score": 116
+    },
+    {
+      "file": "1673_GoogleDrive_GoogleSheets_Automation_Triggered.json",
+      "category": "Googledrive",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.9098b59a-68b1-48bd-9b52-41a971e689b3 (unknown_connection_source): Connection source \\\"9098b59a-68b1-48bd-9b52-41a971e689b3\\\" does not reference an existing node; connections.9098b59a-68b1-48bd-9b52-41a971e689b3.main[0][0].node (unknown_connectio",
+      "score": 108
+    },
+    {
+      "file": "0875_Googledrivetool_Extractfromfile_Import_Triggered.json",
+      "category": "Googledrivetool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6be1ff49-5edc-42d2-87de-09d207ee7733 (unknown_connection_source): Connection source \\\"6be1ff49-5edc-42d2-87de-09d207ee7733\\\" does not reference an existing node; connections.6be1ff49-5edc-42d2-87de-09d207ee7733.main[0][0].node (unknown_connectio",
+      "score": 63
+    },
+    {
+      "file": "1661_GoogleSheets_Stickynote_Monitor_Triggered.json",
+      "category": "Googlesheets",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a1530601-1a91-45be-adef-2e0608bfe773 (unknown_connection_source): Connection source \\\"a1530601-1a91-45be-adef-2e0608bfe773\\\" does not reference an existing node; connections.a1530601-1a91-45be-adef-2e0608bfe773.main[0][0].node (unknown_connectio",
+      "score": 106
+    },
+    {
+      "file": "1133_Googlesheetstool_Automation_Triggered.json",
+      "category": "Googlesheetstool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.ab809cbb-0456-4a6f-b078-8a6f7bdbd4d0 (unknown_connection_source): Connection source \\\"ab809cbb-0456-4a6f-b078-8a6f7bdbd4d0\\\" does not reference an existing node; connections.ab809cbb-0456-4a6f-b078-8a6f7bdbd4d0.main[0][0].node (unknown_connectio",
+      "score": 54
+    },
+    {
+      "file": "0754_Googleslides_Noop_Automation_Triggered.json",
+      "category": "Googleslides",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.1f3a1bb2-1e5b-4696-aafc-5b3267d76cbf (unknown_connection_source): Connection source \\\"1f3a1bb2-1e5b-4696-aafc-5b3267d76cbf\\\" does not reference an existing node; connections.1f3a1bb2-1e5b-4696-aafc-5b3267d76cbf.main[0][0].node (unknown_connectio",
+      "score": 113
+    },
+    {
+      "file": "0881_Googletasks_HTTP_Update_Webhook.json",
+      "category": "Googletasks",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b1b1616c-68f7-4911-b58d-8792ac4e822c (unknown_connection_source): Connection source \\\"b1b1616c-68f7-4911-b58d-8792ac4e822c\\\" does not reference an existing node; connections.b1b1616c-68f7-4911-b58d-8792ac4e822c.main[0][0].node (unknown_connectio",
+      "score": 62
+    },
+    {
+      "file": "1103_Googletaskstool_Telegram_Automation_Webhook.json",
+      "category": "Googletaskstool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.1584b448-d8f5-4bab-ad9a-9b07edb8e102 (unknown_connection_source): Connection source \\\"1584b448-d8f5-4bab-ad9a-9b07edb8e102\\\" does not reference an existing node; connections.1584b448-d8f5-4bab-ad9a-9b07edb8e102.main[0][0].node (unknown_connectio",
+      "score": 103
+    },
+    {
+      "file": "0788_Googletranslate_Noop_Create_Webhook.json",
+      "category": "Googletranslate",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.9cfa6722-ff5e-4ee2-a4ca-2b4175767c84 (unknown_connection_source): Connection source \\\"9cfa6722-ff5e-4ee2-a4ca-2b4175767c84\\\" does not reference an existing node; connections.9cfa6722-ff5e-4ee2-a4ca-2b4175767c84.main[0][0].node (unknown_connectio",
+      "score": 67
+    },
+    {
+      "file": "0479_Grist_Stickynote_Create_Webhook.json",
+      "category": "Grist",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.93eba4f0-218d-47d3-a55f-09d490d5e0bb (unknown_connection_source): Connection source \\\"93eba4f0-218d-47d3-a55f-09d490d5e0bb\\\" does not reference an existing node; connections.93eba4f0-218d-47d3-a55f-09d490d5e0bb.main[0][0].node (unknown_connectio",
+      "score": 52
+    },
+    {
+      "file": "0739_HTTP_Form_Automate_Webhook.json",
+      "category": "Http",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.3d2dea09-c463-447b-9a9d-daca8fdcac06 (unknown_connection_source): Connection source \\\"3d2dea09-c463-447b-9a9d-daca8fdcac06\\\" does not reference an existing node; connections.3d2dea09-c463-447b-9a9d-daca8fdcac06.main[0][0].node (unknown_connectio",
+      "score": 145
+    },
+    {
+      "file": "0920_HubSpot_Splitout_Create_Webhook.json",
+      "category": "Hubspot",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b9256d00-9dff-432a-a678-e71a4074b26c (unknown_connection_source): Connection source \\\"b9256d00-9dff-432a-a678-e71a4074b26c\\\" does not reference an existing node; connections.b9256d00-9dff-432a-a678-e71a4074b26c.main[0][0].node (unknown_connectio",
+      "score": 106
+    },
+    {
+      "file": "0361_Hunter_Noop_Send_Triggered.json",
+      "category": "Hunter",
+      "id": "LSxnBszDdtGb3GBZ",
+      "name": "[Hunter] Email form",
+      "status": "imported",
+      "score": 88
+    },
+    {
+      "file": "0413_Intercom_Code_Create_Webhook.json",
+      "category": "Intercom",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.236436e0-1fc9-4411-b34c-946246ecbe19 (unknown_connection_source): Connection source \\\"236436e0-1fc9-4411-b34c-946246ecbe19\\\" does not reference an existing node; connections.236436e0-1fc9-4411-b34c-946246ecbe19.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1769_Jira_Stickynote_Sync_Triggered.json",
+      "category": "Jira",
+      "id": "aXR7A6rMIDMzNQsw",
+      "name": "[Jira] Sync Jira issues with subsequent comments to Notion database",
+      "status": "imported",
+      "score": 41
+    },
+    {
+      "file": "0604_Jiratool_Schedule_Create_Scheduled.json",
+      "category": "Jiratool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.645799b0-7ddb-4acb-a95d-3b04eadff445 (unknown_connection_source): Connection source \\\"645799b0-7ddb-4acb-a95d-3b04eadff445\\\" does not reference an existing node; connections.645799b0-7ddb-4acb-a95d-3b04eadff445.main[0][0].node (unknown_connectio",
+      "score": 92
+    },
+    {
+      "file": "0504_Lemlist_Slack_Create_Webhook.json",
+      "category": "Lemlist",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.79d17d20-a60a-4b5a-a83c-821cac265b17 (unknown_connection_source): Connection source \\\"79d17d20-a60a-4b5a-a83c-821cac265b17\\\" does not reference an existing node; connections.79d17d20-a60a-4b5a-a83c-821cac265b17.main[0][0].node (unknown_connectio",
+      "score": 73
+    },
+    {
+      "file": "1711_Limit_Code_Automate_Webhook.json",
+      "category": "Limit",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.42a8646d-1b0b-4309-a87d-9c8aeb355a28 (unknown_connection_source): Connection source \\\"42a8646d-1b0b-4309-a87d-9c8aeb355a28\\\" does not reference an existing node; connections.42a8646d-1b0b-4309-a87d-9c8aeb355a28.main[0][0].node (unknown_connectio",
+      "score": 265
+    },
+    {
+      "file": "1951_Linkedin_Webhook_Automate_Webhook.json",
+      "category": "Linkedin",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.faeb9069-2f25-419c-8192-5ed69a49d192 (unknown_connection_source): Connection source \\\"faeb9069-2f25-419c-8192-5ed69a49d192\\\" does not reference an existing node; connections.faeb9069-2f25-419c-8192-5ed69a49d192.main[0][0].node (unknown_connectio",
+      "score": 141
+    },
+    {
+      "file": "0535_Localfile_Manual_Create_Webhook.json",
+      "category": "Localfile",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.1fd14832-aafe-4d72-b4f2-7afc72df97dc (unknown_connection_source): Connection source \\\"1fd14832-aafe-4d72-b4f2-7afc72df97dc\\\" does not reference an existing node; connections.1fd14832-aafe-4d72-b4f2-7afc72df97dc.main[0][0].node (unknown_connectio",
+      "score": 94
+    },
+    {
+      "file": "1874_Mailerlite_Gumroad_Automation_Webhook.json",
+      "category": "Mailerlite",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.789f1dec-d2d2-4e09-9530-719d354d259c (unknown_connection_source): Connection source \\\"789f1dec-d2d2-4e09-9530-719d354d259c\\\" does not reference an existing node; connections.789f1dec-d2d2-4e09-9530-719d354d259c.main[0][0].node (unknown_connectio",
+      "score": 103
+    },
+    {
+      "file": "1956_Mailjet_Gmail_Create_Triggered.json",
+      "category": "Mailjet",
+      "id": "tGyMgSD9YvafQCTc",
+      "name": "[Mailjet] Forward Netflix emails to multiple email addresses with GMail and Mailjet",
+      "status": "imported",
+      "score": 38
+    },
+    {
+      "file": "0933_Manual_Stickynote_Create_Webhook.json",
+      "category": "Manual",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.216a3261-a398-484c-9bf4-ca5966b829b6 (unknown_connection_source): Connection source \\\"216a3261-a398-484c-9bf4-ca5966b829b6\\\" does not reference an existing node; connections.216a3261-a398-484c-9bf4-ca5966b829b6.main[0][0].node (unknown_connectio",
+      "score": 116
+    },
+    {
+      "file": "1240_Markdown_Stickynote_Send.json",
+      "category": "Markdown",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.271bb16f-9b62-41d9-ab76-114cd7ba915a (unknown_connection_source): Connection source \\\"271bb16f-9b62-41d9-ab76-114cd7ba915a\\\" does not reference an existing node; connections.271bb16f-9b62-41d9-ab76-114cd7ba915a.main[0][0].node (unknown_connectio",
+      "score": 72
+    },
+    {
+      "file": "1526_Mautic_Webhook_Automation_Webhook.json",
+      "category": "Mautic",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.0bc8fc06-3bf5-4c49-acc2-1ed499a07ea1 (unknown_connection_source): Connection source \\\"0bc8fc06-3bf5-4c49-acc2-1ed499a07ea1\\\" does not reference an existing node; connections.0bc8fc06-3bf5-4c49-acc2-1ed499a07ea1.main[0][0].node (unknown_connectio",
+      "score": 131
+    },
+    {
+      "file": "0276_Microsoftonedrive_Readbinaryfile_Automation_Webhook.json",
+      "category": "Microsoftonedrive",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8 (unknown_connection_source): Connection source \\\"6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8\\\" does not reference an existing node; connections.6333d0b5-d58b-4a19-af9a-0e5ea4fa15e8.main[0][0].node (unknown_connectio",
+      "score": 69
+    },
+    {
+      "file": "1870_Microsoftoutlook_GoogleCalendar_Automation_Triggered.json",
+      "category": "Microsoftoutlook",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6e159340-910c-4c1e-9e6b-c6ef679309be (unknown_connection_source): Connection source \\\"6e159340-910c-4c1e-9e6b-c6ef679309be\\\" does not reference an existing node; connections.6e159340-910c-4c1e-9e6b-c6ef679309be.main[0][0].node (unknown_connectio",
+      "score": 113
+    },
+    {
+      "file": "1494_Microsofttodo_Webhook_Automation_Webhook.json",
+      "category": "Microsofttodo",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.b1f42cbd-952e-4704-9233-788891e1894d (unknown_connection_source): Connection source \\\"b1f42cbd-952e-4704-9233-788891e1894d\\\" does not reference an existing node; connections.b1f42cbd-952e-4704-9233-788891e1894d.main[0][0].node (unknown_connectio",
+      "score": 140
+    },
+    {
+      "file": "1551_Mondaycom_Schedule_Send_Scheduled.json",
+      "category": "Mondaycom",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.5b304e0f-002c-42c6-82a0-9ab1dc858861 (unknown_connection_source): Connection source \\\"5b304e0f-002c-42c6-82a0-9ab1dc858861\\\" does not reference an existing node; connections.5b304e0f-002c-42c6-82a0-9ab1dc858861.main[0][0].node (unknown_connectio",
+      "score": 94
+    },
+    {
+      "file": "0511_Mongodbtool_Stickynote_Automation_Triggered.json",
+      "category": "Mongodbtool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.d8c07efe-eca0-48cb-80e6-ea8117073c5f (unknown_connection_source): Connection source \\\"d8c07efe-eca0-48cb-80e6-ea8117073c5f\\\" does not reference an existing node; connections.d8c07efe-eca0-48cb-80e6-ea8117073c5f.main[0][0].node (unknown_connectio",
+      "score": 105
+    },
+    {
+      "file": "1350_Mysqltool_Stickynote_Automate_Webhook.json",
+      "category": "Mysqltool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.0cdfd89f-eb9e-4b6c-90d1-1cf8d6ed96bb (unknown_connection_source): Connection source \\\"0cdfd89f-eb9e-4b6c-90d1-1cf8d6ed96bb\\\" does not reference an existing node; connections.0cdfd89f-eb9e-4b6c-90d1-1cf8d6ed96bb.main[0][0].node (unknown_connectio",
+      "score": 68
+    },
+    {
+      "file": "0977_Odoo_Code_Import_Scheduled.json",
+      "category": "Odoo",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6fec7062-3f85-4ce0-86cd-6ac4f1169192 (unknown_connection_source): Connection source \\\"6fec7062-3f85-4ce0-86cd-6ac4f1169192\\\" does not reference an existing node; connections.6fec7062-3f85-4ce0-86cd-6ac4f1169192.main[0][0].node (unknown_connectio",
+      "score": 75
+    },
+    {
+      "file": "0248_Openai_Telegram_Automate_Triggered.json",
+      "category": "Openai",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.ea71a467-a646-4aca-b72e-cef1249c74e2 (unknown_connection_source): Connection source \\\"ea71a467-a646-4aca-b72e-cef1249c74e2\\\" does not reference an existing node; connections.ea71a467-a646-4aca-b72e-cef1249c74e2.main[0][0].node (unknown_connectio",
+      "score": 112
+    },
+    {
+      "file": "0251_Pipedrive_Spreadsheetfile_Create_Triggered.json",
+      "category": "Pipedrive",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.97b052c3-2a98-4dee-973a-f170a5e575c8 (unknown_connection_source): Connection source \\\"97b052c3-2a98-4dee-973a-f170a5e575c8\\\" does not reference an existing node; connections.97b052c3-2a98-4dee-973a-f170a5e575c8.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "1752_Postgres_Wordpress_Automation_Webhook.json",
+      "category": "Postgres",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7c718e1b-1398-49f3-ba67-f970a82983e0 (unknown_connection_source): Connection source \\\"7c718e1b-1398-49f3-ba67-f970a82983e0\\\" does not reference an existing node; connections.7c718e1b-1398-49f3-ba67-f970a82983e0.main[0][0].node (unknown_connectio",
+      "score": 115
+    },
+    {
+      "file": "0656_Postgrestool_Stickynote_Send_Triggered.json",
+      "category": "Postgrestool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c20d6e57-eb41-4682-a7f5-5bb4323df476 (unknown_connection_source): Connection source \\\"c20d6e57-eb41-4682-a7f5-5bb4323df476\\\" does not reference an existing node; connections.c20d6e57-eb41-4682-a7f5-5bb4323df476.main[0][0].node (unknown_connectio",
+      "score": 58
+    },
+    {
+      "file": "0171_Readbinaryfiles_Code_Automation_Webhook.json",
+      "category": "Readbinaryfiles",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.4db3de05-51a7-46ea-a818-508bdcb04582 (unknown_connection_source): Connection source \\\"4db3de05-51a7-46ea-a818-508bdcb04582\\\" does not reference an existing node; connections.4db3de05-51a7-46ea-a818-508bdcb04582.main[0][0].node (unknown_connectio",
+      "score": 62
+    },
+    {
+      "file": "1933_Redis_Code_Create_Webhook.json",
+      "category": "Redis",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.18bb4e45-cfaf-47b7-88fa-4edb316f05d5 (unknown_connection_source): Connection source \\\"18bb4e45-cfaf-47b7-88fa-4edb316f05d5\\\" does not reference an existing node; connections.18bb4e45-cfaf-47b7-88fa-4edb316f05d5.main[0][0].node (unknown_connectio",
+      "score": 103
+    },
+    {
+      "file": "1854_Removeduplicates_Converttofile_Automation_Webhook.json",
+      "category": "Removeduplicates",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.9d54681d-7f8b-4996-b734-96626c9134dc (unknown_connection_source): Connection source \\\"9d54681d-7f8b-4996-b734-96626c9134dc\\\" does not reference an existing node; connections.9d54681d-7f8b-4996-b734-96626c9134dc.main[0][0].node (unknown_connectio",
+      "score": 79
+    },
+    {
+      "file": "1466_Respondtowebhook_Stickynote_Automation_Webhook.json",
+      "category": "Respondtowebhook",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.d5b5010f-97fb-4f80-871b-e9f04b3977a9 (unknown_connection_source): Connection source \\\"d5b5010f-97fb-4f80-871b-e9f04b3977a9\\\" does not reference an existing node; connections.d5b5010f-97fb-4f80-871b-e9f04b3977a9.main[0][0].node (unknown_connectio",
+      "score": 163
+    },
+    {
+      "file": "1186_Rssfeedread_Telegram_Create_Triggered.json",
+      "category": "Rssfeedread",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e10ed4da-ab3e-4ff0-b489-a3ed9e88e042 (unknown_connection_source): Connection source \\\"e10ed4da-ab3e-4ff0-b489-a3ed9e88e042\\\" does not reference an existing node; connections.e10ed4da-ab3e-4ff0-b489-a3ed9e88e042.main[0][0].node (unknown_connectio",
+      "score": 76
+    },
+    {
+      "file": "1738_Schedule_Comparedatasets_Automation_Scheduled.json",
+      "category": "Schedule",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.dcf6838f-0d58-4438-875b-94caac45cb65 (unknown_connection_source): Connection source \\\"dcf6838f-0d58-4438-875b-94caac45cb65\\\" does not reference an existing node; connections.dcf6838f-0d58-4438-875b-94caac45cb65.main[0][0].node (unknown_connectio",
+      "score": 121
+    },
+    {
+      "file": "0804_Send_Triggered.json",
+      "category": "Send",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.cc1619ec-6f49-45e6-8a7b-440da7ee5bc5 (unknown_connection_source): Connection source \\\"cc1619ec-6f49-45e6-8a7b-440da7ee5bc5\\\" does not reference an existing node; connections.cc1619ec-6f49-45e6-8a7b-440da7ee5bc5.main[0][0].node (unknown_connectio",
+      "score": 52
+    },
+    {
+      "file": "0055_Signl4_Interval_Create_Scheduled.json",
+      "category": "Signl4",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. nodes[3].name (duplicate_node_name): Duplicate node name \\\"Function\\\"\"}",
+      "score": 54
+    },
+    {
+      "file": "1146_Splitout_Code_Automation_Webhook.json",
+      "category": "Splitout",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.a23feccf-f6b5-4440-b12a-ea10b41f4037 (unknown_connection_source): Connection source \\\"a23feccf-f6b5-4440-b12a-ea10b41f4037\\\" does not reference an existing node; connections.a23feccf-f6b5-4440-b12a-ea10b41f4037.main[0][0].node (unknown_connectio",
+      "score": 185
+    },
+    {
+      "file": "1907_Stickynote_Converttofile_Automation_Triggered.json",
+      "category": "Stickynote",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7a5b2b06-75fc-4c27-971d-df3817100000 (unknown_connection_source): Connection source \\\"7a5b2b06-75fc-4c27-971d-df3817100000\\\" does not reference an existing node; connections.7a5b2b06-75fc-4c27-971d-df3817100000.main[0][0].node (unknown_connectio",
+      "score": 215
+    },
+    {
+      "file": "0392_Stopanderror_GitHub_Automate_Webhook.json",
+      "category": "Stopanderror",
+      "status": "failed",
+      "error": "{\"message\":\"request/body/staticData must match format \\\"jsonString\\\", request/body/staticData must be object, request/body/staticData must match a schema in anyOf\"}",
+      "score": 155
+    },
+    {
+      "file": "0584_Strapi_Splitout_Create_Webhook.json",
+      "category": "Strapi",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.e21d2a42-021f-4f8e-889d-68a851e9e688 (unknown_connection_source): Connection source \\\"e21d2a42-021f-4f8e-889d-68a851e9e688\\\" does not reference an existing node; connections.e21d2a42-021f-4f8e-889d-68a851e9e688.main[0][0].node (unknown_connectio",
+      "score": 111
+    },
+    {
+      "file": "1829_Summarize_Respondtowebhook_Automation_Webhook.json",
+      "category": "Summarize",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.5cd0dd02-65f4-4351-aeae-c70ecf5f1d66 (unknown_connection_source): Connection source \\\"5cd0dd02-65f4-4351-aeae-c70ecf5f1d66\\\" does not reference an existing node; connections.5cd0dd02-65f4-4351-aeae-c70ecf5f1d66.main[0][0].node (unknown_connectio",
+      "score": 94
+    },
+    {
+      "file": "0564_Supabase_Stickynote_Create_Triggered.json",
+      "category": "Supabase",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.54065cc9-047c-4741-95f6-cec3e352abd7 (unknown_connection_source): Connection source \\\"54065cc9-047c-4741-95f6-cec3e352abd7\\\" does not reference an existing node; connections.54065cc9-047c-4741-95f6-cec3e352abd7.main[0][0].node (unknown_connectio",
+      "score": 68
+    },
+    {
+      "file": "1182_Telegram_Webhook_Automation_Webhook.json",
+      "category": "Telegram",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.c80dae1e-dd20-4632-a00c-9c6290540f22 (unknown_connection_source): Connection source \\\"c80dae1e-dd20-4632-a00c-9c6290540f22\\\" does not reference an existing node; connections.c80dae1e-dd20-4632-a00c-9c6290540f22.main[0][0].node (unknown_connectio",
+      "score": 204
+    },
+    {
+      "file": "1575_Telegramtool_Woocommercetool_Automate_Webhook.json",
+      "category": "Telegramtool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7ac0573f-fcc0-426e-b412-1f4a1e38b9ee (unknown_connection_source): Connection source \\\"7ac0573f-fcc0-426e-b412-1f4a1e38b9ee\\\" does not reference an existing node; connections.7ac0573f-fcc0-426e-b412-1f4a1e38b9ee.main[0][0].node (unknown_connectio",
+      "score": 86
+    },
+    {
+      "file": "1749_Todoist_Schedule_Send_Scheduled.json",
+      "category": "Todoist",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.7f0ce1d6-14de-4087-b3f1-542cf38e5df3 (unknown_connection_source): Connection source \\\"7f0ce1d6-14de-4087-b3f1-542cf38e5df3\\\" does not reference an existing node; connections.7f0ce1d6-14de-4087-b3f1-542cf38e5df3.main[0][0].node (unknown_connectio",
+      "score": 90
+    },
+    {
+      "file": "1302_Trello_Limit_Automate_Scheduled.json",
+      "category": "Trello",
+      "id": "j94PdRwVqzVlaFfL",
+      "name": "[Trello] Scheduletrigger Workflow",
+      "status": "imported",
+      "score": 116
+    },
+    {
+      "file": "1744_Twittertool_Automation_Triggered.json",
+      "category": "Twittertool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.702d2f29-c9cb-46aa-bdc2-ccd68ab24a1c (unknown_connection_source): Connection source \\\"702d2f29-c9cb-46aa-bdc2-ccd68ab24a1c\\\" does not reference an existing node; connections.702d2f29-c9cb-46aa-bdc2-ccd68ab24a1c.main[0][0].node (unknown_connectio",
+      "score": 53
+    },
+    {
+      "file": "1977_Wait_Splitout_Automation_Webhook.json",
+      "category": "Wait",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.17eabcf5-9ae7-4e79-bdb5-3664fa286aeb (unknown_connection_source): Connection source \\\"17eabcf5-9ae7-4e79-bdb5-3664fa286aeb\\\" does not reference an existing node; connections.17eabcf5-9ae7-4e79-bdb5-3664fa286aeb.main[0][0].node (unknown_connectio",
+      "score": 175
+    },
+    {
+      "file": "0829_Webhook_Code_Create_Webhook.json",
+      "category": "Webhook",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910 (unknown_connection_source): Connection source \\\"6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910\\\" does not reference an existing node; connections.6f0bb9e6-9d82-4cc6-a98f-4d00c47ed910.main[0][0].node (unknown_connectio",
+      "score": 305
+    },
+    {
+      "file": "2030_Whatsapp_Respondtowebhook_Automate_Webhook.json",
+      "category": "Whatsapp",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.9b385dfe-fa67-4c2c-83df-e3e02c0ff796 (unknown_connection_source): Connection source \\\"9b385dfe-fa67-4c2c-83df-e3e02c0ff796\\\" does not reference an existing node; connections.9b385dfe-fa67-4c2c-83df-e3e02c0ff796.main[0][0].node (unknown_connectio",
+      "score": 123
+    },
+    {
+      "file": "1599_Woocommercetool_Manual_Automation_Webhook.json",
+      "category": "Woocommercetool",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.72484893-875a-4e8b-83fc-ca137e812050 (unknown_connection_source): Connection source \\\"72484893-875a-4e8b-83fc-ca137e812050\\\" does not reference an existing node; connections.72484893-875a-4e8b-83fc-ca137e812050.main[0][0].node (unknown_connectio",
+      "score": 80
+    },
+    {
+      "file": "1550_Wordpress_Manual_Automation_Webhook.json",
+      "category": "Wordpress",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.2eedf2db-660b-4e1e-a38d-34ad2ddb1314 (unknown_connection_source): Connection source \\\"2eedf2db-660b-4e1e-a38d-34ad2ddb1314\\\" does not reference an existing node; connections.2eedf2db-660b-4e1e-a38d-34ad2ddb1314.main[0][0].node (unknown_connectio",
+      "score": 66
+    },
+    {
+      "file": "0081_Xml_Respondtowebhook_Automate_Webhook.json",
+      "category": "Xml",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33 (unknown_connection_source): Connection source \\\"6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33\\\" does not reference an existing node; connections.6cda9dc3-0fdd-4f3a-aecf-0ff0efd28c33.main[0][0].node (unknown_connectio",
+      "score": 59
+    },
+    {
+      "file": "0274_Zendesk_Asana_Create_Webhook.json",
+      "category": "Zendesk",
+      "status": "failed",
+      "error": "{\"message\":\"Workflow structure is invalid. connections.bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031 (unknown_connection_source): Connection source \\\"bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031\\\" does not reference an existing node; connections.bbbf0fc1-3fa7-4a15-a949-c8d9d5e32031.main[0][0].node (unknown_connectio",
+      "score": 52
+    }
+  ]
+}

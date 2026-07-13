@@ -40,13 +40,33 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # ═══════════════════════════════════════════════════════════════
+# Model State Manager Integration
+# ═══════════════════════════════════════════════════════════════
+
+from pathlib import Path
+
+def _check_model_ready(model_name: str) -> bool:
+    """Check if GPT-OSS model is ready for inference."""
+    model_path = Path(os.getenv("HF_LOCAL_MODEL_PATH", "./models/gpt-oss-20b"))
+    config_file = model_path / "config.json"
+    return config_file.exists()
+
+def _get_context_window(model_name: str) -> int:
+    """Get max context window for model."""
+    if "2m" in model_name:
+        return 2000000
+    if "gpt-oss" in model_name:
+        return 131072
+    return 32768
+
+# ═══════════════════════════════════════════════════════════════
 # Configuration
 # ═══════════════════════════════════════════════════════════════
 
 @dataclass
 class ModelConfig:
     name: str
-    provider: str  # ollama, huggingface, openai, anthropic, openrouter
+    provider: str  # ollama, huggingface, openai, anthropic, openrouter, local
     model_id: str  # e.g., "qwen2.5:72b", "deepseek-coder:33b", "meta-llama/Llama-3.3-70B"
     endpoint: str
     api_key: Optional[str] = None
@@ -62,6 +82,7 @@ class ModelConfig:
     size_billion: float = 0.0  # Model size in billions of parameters
     capabilities: List[str] = field(default_factory=list)  # coding, reasoning, multilingual, vision
     is_local: bool = False  # True if runs locally
+    rope_scaling: Optional[Dict[str, Any]] = None  # For extended context: {"type": "yarn", "factor": 16.0}
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -259,8 +280,200 @@ DEFAULT_MODELS = [
         capabilities=["reasoning", "multilingual", "coding", "long-context"],
         is_local=True,
     ),
+    # gpt-oss-20b-extended: With YaRN RoPE scaling for 2M context
+    # Supported via Transformers with scaling_factors
+    ModelConfig(
+        name="gpt-oss-20b-2m",
+        provider="local",
+        model_id="openai/gpt-oss-20b",
+        endpoint="",
+        context_window=2000000,  # 2M context
+        quantization="q4_k_m",
+        priority=11,  # Higher priority for long-context
+        size_billion=20.0,
+        capabilities=["reasoning", "multilingual", "coding", "long-context-2m"],
+        is_local=True,
+        rope_scaling={"type": "yarn", "factor": 16.0},  # 128k * 16 = ~2M
+    ),
     # gpt-oss-120b: Removed - too large for 24GB RAM (kept for reference)
     # gpt-oss-120b would need ~120GB VRAM - skip for current hardware
+    
+    # ─── Specialized Models (Coding) ───
+    # Qwen3-Coder: Strong for coding, good for large codebases
+    ModelConfig(
+        name="qwen3-coder-32b",
+        provider="huggingface",
+        model_id="Qwen/Qwen3-Coder-32B-Instruct",
+        endpoint=os.getenv("HF_INFERENCE_URL"),
+        api_key=os.getenv("HF_TOKEN"),
+        context_window=128000,
+        priority=15,
+        size_billion=32.0,
+        capabilities=["coding", "reasoning", "function-calling"],
+        is_local=False,
+    ),
+    ModelConfig(
+        name="qwen3-coder-7b",
+        provider="local",
+        model_id="Qwen/Qwen3-Coder-7B-Instruct",
+        endpoint="",
+        context_window=32768,
+        quantization="q4_k_m",
+        priority=20,
+        size_billion=7.0,
+        capabilities=["coding", "reasoning", "function-calling"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="deepseek-r1-local",
+        provider="local",
+        model_id="deepseek-ai/DeepSeek-R1-0528",
+        endpoint="",
+        context_window=131072,
+        quantization="q4_k_m",
+        priority=18,
+        size_billion=70.0,
+        capabilities=["reasoning", "coding", "math"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="llama3.3-coder-8b",
+        provider="local",
+        model_id="meta-llama/Llama-3.3-8B-Instruct",
+        endpoint="",
+        context_window=32768,
+        quantization="q4_k_m",
+        priority=22,
+        size_billion=8.0,
+        capabilities=["coding", "reasoning"],
+        is_local=True,
+    ),
+    
+    # ─── Specialized Models (Content Writing) ───
+    ModelConfig(
+        name="qwen3-7b-content",
+        provider="local",
+        model_id="Qwen/Qwen3-7B",
+        endpoint="",
+        context_window=32768,
+        quantization="q4_k_m",
+        priority=25,
+        size_billion=7.0,
+        capabilities=["content", "writing", "creative"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="qwen3-4b-content",
+        provider="local",
+        model_id="Qwen/Qwen3-4B",
+        endpoint="",
+        context_window=16384,
+        quantization="q4_k_m",
+        priority=30,
+        size_billion=4.0,
+        capabilities=["content", "writing", "fast"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="hermes-content",
+        provider="local",
+        model_id="NousResearch/Hermes-3-Llama-3.1-8B",
+        endpoint="",
+        context_window=32768,
+        quantization="q4_k_m",
+        priority=28,
+        size_billion=8.0,
+        capabilities=["content", "instruction-following"],
+        is_local=True,
+    ),
+    
+    # ─── Specialized Models (Image Generation) ───
+    ModelConfig(
+        name="sdxl-base-1.0",
+        provider="local",
+        model_id="stabilityai/stable-diffusion-xl-base-1.0",
+        endpoint="",
+        context_window=1,
+        quantization="",
+        priority=35,
+        size_billion=0.0,
+        capabilities=["image-generation", "high-quality"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="dreamshaper-8",
+        provider="local",
+        model_id="dreamshaper/dreamshaper-8",
+        endpoint="",
+        context_window=1,
+        quantization="",
+        priority=40,
+        size_billion=0.0,
+        capabilities=["image-generation", "lightweight"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="realistic-vision-5.1",
+        provider="local",
+        model_id="SGStyler/Realistic_Vision_V5.1",
+        endpoint="",
+        context_window=1,
+        quantization="",
+        priority=38,
+        size_billion=0.0,
+        capabilities=["image-generation", "photography", "product"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="anything-5",
+        provider="local",
+        model_id="stablediffusionapi/anything-v5",
+        endpoint="",
+        context_window=1,
+        quantization="",
+        priority=42,
+        size_billion=0.0,
+        capabilities=["image-generation", "anime"],
+        is_local=True,
+    ),
+    
+    # ─── Specialized Models (Video Generation) ───
+    ModelConfig(
+        name="wan-2.1",
+        provider="local",
+        model_id="Wan-AI/Wan2.1-T2V-14B",
+        endpoint="",
+        context_window=1,
+        quantization="q4_k_m",
+        priority=45,
+        size_billion=14.0,
+        capabilities=["video-generation", "text-to-video"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="hunyuan-video",
+        provider="local",
+        model_id="Tencent/HunyuanVideo",
+        endpoint="",
+        context_window=1,
+        quantization="q4_k_m",
+        priority=48,
+        size_billion=13.0,
+        capabilities=["video-generation", "high-quality"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="ltx-video",
+        provider="local",
+        model_id="Lightricks/LTX-Video",
+        endpoint="",
+        context_window=1,
+        quantization="q4_k_m",
+        priority=50,
+        size_billion=12.0,
+        capabilities=["video-generation", "short-clips"],
+        is_local=True,
+    ),
     
     # ─── Cloud Fallbacks ───
     ModelConfig(
@@ -835,22 +1048,37 @@ class LLMRouter:
     _hf_model = None
     _hf_tokenizer = None
     
-    def _init_hf_local(self):
-        """Initialize local Hugging Face model for GPT-OSS."""
+    def _init_hf_local(self, model_config: ModelConfig = None):
+        """Initialize local Hugging Face model for GPT-OSS with optional RoPE scaling for 2M context."""
         global HF_TRANSFORMERS_AVAILABLE, _hf_pipeline, _hf_model, _hf_tokenizer
         try:
             import torch
-            from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+            from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline, LlamaForCausalLM
             HF_TRANSFORMERS_AVAILABLE = True
             model_path = os.getenv("HF_LOCAL_MODEL_PATH", "./models/gpt-oss-20b")
             if os.path.exists(model_path):
                 logger.info(f"Loading local HF model from {model_path}")
+                
+                # Build model loading kwargs
+                model_kwargs = {
+                    "torch_dtype": torch.float16,
+                    "device_map": "auto",
+                    "load_in_4bit": True,  # 4-bit quantization for 24GB RAM
+                }
+                
+                # Support for 2M context with RoPE scaling (YaRN)
+                if model_config and model_config.rope_scaling:
+                    model_kwargs["rope_scaling"] = model_config.rope_scaling
+                    # Increase max position embeddings for extended context
+                    original_ctx = 131072  # GPT-OSS base context
+                    target_ctx = model_config.context_window
+                    scaling_factor = target_ctx / original_ctx
+                    logger.info(f"Using RoPE scaling with factor {scaling_factor} for {target_ctx} context")
+                
                 _hf_tokenizer = AutoTokenizer.from_pretrained(model_path)
                 _hf_model = AutoModelForCausalLM.from_pretrained(
                     model_path,
-                    torch_dtype=torch.float16,
-                    device_map="auto",
-                    load_in_4bit=True,  # 4-bit quantization for 24GB RAM
+                    **model_kwargs,
                 )
                 _hf_pipeline = pipeline(
                     "text-generation",

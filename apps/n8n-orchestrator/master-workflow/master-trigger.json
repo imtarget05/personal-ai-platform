@@ -1,0 +1,158 @@
+{
+  "name": "Master Trigger - Run Workflow By Category",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "master-trigger",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Master Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "master-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const category = $input.first().json.category || \"\";\nconst payload = $input.first().json.payload || {};\n\nconst categoryWorkflowMap = {\n  '3/3': 'G8jRDBvwsMkkMiLN',\n  'Activecampaign': 'HFLhVkkzMAm3KSKp',\n  'Acuityscheduling': 'I9MAsE7bnL64wlxp',\n  'Affinity': 'DVeMTsJWoEnowWMX',\n  'Asana': '5iUP2ZVVcAWxgvF5',\n  'Autopilot': '47KcBmFmLoUjOPTZ',\n  'Awss3': 'A2C4VbPG4MfTMmQy',\n  'Bitbucket': 'SC1CKMUx57zz1dPf',\n  'Bitwarden': 'QA5fACN2qoGWZmVy',\n  'Coingecko': 'DJiywcsnGsh4UO4K',\n  'Convertkit': 'PTiU5XX1sVM9e0UG',\n  'Copper': 'Oxfhdj9JCewgUOQm',\n  'Dropbox': 'IMux7OqH5luxJEy6',\n  'Emelia': '1ICvhaYmIRGxIH8N',\n  'Facebook': 'C3wI9i0itbG92fwq',\n  'Facebookleadads': 'NpPUCt7tfkCqZGFR',\n  'Figma': '0O40FpsARL6tghmu',\n  'Flow': '0cyNB8jME5L8OQl3',\n  'Getresponse': '32YofT6cYtYPbPiD',\n  'Gmailtool': 'CNclLhANVo03jAIK',\n  'Gotowebinar': '4b5IZY20Vh3ZmtrP',\n  'Gumroad': 'QY0WLftNGWKyL54c',\n  'Helpscout': 'S2BIVSDFFYqmLNQD',\n  'Hunter': 'LSxnBszDdtGb3GBZ',\n  'Interval': '1DyjeRQcoRK0jl7Z',\n  'Invoiceninja': 'RI5yKl7SoGsOnZWH',\n  'Microsoftexcel': 'LDXq71kTXN5uF8tt',\n  'Notion': 'LGxaKipnqwcMFn5h',\n  'Onfleet': 'McUetnA4gXQmrYpc',\n  'Openweathermap': 'HDS3X9hP1cUbZiFn',\n  'Process': 'KkMFKA83F4FMEo3Q',\n  'Quickbooks': 'NzaBdTjUAtNAxbj9',\n  'Readbinaryfile': '6SBdh2LeobsRzuva',\n  'Slack': 'G1VMsSHOlnskoFFV',\n  'Taiga': 'RhIPEhmOjaVRQOfU',\n  'Templates': 'Hu6vCt9A9es7XFml',\n  'Thehive': '00xnz4wjwAm3IlCQ',\n  'Travisci': '9TVoiQ6xiufUUtkR',\n  'Twilio': 'RWS5rrAdBSPETNLs',\n  'Typeform': 'Dw3iP5y0sp95EDBX',\n  'Uptimerobot': '0BYD8c1BcgZGqIpe',\n  'Webflow': '0tbcTSV5o9wg6x8y',\n  'Wise': 'RAsH5eJg77kjuoTt',\n  'Woocommerce': 'ACGeo9qdN6M4TPow',\n  'Youtube': 'J85yRMlC5G6gkYJZ',\n  'Zohocrm': 'K8qtsTokL10GMVZN',\n  'hiroshidigital.com': 'IjQRdNu2ItwNnGL2',\n  'n8n': 'NGwD3pIHXBU0w5hC',\n};\n\nconst workflowId = categoryWorkflowMap[category];\n\nreturn [{ json: { category, workflowId, payload, matched: !!workflowId } }];"
+      },
+      "id": "resolve-category",
+      "name": "Resolve Category",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://n8n:5678/api/v1/workflows/{{ $json.workflowId }}/execute",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwNmIzMjIzMS04MjNjLTQ4MjAtOTQ2Ny1mZjQ3ZTE4M2Q2ODEiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwianRpIjoiNmMzYjc4NWQtNWVlNi00ZjUzLTg4YzAtYTBhN2QxNTkxYTliIiwiaWF0IjoxNzgzOTMwMzczfQ.Xue5tMp2GVMUfio6BfCyKmP9De_oK3z7i1GUr-4uSOI"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "data",
+              "value": "={{ $json.payload }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "execute-target",
+      "name": "Execute Category Workflow",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "result",
+              "value": "={{ $json }}"
+            }
+          ]
+        }
+      },
+      "id": "build-response",
+      "name": "Build Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Master Trigger": {
+      "main": [
+        [
+          {
+            "node": "Resolve Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Category": {
+      "main": [
+        [
+          {
+            "node": "Execute Category Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Category Workflow": {
+      "main": [
+        [
+          {
+            "node": "Build Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Response": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "timezone": "UTC"
+  }
+}

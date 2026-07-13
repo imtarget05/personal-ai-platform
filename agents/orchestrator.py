@@ -711,9 +711,25 @@ class MemoryManager:
             "timestamp": time.time(),
         })
 
-        # Trim
+        # Trim per-session history
         if len(self.sessions[session_id]) > self.max_history:
             self.sessions[session_id] = self.sessions[session_id][-self.max_history:]
+
+        # Session-level expiry: sessions older than 24 h without activity
+        # are evicted so long-running gateway processes don't leak memory.
+        self._evict_stale_sessions()
+
+    def _evict_stale_sessions(self, max_age_sec: float = 86400.0):
+        """Drop session entries that haven't been touched in ``max_age_sec``."""
+        now = time.time()
+        stale = [
+            sid for sid, entries in self.sessions.items()
+            if entries and (now - entries[-1]["timestamp"]) > max_age_sec
+        ]
+        for sid in stale:
+            del self.sessions[sid]
+        if stale:
+            logger.info("[MemoryManager] Evicted %d stale session(s)", len(stale))
 
     def get_history(self, session_id: str) -> List[Dict[str, Any]]:
         return self.sessions.get(session_id, [])

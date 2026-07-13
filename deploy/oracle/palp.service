@@ -1,0 +1,11 @@
+[Unit]
+Description=Personal AI Platform - Oracle Cloud
+After=docker.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/ubuntu/personal-ai-platform
+ExecStart=/usr/bin/docker compose -f deploy/oracle/docker-compose.oracle.yml up -d
+ExecStop=/usr/bin/docker compose -f deploy/oracle/docker-compose.oracle.yml down
+[Install]
+WantedBy=multi-user.target

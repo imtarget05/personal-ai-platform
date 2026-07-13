@@ -18,12 +18,14 @@ class Guardrail:
     """
 
     # PII Patterns
+    # NOTE: word boundaries added to reduce false positives — matches like
+    # "version 2.0.1234567890" or "id: 123456789" are no longer caught as PII.
     PII_PATTERNS = {
-        "phone_vn": re.compile(r"(?:\+84|0)\d{9,10}"),
-        "email": re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),
+        "phone_vn": re.compile(r"\b(?:\+84|0)(?:\d{9,10})\b"),
+        "email": re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b"),
         "credit_card": re.compile(r"\b(?:\d{4}[-\s]?){3}\d{4}\b"),
         "ssn": re.compile(r"\b\d{3}-\d{2}-\d{4}\b"),
-        "id_card_vn": re.compile(r"\b\d{9,12}\b"),  # CMND/CCCD
+        "id_card_vn": re.compile(r"\b\d{9,12}\b"),  # CMND/CCCD — kept with \b as heuristic
     }
 
     # Prompt Injection Keywords

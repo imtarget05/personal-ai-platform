@@ -58,7 +58,9 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pap} -d ${POSTGRES_DB:-pap_db}"]
+      # Note: Docker Compose does not expand shell-style ${VAR:-default} inside CMD-SHELL on some engines.
+      # Use hardcoded defaults and override via POSTGRES_USER/POSTGRES_DB envs as needed.
+      test: ["CMD-SHELL", "pg_isready -U pap -d pap_db"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -148,8 +150,7 @@ services:
         condition: service_healthy
       qdrant:
         condition: service_healthy
-      kafka:
-        condition: service_started
+      # kafka is optional; gateway will tolerate missing broker at startup.
     volumes:
       - ./agents:/app/agents:ro
       - ./apps/ollama-bridge:/app/apps/ollama-bridge:ro
@@ -313,6 +314,21 @@ services:
       - redis
     profiles: [apps]
 
+  # ── Shipyard Dashboard (FastAPI clone — feature lanes) ─────────────────────
+  shipyard-dashboard:
+    <<: *common
+    build:
+      context: ./apps/shipyard-dashboard
+      dockerfile: Dockerfile
+    container_name: shipyard-dashboard
+    ports:
+      - "8091:8091"
+    environment:
+      HARNESS_ROOT: /app/shipyard-full
+    volumes:
+      - ./apps/shipyard-full:/app/shipyard-full:ro
+    profiles: [shipyard]
+
   hermes:
     <<: *common
     build:
@@ -372,6 +388,11 @@ services:
       - postgres
       - n8n:
           condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8020/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
     profiles: [apps]
 
 networks:
