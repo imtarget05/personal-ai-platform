@@ -1,6 +1,6 @@
 {
   "lane": 2,
-  "stage": "live",
+  "stage": "no-state",
   "status": "running",
   "feature_title": "chat UI responsive composer",
   "branch": "",
@@ -11,7 +11,7 @@
   "qc_dev": "",
   "mode": "ship",
   "manual_test_url": "http://localhost:3002",
-  "last_heartbeat": "2026-07-13T09:16:48.987575+00:00",
+  "last_heartbeat": "2026-07-13T15:43:31.827351+00:00",
   "notes": "",
   "stage_since": "2026-07-13T09:16:48.987575+00:00",
   "git_branch": "(auto-generated)",
