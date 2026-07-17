@@ -77,6 +77,15 @@ from .synthesis_agent import (
     CitationFormatter,
     get_synthesis_agent,
 )
+from .adk_agent import (
+    ADKAgent,
+    ADKAgentConfig,
+    ADKToolRegistry,
+    ADKQueryParser,
+    ADKAgentFactory,
+    ADKAgentRunResult,
+    ToolName,
+)
 
 __all__ = [
     # Base
@@ -150,4 +159,12 @@ __all__ = [
     "DraftBuilder",
     "CitationFormatter",
     "get_synthesis_agent",
+    # ADK Agent
+    "ADKAgent",
+    "ADKAgentConfig",
+    "ADKToolRegistry",
+    "ADKQueryParser",
+    "ADKAgentFactory",
+    "ADKAgentRunResult",
+    "ToolName",
 ]

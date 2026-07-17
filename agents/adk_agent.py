@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """
-ADK Agent — Google Agent Development Kit Integration
-====================================================
+ADK Agent — Custom Agent Development Kit (inspired by Google ADK)
+=================================================================
 
-Implementation của Google ADK (Agent Development Kit) framework.
-Biến từ placeholder thành implementation thật với:
-- Tool calling
-- Structured output
-- Run configuration management
-- Dockerized FastAPI service
+Custom implementation inspired by the Google ADK (Agent Development Kit)
+design principles. This is NOT the official google-adk package — it is a
+from-scratch implementation that demonstrates understanding of:
+  - Tool calling and tool registry patterns
+  - Structured output configuration
+  - Run configuration management (ADKAgentConfig)
+  - Rule-based intent parsing (ADKQueryParser)
+  - Agent factory pattern (ADKAgentFactory)
+  - Retry logic, tracing, and timeout handling
 
-Đây là implementation chứng minh kiến thức về ADK cho JD3: AI Engineer Intern.
+The architecture mirrors Google ADK's abstraction layers:
+  ADKAgentConfig  → Configuration for agent runs
+  ADKToolRegistry → Central tool registry with 7 built-in tools
+  ADKQueryParser  → Rule-based intent detection
+  ADKAgentFactory → Factory for creating specialized agents
+  ADKAgent        → Main agent runner with retry, tracing, structured output
 
 Usage:
     from agents.adk_agent import ADKAgent, ADKAgentConfig
