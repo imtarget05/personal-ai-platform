@@ -262,6 +262,13 @@ async def chat_stream(request: str, session_id: Optional[str] = None):
     """Streaming chat via Server-Sent Events (SSE)."""
     if not request.strip():
         raise HTTPException(status_code=400, detail="Request cannot be empty")
+
+    # Guardrails check
+    if _guardrail:
+        safe, allowed = await _guardrail.apply(request)
+        if not allowed:
+            raise HTTPException(status_code=400, detail=f"Content blocked: {safe}")
+
     if _orchestrator is None:
         raise HTTPException(status_code=503, detail="Orchestrator is not ready")
 
