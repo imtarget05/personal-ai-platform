@@ -4,7 +4,7 @@ Image Agent — Personal AI Platform
 ===================================
 
 Agent tạo/xử lý ảnh. Hỗ trợ:
-- Text-to-image (Stable Diffusion, DALL-E)
+- Text-to-image (Stable Diffusion local)
 - Image-to-image
 - Upscaling
 - Style transfer
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 class ImageAgent(BaseAgent):
     """
     Agent tạo ảnh từ text prompt.
-    Backend: Stable Diffusion WebUI API hoặc OpenAI DALL-E.
+    Backend: Stable Diffusion WebUI API (local).
     """
 
     def __init__(self):
@@ -39,7 +39,6 @@ class ImageAgent(BaseAgent):
         )
 
         self.sd_api_url = os.getenv("SD_API_URL", "http://localhost:7860")
-        self.openai_api_key = os.getenv("OPENAI_API_KEY")
 
     async def run(
         self,
@@ -50,8 +49,8 @@ class ImageAgent(BaseAgent):
         """
         Generate image. Pipeline:
         1. Optimize prompt via LLM
-        2. Call image generation API
-        3. Return image path/URL
+        2. Call local Stable Diffusion API
+        3. Return image path
         """
         import time
         start = time.time()
@@ -76,12 +75,8 @@ CFG: <7-12>"""
             )
             optimized = llm_result.get("text", prompt)
 
-            # Step 2: Try Stable Diffusion first
+            # Step 2: Call local Stable Diffusion
             image_url = await self._generate_sd(optimized)
-
-            # Fallback to OpenAI if SD fails
-            if not image_url and self.openai_api_key:
-                image_url = await self._generate_dalle(optimized)
 
             latency = time.time() - start
 
@@ -90,7 +85,7 @@ CFG: <7-12>"""
                 "output": image_url or "Image generation failed",
                 "optimized_prompt": optimized,
                 "latency_sec": round(latency, 2),
-                "cost": 0.02 if image_url else 0.0,
+                "cost": 0.0,
                 "model_used": "stable-diffusion" if image_url else "none",
                 "attempts": 1,
                 "evaluation": {"quality_score": 0.9 if image_url else 0.0},
@@ -112,7 +107,7 @@ CFG: <7-12>"""
             }
 
     async def _generate_sd(self, prompt: str) -> Optional[str]:
-        """Call Stable Diffusion WebUI API."""
+        """Call local Stable Diffusion WebUI API."""
         try:
             async with httpx.AsyncClient(timeout=120.0) as client:
                 resp = await client.post(
@@ -128,7 +123,6 @@ CFG: <7-12>"""
                 )
                 if resp.status_code == 200:
                     data = resp.json()
-                    # Save image to disk
                     import base64
                     img_data = base64.b64decode(data["images"][0])
                     output_path = f"/tmp/sd_output_{int(time.time())}.png"
@@ -137,25 +131,4 @@ CFG: <7-12>"""
                     return output_path
         except Exception as e:
             logger.warning(f"SD API failed: {e}")
-        return None
-
-    async def _generate_dalle(self, prompt: str) -> Optional[str]:
-        """Call OpenAI DALL-E API."""
-        try:
-            async with httpx.AsyncClient(timeout=60.0) as client:
-                resp = await client.post(
-                    "https://api.openai.com/v1/images/generations",
-                    headers={"Authorization": f"Bearer {self.openai_api_key}"},
-                    json={
-                        "model": "dall-e-3",
-                        "prompt": prompt,
-                        "n": 1,
-                        "size": "1024x1024",
-                    },
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    return data["data"][0]["url"]
-        except Exception as e:
-            logger.warning(f"DALL-E API failed: {e}")
         return None

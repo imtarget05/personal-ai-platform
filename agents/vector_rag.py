@@ -225,7 +225,7 @@ class TextChunker:
 class EmbeddingFunction:
     """
     Converts text → embedding vector.
-    Supports multiple backends: mock, Ollama, OpenAI, sentence-transformers.
+    Supports backends: mock, Ollama.
     """
 
     def __init__(self, backend: str = "mock", model: str = "nomic-embed-text"):
@@ -236,14 +236,9 @@ class EmbeddingFunction:
 
     async def embed(self, text: str) -> List[float]:
         """Convert text to embedding vector."""
-        if self.backend == "mock":
-            return self._mock_embed(text)
-        elif self.backend == "ollama":
+        if self.backend == "ollama":
             return await self._ollama_embed(text)
-        elif self.backend == "openai":
-            return await self._openai_embed(text)
-        else:
-            return self._mock_embed(text)
+        return self._mock_embed(text)
 
     async def embed_batch(self, texts: List[str]) -> List[List[float]]:
         """Embed multiple texts in batch."""
@@ -277,26 +272,6 @@ class EmbeddingFunction:
                     return data.get("embedding", self._mock_embed(text))
         except Exception as e:
             logger.warning(f"Ollama embed failed: {e}, using mock")
-        return self._mock_embed(text)
-
-    async def _openai_embed(self, text: str) -> List[float]:
-        """Embed via OpenAI API."""
-        import httpx
-        api_key = os.getenv("OPENAI_API_KEY", "")
-        if not api_key:
-            return self._mock_embed(text)
-        try:
-            async with httpx.AsyncClient(timeout=30.0) as client:
-                resp = await client.post(
-                    "https://api.openai.com/v1/embeddings",
-                    headers={"Authorization": f"Bearer {api_key}"},
-                    json={"model": "text-embedding-3-small", "input": text},
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    return data["data"][0]["embedding"]
-        except Exception as e:
-            logger.warning(f"OpenAI embed failed: {e}, using mock")
         return self._mock_embed(text)
 
     async def close(self):
