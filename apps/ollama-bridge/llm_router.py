@@ -66,7 +66,7 @@ def _get_context_window(model_name: str) -> int:
 @dataclass
 class ModelConfig:
     name: str
-    provider: str  # ollama, huggingface, openai, anthropic, openrouter, local
+    provider: str  # ollama, huggingface, openai, anthropic, openrouter, groq, local, vllm
     model_id: str  # e.g., "qwen2.5:72b", "deepseek-coder:33b", "meta-llama/Llama-3.3-70B"
     endpoint: str
     api_key: Optional[str] = None
@@ -197,6 +197,43 @@ DEFAULT_MODELS = [
         quantization="q4_k_m",
         gpu_layers=20,
         priority=20,
+        size_billion=8.0,
+        capabilities=["reasoning", "multilingual"],
+        is_local=True,
+    ),
+    
+    # ─── vLLM Models (OpenAI-compatible local inference) ───
+    # vLLM provides high-throughput serving with PagedAttention
+    # Default endpoint: http://localhost:8000 (configurable via VLLM_BASE_URL)
+    ModelConfig(
+        name="vllm-qwen2.5-72b",
+        provider="vllm",
+        model_id="Qwen/Qwen2.5-72B-Instruct",
+        endpoint=os.getenv("VLLM_BASE_URL", "http://localhost:8000"),
+        context_window=131072,
+        priority=10,
+        size_billion=72.0,
+        capabilities=["reasoning", "multilingual", "coding", "long-context"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="vllm-deepseek-r1",
+        provider="vllm",
+        model_id="deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+        endpoint=os.getenv("VLLM_BASE_URL", "http://localhost:8000"),
+        context_window=32768,
+        priority=11,
+        size_billion=32.0,
+        capabilities=["reasoning", "math", "coding"],
+        is_local=True,
+    ),
+    ModelConfig(
+        name="vllm-llama3.3-8b",
+        provider="vllm",
+        model_id="meta-llama/Llama-3.3-8B-Instruct",
+        endpoint=os.getenv("VLLM_BASE_URL", "http://localhost:8000"),
+        context_window=131072,
+        priority=12,
         size_billion=8.0,
         capabilities=["reasoning", "multilingual"],
         is_local=True,
@@ -656,6 +693,20 @@ class LLMRouter:
         except Exception:
             return False
 
+    async def _check_vllm_health(self, model: ModelConfig) -> bool:
+        """Check vLLM server health by querying its /v1/models endpoint."""
+        try:
+            resp = await self.http.get(
+                f"{model.endpoint}/v1/models",
+                timeout=5.0,
+            )
+            if resp.status_code != 200:
+                return False
+            models = resp.json().get("data", [])
+            return any(model.model_id in (m.get("id") or "") for m in models)
+        except Exception:
+            return False
+
     @staticmethod
     def _valid_api_key(api_key: Optional[str]) -> bool:
         key = (api_key or "").strip().lower()
@@ -689,6 +740,8 @@ class LLMRouter:
             healthy = self._valid_api_key(model.api_key)
         elif model.provider == "groq":
             healthy = self._valid_api_key(model.api_key)  # Groq uses OpenAI-compatible API
+        elif model.provider == "vllm":
+            healthy = await self._check_vllm_health(model)
         elif model.provider == "local":
             healthy = True  # Local models always healthy if files exist
         else:
@@ -963,6 +1016,8 @@ class LLMRouter:
             return await self._generate_openrouter(model, prompt, system_prompt, temperature, max_tokens)
         elif model.provider == "groq":
             return await self._generate_openai(model, prompt, system_prompt, temperature, max_tokens)  # Groq uses OpenAI-compatible API
+        elif model.provider == "vllm":
+            return await self._generate_vllm(model, prompt, system_prompt, temperature, max_tokens)
         elif model.provider == "local":
             return await self._generate_hf_local(model, prompt, system_prompt, max_tokens=max_tokens, temperature=temperature, **kwargs)
         else:
@@ -1295,6 +1350,42 @@ class LLMRouter:
             "usage": data.get("usage", {}),
             "model": model.name,
             "provider": "openrouter",
+            "cost": 0.0,
+            "size_billion": model.size_billion,
+        }
+    
+    async def _generate_vllm(
+        self,
+        model: ModelConfig,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        temperature: Optional[float] = None,
+        max_tokens: Optional[int] = None
+    ) -> Dict[str, Any]:
+        """Generate using vLLM OpenAI-compatible API."""
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+        
+        resp = await self.http.post(
+            f"{model.endpoint}/v1/chat/completions",
+            json={
+                "model": model.model_id,
+                "messages": messages,
+                "temperature": temperature or model.temperature,
+                "max_tokens": max_tokens or model.max_tokens,
+            },
+            timeout=300.0
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        
+        return {
+            "text": data["choices"][0]["message"]["content"],
+            "usage": data.get("usage", {}),
+            "model": model.name,
+            "provider": "vllm",
             "cost": 0.0,
             "size_billion": model.size_billion,
         }

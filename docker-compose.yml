@@ -2,7 +2,7 @@ version: '3.8'
 
 # Profiles:
 #   core        — db, cache, vector, gateway, chat-ui
-#   ai          — ollama + llm-router
+#   ai          — ollama + vllm + llm-router
 #   messaging   — kafka/zookeeper/rabbitmq
 #   n8n         — n8n workflow
 #   monitoring  — prometheus/grafana/langfuse
@@ -94,6 +94,37 @@ services:
       retries: 5
     profiles: [ai]
 
+  vllm:
+    <<: *common
+    image: vllm/vllm-openai:latest
+    container_name: vllm
+    ports:
+      - "8000:8000"
+    volumes:
+      - vllm_data:/root/.cache
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    command: >
+      --model Qwen/Qwen2.5-72B-Instruct
+      --tensor-parallel-size 1
+      --gpu-memory-utilization 0.90
+      --max-model-len 131072
+      --enforce-eager
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+      start_period: 300s
+    profiles: [ai]
+
   llm-router:
     <<: *common
     build:
@@ -104,6 +135,7 @@ services:
       - "8010:8010"
     environment:
       OLLAMA_BASE_URL: http://ollama:11434
+      VLLM_BASE_URL: http://vllm:8000
       HF_TOKEN: ${HF_TOKEN:-}
       HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
       HF_INFERENCE_URL: https://api-inference.huggingface.co/models
@@ -401,6 +433,7 @@ networks:
 
 volumes:
   ollama_data:
+  vllm_data:
   qdrant_data:
   postgres_data:
   n8n_data:

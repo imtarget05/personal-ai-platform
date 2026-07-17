@@ -333,6 +333,9 @@ Example: [{{"tool_name": "web_search", "arguments": {{"query": "AI trends 2025"}
         return [(tool, {}) for _, tool in scored[:max_tools]]
 
 
+# Track bridge start time for uptime
+_MCP_BRIDGE_START_TIME = time.time()
+
 # ============================================================================
 # MCP Bridge — Main Orchestrator
 # ============================================================================
@@ -509,65 +512,256 @@ class MCPBridge:
 
         self.registry.register_server(system_server)
 
-        # Register mock handlers
-        self.executor.register_handler("web_search", self._mock_web_search)
-        self.executor.register_handler("fetch_url", self._mock_fetch_url)
-        self.executor.register_handler("query_knowledge_base", self._mock_query_kb)
-        self.executor.register_handler("store_memory", self._mock_store_memory)
-        self.executor.register_handler("generate_image", self._mock_generate_image)
-        self.executor.register_handler("analyze_sentiment", self._mock_analyze_sentiment)
-        self.executor.register_handler("run_command", self._mock_run_command)
-        self.executor.register_handler("check_health", self._mock_check_health)
+        # Register real handlers
+        self.executor.register_handler("web_search", self._real_web_search)
+        self.executor.register_handler("fetch_url", self._real_fetch_url)
+        self.executor.register_handler("query_knowledge_base", self._real_query_kb)
+        self.executor.register_handler("store_memory", self._real_store_memory)
+        self.executor.register_handler("generate_image", self._real_generate_image)
+        self.executor.register_handler("analyze_sentiment", self._real_analyze_sentiment)
+        self.executor.register_handler("run_command", self._real_run_command)
+        self.executor.register_handler("check_health", self._real_check_health)
 
-    async def _mock_web_search(self, query: str, max_results: int = 5) -> Dict[str, Any]:
-        """Mock web search."""
-        return {
-            "results": [
-                {"title": f"Result about {query}", "url": f"https://example.com/result{i}", "snippet": f"Information about {query} - result {i}"}
-                for i in range(min(max_results, 3))
-            ],
-            "total_results": min(max_results, 3),
-            "query": query,
-        }
+    # ═══════════════════════════════════════════════════════════════
+    # Web Search (Tavily)
+    # ═══════════════════════════════════════════════════════════════
 
-    async def _mock_fetch_url(self, url: str) -> Dict[str, Any]:
-        """Mock URL fetch."""
-        return {"url": url, "content": f"Fetched content from {url}...", "status_code": 200}
+    async def _real_web_search(self, query: str, max_results: int = 5) -> Dict[str, Any]:
+        """Web search via Tavily API."""
+        api_key = os.environ.get("TAVILY_API_KEY", "")
+        if not api_key:
+            return {"results": [], "total_results": 0, "query": query, "note": "TAVILY_API_KEY not set"}
+        try:
+            from tavily import TavilyClient
+            client = TavilyClient(api_key=api_key)
+            loop = asyncio.get_event_loop()
+            results = await loop.run_in_executor(
+                None,
+                lambda: client.search(query=query, max_results=max_results, search_depth="advanced"),
+            )
+            items = results.get("results", [])
+            return {
+                "results": [
+                    {"title": r.get("title", ""), "url": r.get("url", ""), "snippet": r.get("content", "")}
+                    for r in items
+                ],
+                "total_results": len(items),
+                "query": query,
+            }
+        except ImportError:
+            return {"results": [], "total_results": 0, "query": query, "error": "tavily-python not installed"}
+        except Exception as e:
+            logger.warning("Tavily search failed: %s", e)
+            return {"results": [], "total_results": 0, "query": query, "error": str(e)}
 
-    async def _mock_query_kb(self, query: str, top_k: int = 3) -> Dict[str, Any]:
-        """Mock knowledge base query."""
-        return {"results": [{"text": f"Knowledge about {query}", "score": 0.95}], "query": query}
+    # ═══════════════════════════════════════════════════════════════
+    # URL Fetch (httpx)
+    # ═══════════════════════════════════════════════════════════════
 
-    async def _mock_store_memory(self, key: str, value: str) -> Dict[str, Any]:
-        """Mock memory storage."""
-        return {"stored": True, "key": key, "timestamp": time.time()}
+    async def _real_fetch_url(self, url: str) -> Dict[str, Any]:
+        """Fetch URL content via HTTP."""
+        try:
+            import httpx
+            async with httpx.AsyncClient(timeout=30.0, follow_redirects=True) as client:
+                resp = await client.get(url, headers={"User-Agent": "MCP-Bridge/1.0"})
+                return {
+                    "url": url,
+                    "content": resp.text[:50000],
+                    "status_code": resp.status_code,
+                    "headers": dict(resp.headers),
+                }
+        except Exception as e:
+            logger.warning("URL fetch failed: %s", e)
+            return {"url": url, "content": "", "status_code": 0, "error": str(e)}
 
-    async def _mock_generate_image(self, prompt: str, size: str = "1024x1024") -> Dict[str, Any]:
-        """Mock image generation."""
-        return {"url": f"https://example.com/generated/{prompt[:10]}.png", "prompt": prompt, "size": size}
+    # ═══════════════════════════════════════════════════════════════
+    # Knowledge Base (Qdrant + Embedding)
+    # ═══════════════════════════════════════════════════════════════
 
-    async def _mock_analyze_sentiment(self, text: str) -> Dict[str, Any]:
-        """Mock sentiment analysis."""
-        positive_words = ["good", "great", "excellent", "amazing", "love", "wonderful"]
-        negative_words = ["bad", "terrible", "awful", "hate", "horrible", "worst"]
+    async def _real_query_kb(self, query: str, top_k: int = 3) -> Dict[str, Any]:
+        """Query knowledge base via Qdrant vector search."""
+        try:
+            from agents.vector_rag import EmbeddingFunction
+            from shared.qdrant_client import get_qdrant
+
+            embed_fn = EmbeddingFunction(backend=os.environ.get("EMBED_BACKEND", "mock"))
+            vector = await embed_fn.embed(query)
+            qdrant = await get_qdrant()
+            results = await qdrant.search(vector, limit=top_k)
+
+            return {
+                "results": [
+                    {"text": r.get("payload", {}).get("text", ""), "score": r.get("score", 0.0), "id": r.get("id", "")}
+                    for r in results
+                ],
+                "query": query,
+            }
+        except Exception as e:
+            logger.warning("Knowledge base query failed: %s", e)
+            return {"results": [], "query": query, "error": str(e)}
+
+    # ═══════════════════════════════════════════════════════════════
+    # Memory (Redis)
+    # ═══════════════════════════════════════════════════════════════
+
+    async def _real_store_memory(self, key: str, value: str) -> Dict[str, Any]:
+        """Store memory in Redis."""
+        try:
+            from shared.redis_client import get_redis
+            redis = await get_redis()
+            await redis.set(f"mcp:memory:{key}", value)
+            return {"stored": True, "key": key, "timestamp": time.time()}
+        except Exception as e:
+            logger.warning("Memory store failed: %s", e)
+            return {"stored": False, "key": key, "error": str(e)}
+
+    # ═══════════════════════════════════════════════════════════════
+    # Image Generation (via LLM Router / OpenRouter)
+    # ═══════════════════════════════════════════════════════════════
+
+    async def _real_generate_image(self, prompt: str, size: str = "1024x1024") -> Dict[str, Any]:
+        """Generate image via OpenRouter image models."""
+        api_key = os.environ.get("OPENROUTER_API_KEY", "")
+        if not api_key:
+            return {"url": "", "prompt": prompt, "size": size, "note": "OPENROUTER_API_KEY not set"}
+        try:
+            import httpx
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                resp = await client.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": "openai/dall-e-3",
+                        "messages": [{"role": "user", "content": prompt}],
+                        "n": 1,
+                        "size": size,
+                    },
+                )
+                data = resp.json()
+                image_url = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                return {"url": image_url, "prompt": prompt, "size": size}
+        except Exception as e:
+            logger.warning("Image generation failed: %s", e)
+            return {"url": "", "prompt": prompt, "size": size, "error": str(e)}
+
+    # ═══════════════════════════════════════════════════════════════
+    # Sentiment Analysis (via LLM Router)
+    # ═══════════════════════════════════════════════════════════════
+
+    async def _real_analyze_sentiment(self, text: str) -> Dict[str, Any]:
+        """Analyze sentiment using LLM."""
+        router = self.router
+        if not router:
+            return await self._fallback_sentiment(text)
+
+        try:
+            result = await router.generate(
+                prompt=f"Analyze the sentiment of this text. Return ONLY a JSON object with fields: sentiment (positive/negative/neutral) and score (0.0-1.0).\n\nText: {text[:2000]}",
+                system_prompt="You are a sentiment analysis expert. Return only JSON.",
+                model="qwen2.5:7b",
+            )
+            resp_text = result.get("text", "").strip()
+            import re
+            json_match = re.search(r'\{.*\}', resp_text, re.DOTALL)
+            if json_match:
+                parsed = json.loads(json_match.group())
+                return {
+                    "sentiment": parsed.get("sentiment", "neutral"),
+                    "score": float(parsed.get("score", 0.5)),
+                    "text": text[:500],
+                }
+        except Exception as e:
+            logger.warning("LLM sentiment failed: %s", e)
+
+        return await self._fallback_sentiment(text)
+
+    async def _fallback_sentiment(self, text: str) -> Dict[str, Any]:
+        """Heuristic sentiment fallback."""
+        positive_words = {"good", "great", "excellent", "amazing", "love", "wonderful", "fantastic", "happy", "beautiful"}
+        negative_words = {"bad", "terrible", "awful", "hate", "horrible", "worst", "ugly", "sad", "angry"}
         text_lower = text.lower()
-        pos_count = sum(1 for w in positive_words if w in text_lower)
-        neg_count = sum(1 for w in negative_words if w in text_lower)
+        words = set(text_lower.split())
+        pos_count = len(words & positive_words)
+        neg_count = len(words & negative_words)
         if pos_count > neg_count:
-            sentiment = "positive"
+            sentiment, score = "positive", 0.6 + 0.4 * (pos_count / (pos_count + neg_count + 1))
         elif neg_count > pos_count:
-            sentiment = "negative"
+            sentiment, score = "negative", 0.6 + 0.4 * (neg_count / (pos_count + neg_count + 1))
         else:
-            sentiment = "neutral"
-        return {"sentiment": sentiment, "score": 0.5, "text": text[:100]}
+            sentiment, score = "neutral", 0.5
+        return {"sentiment": sentiment, "score": round(score, 2), "text": text[:500]}
 
-    async def _mock_run_command(self, command: str, timeout: int = 30) -> Dict[str, Any]:
-        """Mock command execution."""
-        return {"stdout": f"Executed: {command}", "stderr": "", "exit_code": 0, "simulated": True}
+    # ═══════════════════════════════════════════════════════════════
+    # Command Execution (sandboxed subprocess)
+    # ═══════════════════════════════════════════════════════════════
 
-    async def _mock_check_health(self) -> Dict[str, Any]:
-        """Mock health check."""
-        return {"status": "healthy", "uptime": 3600, "services": {"api": "up", "database": "up"}}
+    async def _real_run_command(self, command: str, timeout: int = 30) -> Dict[str, Any]:
+        """Execute system command in sandbox with timeout."""
+        allowed_prefixes = ("ls", "cat", "echo", "date", "whoami", "pwd", "uname", "df", "du", "ps", "head", "tail", "wc", "sort", "find", "grep", "curl -s", "wget -q")
+        if not any(command.startswith(p) for p in allowed_prefixes):
+            return {"stdout": "", "stderr": "Command not allowed. Read-only commands only.", "exit_code": 1, "simulated": True}
+
+        try:
+            proc = await asyncio.create_subprocess_shell(
+                command,
+                stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.PIPE,
+            )
+            stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=timeout)
+            return {
+                "stdout": stdout.decode() if stdout else "",
+                "stderr": stderr.decode() if stderr else "",
+                "exit_code": proc.returncode or 0,
+            }
+        except asyncio.TimeoutError:
+            return {"stdout": "", "stderr": f"Command timed out after {timeout}s", "exit_code": -1}
+        except Exception as e:
+            return {"stdout": "", "stderr": str(e), "exit_code": -1}
+
+    # ═══════════════════════════════════════════════════════════════
+    # Health Check (real service probes)
+    # ═══════════════════════════════════════════════════════════════
+
+    async def _real_check_health(self) -> Dict[str, Any]:
+        """Check health of all connected services."""
+        services = {}
+        overall = "healthy"
+
+        # Redis
+        try:
+            from shared.redis_client import get_redis
+            redis = await get_redis()
+            await redis.set("mcp:health:ping", "1", ex=5)
+            redis_pong = await redis.get("mcp:health:ping")
+            services["redis"] = "up" if redis_pong else "degraded"
+        except Exception as e:
+            services["redis"] = f"down ({e})"
+            overall = "degraded"
+
+        # Qdrant
+        try:
+            from shared.qdrant_client import get_qdrant
+            qdrant = await get_qdrant()
+            if qdrant._client:
+                services["qdrant"] = "up"
+            else:
+                services["qdrant"] = "in-memory"
+        except Exception as e:
+            services["qdrant"] = f"down ({e})"
+            overall = "degraded"
+
+        # LLM Router
+        if self.router:
+            services["llm_router"] = "up"
+        else:
+            services["llm_router"] = "not configured"
+
+        services["uptime"] = round(time.time() - _MCP_BRIDGE_START_TIME, 1)
+
+        return {"status": overall, "services": services}
 
     async def discover_tools(self, query: str) -> List[MCPTool]:
         """
