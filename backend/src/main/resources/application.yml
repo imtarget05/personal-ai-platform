@@ -1,0 +1,87 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: personal-ai-platform
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:pap_db}
+    username: ${POSTGRES_USER:pap}
+    password: ${POSTGRES_PASSWORD:pap_secret}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+
+# AI Gateway Configuration
+ai:
+  gateway:
+    default-provider: ollama
+    providers:
+      ollama:
+        base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+        model: ${OLLAMA_MODEL:qwen2.5:14b}
+        timeout: 120s
+      openai:
+        base-url: https://api.openai.com/v1
+        api-key: ${OPENAI_API_KEY:}
+        model: ${OPENAI_MODEL:gpt-4o}
+        timeout: 60s
+      openrouter:
+        base-url: https://openrouter.ai/api/v1
+        api-key: ${OPENROUTER_API_KEY:}
+        model: ${OPENROUTER_MODEL:anthropic/claude-3.5-sonnet}
+        timeout: 60s
+
+# OpenInterpreter Configuration
+interpreter:
+  service:
+    base-url: ${INTERPRETER_URL:http://openinterpreter:5000}
+    timeout: 300s
+
+# OpenMontage Configuration
+montage:
+  service:
+    base-url: ${MONTAGE_URL:http://openmontage:8000}
+    timeout: 600s
+
+# Qdrant Configuration
+qdrant:
+  url: ${QDRANT_URL:http://localhost:6333}
+  collection: ${QDRANT_COLLECTION:documents}
+  timeout: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always

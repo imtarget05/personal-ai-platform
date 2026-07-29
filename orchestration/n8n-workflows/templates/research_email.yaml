@@ -1,0 +1,50 @@
+id: research_email
+name: Research & Email Report
+description: Tìm kiếm thông tin → tổng hợp → gửi email
+version: 1.0.0
+match:
+  required_actions: ["research", "send_email"]
+  optional_actions: ["summarize"]
+  required_agents: ["research_agent"]
+  min_confidence: 0.7
+
+workflow:
+  webhook:
+    path: "research-email-trigger"
+
+  nodes:
+    - id: web_search
+      name: Web Research
+      type: n8n-nodes-base.httpRequest
+      config:
+        url: "={{ $json.payload.inputs.sub_tasks[0].prompt }}"
+        method: GET
+      output_key: "raw_data"
+
+    - id: ai_callback
+      name: AI Summarize
+      type: n8n-nodes-base.webhook
+      depends_on: [web_search]
+      config:
+        httpMethod: POST
+        path: "n8n-callback"
+        responseMode: "responseNode"
+      on_callback:
+        url: "http://localhost:8000/api/v1/n8n/callback"
+        body:
+          execution_id: "={{ $execution.id }}"
+          node_id: "ai_callback"
+          input: "={{ $json.raw_data }}"
+
+    - id: send_email
+      name: Send Email via Gmail
+      type: n8n-nodes-base.gmail
+      depends_on: [ai_callback]
+      config:
+        to: "={{ $json.payload.email_to }}"
+        subject: "={{ $json.payload.summary.subject }}"
+        body: "={{ $json.payload.summary.body }}"
+
+  output:
+    - node: send_email
+      field: "message_id"

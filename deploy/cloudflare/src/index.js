@@ -1,126 +1,87 @@
-/**
- * PAP Edge Gateway — Cloudflare Worker
- *
- * Mục tiêu:
- * 1. Auth proxy đơn giản bằng API key header.
- * 2. Rate-limit theo IP by KV.
- * 3. Proxy đến backend gateway (AI Gateway) khi có header x-api-key hợp lệ.
- * 4. Phục vụ health cho canary deploy.
- *
- * ENV cần set:
- * - GATEWAY_ORIGIN: http://aiops-gateway:8000 (qua Tunnel) hoặc domain public backend
- * - API_KEYS: comma-separated allowed keys
- * - RATE_LIMIT_WINDOW: seconds
- * - RATE_LIMIT_MAX: requests per window
- */
+/* ════════════════════════════════════════════════════════════════
+   Personal AI Platform — Cloudflare Worker (Path B — B-weight CAO ⭐⭐⭐⭐⭐)
+   Multi-Provider: Workers AI + OpenRouter proxy
+   B-Annotation: X-B-Reduction headers + [B-ann] console logs
+   Features: SSE streaming, R2 file upload, gen-code, multi-provider
+   ════════════════════════════════════════════════════════════════ */
+import { handleChat, handleChatStream, handleGenCode, handleExecute, handleResearch, handleSummarize } from './chat.js';
+import { handleUploadFile, handleUploadImage } from './upload.js';
+import { handleVideoCreate, handleVideoJobs } from './video.js';
+import { handleStatus, handleProviders, handleAnalytics } from './status.js';
+import { json, corsHeaders } from './utils.js';
 
-function corsHeaders() {
-  return {
-    'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'content-type, authorization, x-api-key, x-requested-with',
-    'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-    'access-control-max-age': '86400',
-  };
-}
-
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'content-type': 'application/json', ...corsHeaders() },
-  });
-}
+const HISTORIES = new Map();
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders() });
+      return new Response(null, { headers: corsHeaders() });
     }
 
-    if (url.pathname === '/health' || url.pathname === '/api/v1/health') {
-      return jsonResponse({ status: 'ok', edge: 'pap-edge-gateway', ts: Date.now() });
-    }
-
-    if (url.pathname === '/api/v1/edge/config') {
-      return jsonResponse({
-        name: 'pap-edge-gateway',
-        gateway_origin: env.GATEWAY_ORIGIN || '',
-        rate_limit_window: env.RATE_LIMIT_WINDOW || 60,
-        rate_limit_max: env.RATE_LIMIT_MAX || 60,
-      });
-    }
-
-    // Rate limit (best-effort). Note: KV does not provide atomic increment,
-    // so concurrent requests on the same IP may slightly exceed the limit.
-    const rateLimitKey = `rl:${url.hostname}:${request.headers.get('cf-connecting-ip')}`;
-    let used = 0;
     try {
-      const current = await env.CACHE.get(rateLimitKey, 'json');
-      if (current) used = Number(current.count || 0);
-    } catch (e) {
-      // ignore KV read errors
-    }
-    const limit = Number(env.RATE_LIMIT_MAX || 60);
-    if (used >= limit) {
-      return jsonResponse({ error: 'rate_limited', retry_after_sec: env.RATE_LIMIT_WINDOW || 60 }, 429);
-    }
+      // ── Health & Info ──
+      if (url.pathname === '/api/v1/status') return handleStatus(request, env);
+      if (url.pathname === '/api/v1/providers') return handleProviders(request, env);
+      if (url.pathname === '/api/v1/analytics') return handleAnalytics(request, env);
 
-    // Auth cho API paths (trừ health). Cho phép nếu có api key hợp lệ.
-    const apiKey = request.headers.get('x-api-key');
-    const allowedKeys = (env.API_KEYS || '').split(',').map(s => s.trim()).filter(Boolean);
-    const isOpen = url.pathname === '/api/v1/edge/config' || url.pathname.startsWith('/health');
-    if (!isOpen && allowedKeys.length > 0) {
-      if (!apiKey || !allowedKeys.includes(apiKey)) {
-        return jsonResponse({ error: 'unauthorized', detail: 'missing or invalid x-api-key' }, 401);
+      // ── Chat (POST + SSE streaming) ──
+      if (url.pathname === '/api/v1/chat' && request.method === 'POST') return handleChat(request, env);
+      if (url.pathname === '/api/v1/chat/stream' && request.method === 'GET') return handleChatStream(request, env);
+      if (url.pathname === '/api/v1/chat/history' && request.method === 'GET') {
+        const sessionId = url.searchParams.get('sessionId') || 'web';
+        const cached = await env?.KV?.get(`history:${sessionId}`);
+        return json({ sessionId, history: cached ? JSON.parse(cached) : (HISTORIES.get(sessionId) || []) });
       }
-    }
 
-    // Proxy đến backend gateway
-    const backend = env.GATEWAY_ORIGIN;
-    if (!backend) {
-      return jsonResponse({ error: 'misconfigured', detail: 'GATEWAY_ORIGIN missing' }, 500);
-    }
+      // ── Gen Code ──
+      if (url.pathname === '/api/v1/gen-code' && request.method === 'POST') return handleGenCode(request, env);
 
-    const backendUrl = new URL(backend);
-    backendUrl.pathname = url.pathname;
-    backendUrl.search = url.search;
+      // ── Execute ──
+      if (url.pathname === '/api/v1/execute' && request.method === 'POST') return handleExecute(request, env);
 
-    // Bỏ qua CF caching cho chat
-    ctx.waitUntil(
-      env.CACHE.put(rateLimitKey, JSON.stringify({ count: used + 1 }), {
-        expirationTtl: Number(env.RATE_LIMIT_WINDOW || 60),
-      }).catch(() => {})
-    );
+      // ── Research ──
+      if (url.pathname === '/api/v1/research' && request.method === 'POST') return handleResearch(request, env);
 
-    const proxyHeaders = new Headers(request.headers);
-    proxyHeaders.set('host', backendUrl.host);
-    // Pass CF client IP to backend without exposing internal CF headers.
-    const cfIp = request.headers.get('cf-connecting-ip');
-    if (cfIp) {
-      proxyHeaders.set('x-forwarded-for', cfIp);
-      proxyHeaders.set('x-real-ip', cfIp);
-    }
-    proxyHeaders.delete('cf-connecting-ip');
+      // ── Summarize ──
+      if (url.pathname === '/api/v1/summarize' && request.method === 'POST') return handleSummarize(request, env);
 
-    const init = {
-      method: request.method,
-      headers: proxyHeaders,
-      body: request.body,
-      redirect: 'manual',
-    };
+      // ── Search ──
+      if (url.pathname === '/api/v1/search' && request.method === 'GET') {
+        return json({ query: url.searchParams.get('query') || '', results: [], message: 'Search requires Workers Vectorize or backend proxy.' });
+      }
 
-    try {
-      const resp = await fetch(backendUrl.toString(), init);
-      const respHeaders = new Headers(resp.headers);
-      respHeaders.set('access-control-allow-origin', '*');
-      return new Response(resp.body, {
-        status: resp.status,
-        statusText: resp.statusText,
-        headers: respHeaders,
-      });
-    } catch (e) {
-      return jsonResponse({ error: 'bad_gateway', detail: String(e) }, 502);
+      // ── File Upload (R2) ──
+      if (url.pathname === '/api/v1/upload/file' && request.method === 'POST') return handleUploadFile(request, env);
+      if (url.pathname === '/api/v1/upload/image' && request.method === 'POST') return handleUploadImage(request, env);
+
+      // ── Video ──
+      if (url.pathname === '/api/v1/video/create' && request.method === 'POST') return handleVideoCreate(request, env);
+      if (url.pathname.startsWith('/api/v1/video/jobs/')) return handleVideoJobs(request, env);
+      if (url.pathname === '/api/v1/video/demo.mp4') {
+        return new Response(JSON.stringify({ message: 'demo video placeholder' }), {
+          headers: { 'Content-Type': 'application/json', ...corsHeaders() },
+        });
+      }
+
+      // ── Static R2 assets ──
+      if (url.pathname.startsWith('/r2/')) {
+        const key = url.pathname.slice(4);
+        const object = await env?.R2?.get(key);
+        if (!object) return json({ error: 'Not found' }, 404);
+        return new Response(object.body, {
+          headers: {
+            'Content-Type': object.httpMetadata?.contentType || 'application/octet-stream',
+            'Cache-Control': 'public, max-age=31536000',
+            ...corsHeaders(),
+          },
+        });
+      }
+
+      return json({ error: 'Not found', path: url.pathname }, 404);
+    } catch (err) {
+      console.error('[B-ann] Worker error:', err);
+      return json({ error: 'Worker error', message: err.message }, 500);
     }
   },
 };

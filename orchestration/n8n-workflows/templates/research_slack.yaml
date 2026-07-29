@@ -1,0 +1,38 @@
+id: research_slack
+name: Research & Slack Notification
+description: Tìm kiếm → tóm tắt → gửi Slack
+version: 1.0.0
+match:
+  required_actions: ["research", "notify_slack"]
+  optional_actions: ["summarize"]
+  required_agents: ["research_agent"]
+  min_confidence: 0.7
+
+workflow:
+  webhook:
+    path: "research-slack-trigger"
+
+  nodes:
+    - id: web_search
+      name: Web Research
+      type: n8n-nodes-base.httpRequest
+      output_key: "raw_data"
+
+    - id: ai_callback
+      name: AI Summarize
+      type: n8n-nodes-base.webhook
+      depends_on: [web_search]
+      on_callback:
+        url: "http://localhost:8000/api/v1/n8n/callback"
+
+    - id: send_slack
+      name: Send to Slack
+      type: n8n-nodes-base.slack
+      depends_on: [ai_callback]
+      config:
+        channel: "={{ $json.payload.slack_channel }}"
+        text: "={{ $json.payload.summary.body }}"
+
+  output:
+    - node: send_slack
+      field: "message_id"

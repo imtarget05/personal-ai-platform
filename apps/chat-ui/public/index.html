@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f5">
   <title>Personal AI</title>
-  <script src="proof-mini.js"></script>
   <style>
     :root {
       --bg: #f5f6f8; --panel: #ffffff; --panel-soft: #eceef2; --text: #1b1e23;
@@ -67,36 +66,25 @@
     .send:disabled { background: var(--panel-soft); color: var(--muted); }
     .check { color: var(--accent); }
     .model-button:hover { background: var(--panel-soft); }
-
-    /* ═══ Personalization panel ═══ */
     .settings-btn { margin-left: 6px; }
-    .settings-panel { position: fixed; z-index: 60; top: 64px; right: 16px; width: 290px;
-      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 16px; display: none; }
+    .settings-panel { position: fixed; z-index: 60; top: 64px; right: 16px; width: 290px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: none; }
     .settings-panel.open { display: block; }
     .settings-panel h3 { margin: 0 0 12px; font-size: 14px; }
     .set-row { margin-bottom: 14px; }
     .set-row > label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
     .seg { display: flex; gap: 6px; }
-    .seg button { flex: 1; padding: 7px 0; border: 1px solid var(--line); background: var(--panel-soft);
-      border-radius: 9px; cursor: pointer; font-size: 12px; }
+    .seg button { flex: 1; padding: 7px 0; border: 1px solid var(--line); background: var(--panel-soft); border-radius: 9px; cursor: pointer; font-size: 12px; }
     .seg button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
     .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .swatch.active { border-color: var(--text); }
     .set-row input[type=range] { width: 100%; accent-color: var(--accent); }
-    .set-reset { width: 100%; margin-top: 4px; padding: 8px; border: 1px solid var(--line);
-      background: var(--panel-soft); border-radius: 9px; cursor: pointer; font-size: 12px; }
-
-    /* ═══ Model selector + per-answer badge ═══ */
-    .model-select-button { border: 1px solid var(--line); background: var(--panel); border-radius: 9px;
-      padding: 7px 10px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 560; }
+    .set-reset { width: 100%; margin-top: 4px; padding: 8px; border: 1px solid var(--line); background: var(--panel-soft); border-radius: 9px; cursor: pointer; font-size: 12px; }
+    .model-select-button { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 7px 10px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 560; }
     .model-select-button:hover { background: var(--panel-soft); }
     .model-select-button .chip { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .message.ai { position: relative; }
-    .model-badge { position: absolute; right: 0; bottom: -20px; display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11px; color: var(--muted); background: var(--panel-soft); border: 1px solid var(--line);
-      padding: 2px 9px; border-radius: 999px; }
+    .model-badge { position: absolute; right: 0; bottom: -20px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); background: var(--panel-soft); border: 1px solid var(--line); padding: 2px 9px; border-radius: 999px; }
     .model-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .model-badge .txt { font-weight: 560; color: var(--text); }
     .model-select-menu { right: 16px; top: 51px; min-width: 248px; }
@@ -109,9 +97,7 @@
     .ps-row strong { text-align: right; font-weight: 600; }
     .ps-avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
     .ps-name { font-weight: 650; margin-bottom: 2px; }
-        .ps-sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
-
-    /* ═══ Dashboard panel ═══ */
+    .ps-sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
     .dashboard { width: 420px; max-height: calc(100vh - 40px); overflow-y: auto; }
     .dash-tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
     .dash-tab { flex:1; padding: 7px 0; background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font-size: 12px; font-weight: 560; color: var(--muted); }
@@ -132,7 +118,6 @@
     .lane-card-mini .lc-stage { font-size:11px; color:var(--muted); margin-top:3px; }
     .lane-card-mini .lc-prog { height:5px; border-radius:999px; background:var(--panel-soft); margin-top:7px; overflow:hidden; }
     .lane-card-mini .lc-prog > i { display:block; height:100%; background:var(--accent); }
-    /* Proof Gallery mini view inside lane cards */
     .pg-empty { font-size:11px; color:var(--muted); }
     .pg-feat { font-size:11px; font-weight:600; margin:4px 0 2px; }
     .pf-thumbs { display:flex; flex-wrap:wrap; gap:3px; }
@@ -149,7 +134,6 @@
     .pf-sel, .pf-ticket { font-size:11px; }
     .pf-cur { font-size:10px; color:#10b981; }
     .pf-prev { font-size:10px; color:#c4b5fd; }
-    /* Lightbox / Gallery modal */
     .shotbox, .galbox { position:fixed; inset:0; background:rgba(0,0,0,.85); color:#fff; z-index:100; display:flex; align-items:center; justify-content:center; }
     .shotbox figure, .gal-panel { max-width:92vw; max-height:92vh; position:relative; }
     .shotbox img, .gal-grid img { max-width:100%; max-height:82vh; border-radius:10px; }
@@ -215,6 +199,24 @@
     .toast { position: fixed; z-index: 50; left: 50%; bottom: 125px; transform: translateX(-50%) translateY(8px); background: #252623; color: #fff; padding: 9px 13px; border-radius: 9px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .2s; font-size: 12px; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    /* Clarification UI */
+    .clarification-box { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
+    .clarification-box .reason { font-size: 13px; margin-bottom: 10px; color: var(--text); }
+    .clarification-box .options { display: flex; flex-direction: column; gap: 6px; }
+    .clarification-box .opt-btn { text-align: left; padding: 8px 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; cursor: pointer; font-size: 13px; }
+    .clarification-box .opt-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    /* Feature panels */
+    .feature-panel { position: fixed; z-index: 60; top: 64px; right: 16px; width: 380px; max-height: calc(100vh - 100px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: none; overflow-y: auto; }
+    .feature-panel.open { display: block; }
+    .feature-panel h3 { margin: 0 0 12px; font-size: 14px; }
+    .feature-panel .fp-row { margin-bottom: 10px; }
+    .feature-panel .fp-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .feature-panel input, .feature-panel textarea, .feature-panel select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font-size: 13px; }
+    .feature-panel textarea { min-height: 60px; resize: vertical; }
+    .feature-panel .fp-btn { width: 100%; padding: 8px; border: 1px solid var(--line); background: var(--accent); color: #fff; border-radius: 9px; cursor: pointer; font-size: 13px; }
+    .feature-panel .fp-btn:hover { opacity: .9; }
+    .feature-panel .fp-result { margin-top: 10px; padding: 10px; background: var(--panel-soft); border-radius: 9px; font-size: 12px; white-space: pre-wrap; max-height: 200px; overflow-y: auto; }
+    .feature-panel .fp-close { position: absolute; top: 12px; right: 12px; border: 0; background: transparent; cursor: pointer; font-size: 18px; color: var(--muted); }
     @media (max-width: 760px) {
       .app { display: block; }.sidebar { position: fixed; inset: 0 auto 0 0; width: min(86vw,310px); z-index: 30; box-shadow: var(--shadow); transform: translateX(-105%); backdrop-filter: blur(12px); }
       .sidebar.open { transform: translateX(0); }
@@ -224,6 +226,7 @@
       .plugin-menu { left: 10px; bottom: 104px; width: calc(100% - 20px); }.mode-menu { left: 52px; }
       .dashboard { width: 100vw; max-height: 98dvh; border-radius: 0; }
       .lane-card-mini { padding:8px; }
+      .feature-panel { width: calc(100vw - 32px); right: 16px; }
     }
   </style>
 </head>
@@ -234,8 +237,12 @@
       <button class="new-chat" id="new-chat"><svg class="icon"><path d="M12 5v14M5 12h14"/></svg> Cuộc trò chuyện mới <span class="shortcut">⌘ K</span></button>
       <div class="section-label">Gần đây</div><div class="history" id="history"></div>
       <div class="sidebar-spacer"></div>
-      <button class="icon-btn" id="open-dashboard" aria-label="Dashboard hệ thống"><svg class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v6"/></svg></button>
-      <button class="icon-btn secondary" id="open-shipyard" aria-label="Shipyard Full" style="margin-right:4px" title="Shipyard Full (8090)"><svg class="icon"><path d="M4 16h16M8 8V4l4 4 4-4v4m-8 8h8"/></svg></button>
+      <button class="icon-btn" id="open-dashboard" aria-label="Dashboard hệ thống"><svg class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v6"/></svg><span style="font-size:11px;margin-left:4px">Dashboard</span></button>
+      <button class="icon-btn" id="open-agents" aria-label="Agents" style="margin-right:4px" title="Agents"><svg class="icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span style="font-size:11px;margin-left:4px">Agents</span></button>
+      <button class="icon-btn" id="open-knowledge" aria-label="Knowledge" style="margin-right:4px" title="Knowledge"><svg class="icon"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span style="font-size:11px;margin-left:4px">Knowledge</span></button>
+      <button class="icon-btn" id="open-workflows" aria-label="Workflows" style="margin-right:4px" title="Workflows"><svg class="icon"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v6"/></svg><span style="font-size:11px;margin-left:4px">Workflows</span></button>
+      <button class="icon-btn" id="open-sessions" aria-label="Sessions" style="margin-right:4px" title="Sessions"><svg class="icon"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span style="font-size:11px;margin-left:4px">Sessions</span></button>
+      <button class="icon-btn" id="open-autonomous" aria-label="Autonomous" style="margin-right:4px" title="Autonomous"><svg class="icon"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span style="font-size:11px;margin-left:4px">Auto</span></button>
       <div class="account" id="account"><div class="avatar">M</div><div class="account-copy"><strong>Không gian cá nhân</strong><span id="account-status">Đang kết nối hệ thống</span></div><button class="icon-btn" id="open-settings" aria-label="Tùy chỉnh"><svg class="icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     </aside>
     <main class="workspace">
@@ -270,39 +277,18 @@
   </div><div class="toast" id="toast"></div>
   <div class="settings-panel" id="settings-panel">
     <h3>Giao diện cá nhân</h3>
-    <div class="set-row">
-      <label>Giao diện</label>
-      <div class="seg" id="theme-seg">
-        <button data-theme="light">Sáng</button>
-        <button data-theme="dark">Tối</button>
-        <button data-theme="auto">Tự động</button>
-      </div>
-    </div>
-    <div class="set-row">
-      <label>Màu nhấn</label>
-      <div class="swatches" id="accent-swatches"></div>
-    </div>
-    <div class="set-row">
-      <label>Cỡ chữ <span id="font-val">14px</span></label>
-      <input type="range" id="font-range" min="12" max="18" step="1" value="14">
-    </div>
-    <div class="set-row">
-      <label>Độ bo góc <span id="radius-val">12px</span></label>
-      <input type="range" id="radius-range" min="6" max="22" step="1" value="12">
-    </div>
+    <div class="set-row"><label>Giao diện</label><div class="seg" id="theme-seg"><button data-theme="light">Sáng</button><button data-theme="dark">Tối</button><button data-theme="auto">Tự động</button></div></div>
+    <div class="set-row"><label>Màu nhấn</label><div class="swatches" id="accent-swatches"></div></div>
+    <div class="set-row"><label>Cỡ chữ <span id="font-val">14px</span></label><input type="range" id="font-range" min="12" max="18" step="1" value="14"></div>
+    <div class="set-row"><label>Độ bo góc <span id="radius-val">12px</span></label><input type="range" id="radius-range" min="6" max="22" step="1" value="12"></div>
     <button class="set-reset" id="reset-prefs">Khôi phục mặc định</button>
   </div>
-<div class="settings-panel dashboard" id="dashboard-panel">
+  <div class="settings-panel dashboard" id="dashboard-panel">
     <h3>Dashboard hệ thống</h3>
-    <div class="dash-tabs">
-      <button class="dash-tab active" data-tab="overview">Tổng quan</button>
-      <button class="dash-tab" data-tab="n8n">n8n</button>
-      <button class="dash-tab" data-tab="monitor">Monitor</button>
-      <button class="dash-tab" data-tab="lanes">Lanes</button>
-    </div>
+    <div class="dash-tabs"><button class="dash-tab active" data-tab="overview">Tổng quan</button><button class="dash-tab" data-tab="n8n">n8n</button><button class="dash-tab" data-tab="monitor">Monitor</button><button class="dash-tab" data-tab="lanes">Lanes</button></div>
     <div class="dash-section active" data-section="overview">
-      <div class="kpi-card" id="kpi-gateway"><span class="kpi-label">Gateway API</span><span class="kpi-value">—</span><div class="kpi-spark"><i style="height:90%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:85%"></i></div></div>
-      <div class="kpi-card" id="kpi-ollama"><span class="kpi-label">Ollama LLM</span><span class="kpi-value">—</span><div class="kpi-spark"><i style="height:35%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:95%"></i></div></div>
+      <div class="kpi-card" id="kpi-gateway"><span class="kpi-label">Gateway API</span><span class="kpi-value">—</span></div>
+      <div class="kpi-card" id="kpi-ollama"><span class="kpi-label">Ollama LLM</span><span class="kpi-value">—</span></div>
       <div class="kpi-card" id="kpi-n8n"><span class="kpi-label">n8n Workflows</span><span class="kpi-value">—</span></div>
       <div class="kpi-card" id="kpi-latency"><span class="kpi-label">Latency (ms)</span><span class="kpi-value">—</span></div>
     </div>
@@ -315,8 +301,6 @@
     <div class="dash-section" data-section="monitor">
       <div class="dash-item"><span>Prometheus</span><strong class="badge" style="background:var(--green)">http://localhost:9090</strong></div>
       <div class="dash-item"><span>Grafana</span><strong class="badge" style="background:var(--accent)">http://localhost:3001</strong></div>
-      <div class="dash-item"><span>Loki logs</span><strong class="badge">localhost:3100</strong></div>
-      <div class="dash-item"><span>Tempo traces</span><strong class="badge">localhost:3200</strong></div>
     </div>
     <div class="dash-section" data-section="lanes">
       <div class="dash-item" style="border:0;padding-bottom:2px;gap:6px;flex-wrap:wrap">
@@ -326,23 +310,13 @@
         <button class="set-reset secondary" id="open-shipyard-full" style="padding:4px 8px;font-size:11px">Mở Shipyard</button>
       </div>
       <div id="lanes-list"><div class="dash-item"><span>Đang tải lanes…</span></div></div>
-      <!-- Proof gallery lightbox for selected lane -->
-      <div id="proof-gallery" style="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:120;display:none" onclick="if(event.target===this)$('proof-gallery').style.display='none'">
-        <div class="gal-panel" style="margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;max-width:85vw;max-height:85vh;overflow:auto" onclick="event.stopPropagation()">
-          <div class="gal-head"><b id="pg-title">Proof gallery</b><button onclick="$('proof-gallery').style.display='none'">✕ close</button></div>
-          <div id="pg-content"></div>
-        </div>
-      </div>
     </div>
   </div>
   <div class="settings-panel personal-space" id="personal-space">
-    <div class="ps-avatar">M</div>
-    <div class="ps-name">Mai Nguyễn Bỉnh Tấn</div>
-    <div class="ps-sub">Không gian cá nhân · 1–2 người dùng</div>
+    <div class="ps-avatar">M</div><div class="ps-name">Mai Nguyễn Bỉnh Tấn</div><div class="ps-sub">Không gian cá nhân · 1–2 người dùng</div>
     <div class="ps-row"><span>Gói</span><strong id="ps-plan" style="color:var(--accent)">Free</strong></div>
     <div class="ps-row"><span>Lưu trữ</span><strong id="ps-storage">0 / 10 GB</strong></div>
     <div class="ps-row"><span>Model đang dùng</span><strong id="ps-model">Tự động</strong></div>
-    <div class="ps-row"><span>Chú thích</span><strong id="ps-model-desc" style="font-weight:400;color:var(--muted)">Hệ thống chọn</strong></div>
     <div class="ps-row"><span>Giao diện</span><strong id="ps-theme">Sáng</strong></div>
     <div class="ps-row"><span>Màu nhấn</span><strong id="ps-accent">—</strong></div>
     <div class="ps-row"><span>Phiên hiện tại</span><strong id="ps-session">—</strong></div>
@@ -350,8 +324,47 @@
     <button class="set-reset" id="ps-open-settings">Mở cài đặt giao diện</button>
     <button class="set-reset" id="ps-clear">Xoá lịch sử chat</button>
   </div>
+  <!-- Feature panels -->
+  <div class="feature-panel" id="agents-panel"><button class="fp-close" id="agents-close">&times;</button><h3>🤖 Agents</h3><div id="agents-list"><div class="dash-item"><span>Đang tải agents…</span></div></div></div>
+  <div class="feature-panel" id="knowledge-panel"><button class="fp-close" id="knowledge-close">&times;</button><h3>📚 Knowledge Base</h3>
+    <div class="fp-row"><label>Query</label><textarea id="knowledge-query" placeholder="Enter your question..."></textarea></div>
+    <button class="fp-btn" id="knowledge-query-btn">Query Knowledge</button>
+    <div class="fp-row" style="margin-top:12px;"><label>Ingest Content</label><textarea id="knowledge-ingest" placeholder="Content to ingest..."></textarea></div>
+    <button class="fp-btn" id="knowledge-ingest-btn">Ingest</button>
+    <div class="fp-result" id="knowledge-result"></div>
+  </div>
+  <div class="feature-panel" id="workflows-panel"><button class="fp-close" id="workflows-close">&times;</button><h3>⚡ Workflows</h3>
+    <div class="fp-row"><label>Workflow YAML</label><textarea id="workflow-yaml" placeholder="Paste workflow YAML here..." style="min-height:120px;font-family:monospace;font-size:11px"></textarea></div>
+    <div class="fp-row"><label>Inputs (JSON)</label><textarea id="workflow-inputs" placeholder='{"key": "value"}'></textarea></div>
+    <button class="fp-btn" id="workflow-run-btn">Run Workflow</button>
+    <div class="fp-result" id="workflow-result"></div>
+  </div>
+  <div class="feature-panel" id="sessions-panel"><button class="fp-close" id="sessions-close">&times;</button><h3>💬 Sessions</h3>
+    <div class="fp-row"><label>Session ID</label><input id="session-id-input" placeholder="Session ID..."></div>
+    <button class="fp-btn" id="session-get-btn">Get Session</button>
+    <button class="fp-btn" id="session-clear-btn" style="background:#ef4444;margin-top:6px">Clear Session</button>
+    <div class="fp-result" id="session-result"></div>
+  </div>
+  <div class="feature-panel" id="autonomous-panel"><button class="fp-close" id="autonomous-close">&times;</button><h3>🤖 Autonomous Agents</h3>
+    <div class="fp-row" style="display:flex;gap:8px"><button class="fp-btn" id="auto-start-btn" style="flex:1">Start</button><button class="fp-btn" id="auto-stop-btn" style="flex:1;background:#ef4444">Stop</button></div>
+    <div class="fp-row"><label>Goal ID</label><input id="auto-goal-id" placeholder="Goal ID..."></div>
+    <div class="fp-row" style="display:flex;gap:8px"><button class="fp-btn" id="auto-pause-btn" style="flex:1">Pause</button><button class="fp-btn" id="auto-resume-btn" style="flex:1">Resume</button></div>
+    <button class="fp-btn" id="auto-status-btn">Get Status</button>
+    <div class="fp-result" id="auto-result"></div>
+  </div>
   <script>
-    const API_BASE = window.PERSONAL_AI_API_URL || 'http://localhost:8000';
+    // ===== API Configuration =====
+    // Use nginx proxy path when behind nginx, fallback to direct gateway
+    const GATEWAY_BASE = (window.location.port === '80' || window.location.port === '') 
+      ? window.location.origin + '/gateway' 
+      : (window.PERSONAL_AI_API_URL || 'http://localhost:8000');
+    const SPRING_API_BASE = (window.location.port === '80' || window.location.port === '')
+      ? window.location.origin + '/api'
+      : 'http://localhost:8080';
+    const KNOWLEDGE_BASE = (window.location.port === '80' || window.location.port === '')
+      ? window.location.origin + '/knowledge'
+      : 'http://localhost:8001';
+
     const modes = [
       {id:'auto', name:'Auto', icon:'✦', desc:'Tự chọn agent phù hợp', caps:['online','fast','reasoning']}, {id:'research', name:'Research', icon:'⌕', desc:'Tìm kiếm và phân tích sâu', caps:['online','reasoning']},
       {id:'content', name:'Content', icon:'✎', desc:'Viết và biên tập nội dung', caps:['online']}, {id:'code', name:'Coding', icon:'‹›', desc:'Lập trình và review code'},
@@ -365,7 +378,8 @@
       {id:'social', mode:'social', icon:'◎', name:'Social publisher', desc:'YouTube, TikTok và Facebook'},
       {id:'trading', mode:'trading', icon:'↗', name:'Market analyst', desc:'Phân tích dữ liệu và xu hướng'}
     ];
-    const models = [
+    // Default models — will be merged with dynamic discovery from /api/v1/providers
+    let models = [
       {id:'auto', name:'Tự động', desc:'Hệ thống chọn model phù hợp nhất'},
       {id:'qwen2.5:14b', name:'Qwen 2.5 14B', desc:'Cân bằng, chạy local Ollama'},
       {id:'qwen2.5:7b', name:'Qwen 2.5 7B', desc:'Nhanh, nhẹ, local GPU/CPU'},
@@ -378,10 +392,38 @@
     let currentModel = 'auto';
     let sessionId = localStorage.getItem('personal-ai-session') || null;
     let conversations = JSON.parse(localStorage.getItem('personal-ai-history') || '[]');
+    let _pendingClarification = null; // {id, reason, options}
     const $ = id => document.getElementById(id);
     const icon = (value) => `<span class="menu-icon">${value}</span>`;
 
-    /* Phản hồi local khi không có gateway (offline / tắt internet) */
+    // ===== Dynamic model discovery from Spring Boot /api/v1/providers =====
+    async function fetchProviders() {
+      try {
+        const r = await fetch(`${SPRING_API_BASE}/v1/providers`, {signal: AbortSignal.timeout(3000)});
+        if (r.ok) {
+          const providers = await r.json();
+          if (Array.isArray(providers) && providers.length) {
+            const dynamic = providers.map(p => ({
+              id: p.toLowerCase().replace(/\s+/g, '-'),
+              name: p,
+              desc: 'Dynamic provider from backend',
+              dynamic: true,
+            }));
+            // Merge: keep 'auto' first, then add dynamic providers that aren't already in the list
+            const existingIds = new Set(models.map(m => m.id));
+            const newModels = dynamic.filter(m => !existingIds.has(m.id));
+            models = [models[0], ...newModels, ...models.slice(1)];
+            renderModelMenu();
+            updateModelLabel();
+          }
+        }
+      } catch(e) {
+        // Providers endpoint may not be available — use default models
+        console.log('Dynamic provider discovery unavailable:', e.message);
+      }
+    }
+
+    // ===== Local fallback responses =====
     function localAnswer(text, mode){
       const base = {
         auto:'[Offline · Local] Đây là bản trả lời local khi chưa có gateway. Triển khai thật sẽ dùng LLM qua Ollama/Cloud.',
@@ -395,7 +437,7 @@
       return `${base}\n\nYêu cầu của bạn: ${text}\n\n(Khi có gateway, nội dung này sẽ do Orchestrator + RAG + LLM sinh ra.)`;
     }
 
-    /* ═══ Personalization ═══ */
+    // ===== Personalization =====
     const ACCENTS = ['#4f46e5','#0ea5e9','#10b981','#f59e0b','#ef4444','#ec4899','#8b5cf6','#14b8a6'];
     const PREFS_KEY = 'personal-ai-prefs';
     function loadPrefs(){ try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch(e){ return {}; } }
@@ -409,7 +451,6 @@
       if(p.accent) root.style.setProperty('--accent', p.accent);
       if(p.font) root.style.setProperty('--font', p.font + 'px');
       if(p.radius) root.style.setProperty('--radius', p.radius + 'px');
-      // sync controls
       document.querySelectorAll('#theme-seg button').forEach(b => b.classList.toggle('active', (p.theme||'light')===b.dataset.theme));
       document.querySelectorAll('#accent-swatches .swatch').forEach(s => s.classList.toggle('active', s.dataset.color===p.accent));
       if(p.font){ $('font-range').value = p.font; $('font-val').textContent = p.font + 'px'; root.style.fontSize = p.font + 'px'; }
@@ -429,7 +470,6 @@
       $('reset-prefs').onclick = () => { localStorage.removeItem(PREFS_KEY); document.documentElement.removeAttribute('data-theme'); document.documentElement.style.cssText=''; applyPrefs(); toast('Đã khôi phục mặc định'); };
     }
     function toggleSettings(){ $('settings-panel').classList.toggle('open'); }
-    // Normalize all inline SVG icons so they scale & center correctly
     document.querySelectorAll('svg.icon').forEach(s => { if(!s.getAttribute('viewBox')) s.setAttribute('viewBox','0 0 24 24'); });
 
     function renderWelcome() {
@@ -450,7 +490,7 @@
     function selectPlugin(id) { const p=plugins.find(x=>x.id===id); selectedPlugin=selectedPlugin===id?null:id; if(selectedPlugin){mode=p.mode;deepResearch=id==='research';if(p.prefix&&!$('prompt').value)$('prompt').value=p.prefix;} updateToolState(); autoResize(); updateSend(); closePopovers(); renderMenus(); }
     function updateToolState() { const current=modes.find(m=>m.id===mode); $('mode-label').textContent=current.name; $('research').classList.toggle('active',deepResearch); $('plugins').classList.toggle('active',!!selectedPlugin); $('plugin-label').textContent=selectedPlugin?plugins.find(p=>p.id===selectedPlugin).name:'Công cụ'; }
     function renderModelMenu() {
-      $('model-select-menu').innerHTML = `<div class="menu-title">Chọn mô hình AI</div>` + models.map(m => `<button class="menu-item" data-model-choice="${m.id}">${icon(m.id==='auto'?'✦':m.name[0])}<span class="menu-copy"><strong>${m.name}</strong><span>${m.desc}</span></span><span class="caps">${(m.caps||[]).map(c=>'<span class="cap">'+c+'</span>').join(' ')}</span>${currentModel===m.id?'<span class="check">✓</span>':''}</button>`).join('');
+      $('model-select-menu').innerHTML = `<div class="menu-title">Chọn mô hình AI</div>` + models.map(m => `<button class="menu-item" data-model-choice="${m.id}">${icon(m.id==='auto'?'✦':m.name[0])}<span class="menu-copy"><strong>${m.name}</strong><span>${m.desc}</span></span>${currentModel===m.id?'<span class="check">✓</span>':''}</button>`).join('');
       document.querySelectorAll('[data-model-choice]').forEach(b => b.onclick=()=>setModelChoice(b.dataset.modelChoice));
     }
     function setModelChoice(id) { currentModel=id; const m=models.find(x=>x.id===id); $('model-pick-label').textContent=m?m.name:'Tự động'; if($('model-pick-desc'))$('model-pick-desc').textContent=m?m.desc:'Hệ thống chọn model phù hợp'; renderModelMenu(); closePopovers(); }
@@ -463,6 +503,7 @@
     function renderHistory(){ $('history').innerHTML=conversations.length?conversations.slice(0,12).map((c,i)=>`<button class="history-item" data-history="${i}">${escapeHtml(c.title)}</button>`).join(''):'<div style="padding:8px 10px;color:#9a9b96;font-size:12px">Chưa có cuộc trò chuyện</div>'; }
     function escapeHtml(v){ const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML; }
 
+    // ===== Message actions =====
     document.addEventListener('click', e => {
       const btn = e.target.closest('.ma-btn');
       if (!btn) return;
@@ -482,18 +523,23 @@
       }
     });
 
-        function appendMessage(role, content, meta=''){
-      if($('messages').querySelector('.welcome'))$('messages').innerHTML=''; const row=document.createElement('div');row.className=`message ${role}`;
+    function escapeHtml(v){ const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML; }
+
+    function appendMessage(role, content, meta=''){
+      if($('messages').querySelector('.welcome'))$('messages').innerHTML=''; 
+      const row=document.createElement('div');row.className=`message ${role}`;
       if(role==='user') row.innerHTML=`<div class="bubble">${escapeHtml(content)}</div>`;
       else row.innerHTML=`<div class="ai-avatar">AI</div><div class="assistant-content"><div class="body">${escapeHtml(content)}</div><div class="message-actions"><button class="ma-btn" data-act="copy">Sao chép</button><button class="ma-btn" data-act="retry">Thử lại</button><button class="ma-btn" data-act="regen">Tạo lại</button></div><div class="message-meta">${escapeHtml(meta)}</div></div>`;
       $('messages').appendChild(row);$('messages').scrollTop=$('messages').scrollHeight;return row;
     }
     function addPending(){ const row=appendMessage('ai','','');row.querySelector('.body').innerHTML='<div class="thinking"><i></i><i></i><i></i></div>';return row; }
     function saveConversation(prompt){conversations.unshift({title:prompt.slice(0,55),sessionId,date:Date.now()});conversations=conversations.slice(0,30);localStorage.setItem('personal-ai-history',JSON.stringify(conversations));renderHistory();}
+
     async function addFiles(files){
       for(const file of [...files].slice(0,4-attachments.length)){if(!file.type.startsWith('image/'))continue;if(file.size>5*1024*1024){toast(`${file.name} lớn hơn 5 MB`);continue;} const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});attachments.push({name:file.name,type:file.type,size:file.size,data_url:data});} renderAttachments();updateSend();
     }
     function renderAttachments(){const box=$('attachment-preview');box.classList.toggle('active',attachments.length>0);box.innerHTML=attachments.map((a,i)=>`<div class="attachment-card"><img src="${a.data_url}" alt="${escapeHtml(a.name)}"><button data-remove="${i}" aria-label="Xóa">×</button></div>`).join('');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{attachments.splice(+b.dataset.remove,1);renderAttachments();updateSend()});}
+
     let _okStreak = 0, _failStreak = 0;
     function setStatus(cls, text, accountText){
       const dot=$('status-dot'), label=$('status-text');
@@ -509,27 +555,85 @@
       }
       try{
         const controller=new AbortController(); setTimeout(()=>controller.abort(),4000);
-        const r=await fetch(`${API_BASE}/health`,{signal:controller.signal});
+        const r=await fetch(`${GATEWAY_BASE}/health`,{signal:controller.signal});
         if(!r.ok) throw Error();
         const h=await r.json();
         const ok = h.status==='ok';
         _okStreak++; _failStreak=0;
-        // Chỉ chuyển xanh khi ổn định; giữ nguyên nếu đang offline cho tới 2 lần fail liên tiếp
         if(ok){ setStatus('online','Sẵn sàng','Hệ thống sẵn sàng'); }
         else { setStatus('limited','Đang giới hạn','Một số dịch vụ đang giới hạn'); }
       }catch(e){
         _okStreak=0; _failStreak++;
-        // Cần 2 lần fail liên tiếp mới báo đỏ → tránh nhấp nháy do timeout ngẫu nhiên
         if(_failStreak>=2) setStatus('offline','Ngoại tuyến','Gateway chưa kết nối');
       }
     }
     window.addEventListener('online', ()=>{ _failStreak=0; checkHealth(); });
     window.addEventListener('offline', ()=>{ _okStreak=0; _failStreak=1; setStatus('offline','Mất mạng','Mất kết nối mạng'); });
+
+    // ===== Render clarification options =====
+    function renderClarification(clarification) {
+      if (!clarification || !clarification.options) return '';
+      $('messages').scrollTop = $('messages').scrollHeight;
+      _pendingClarification = {
+        id: clarification.id || 'clar_' + Date.now(),
+        reason: clarification.reason || 'Cần làm rõ ý bạn:',
+        options: clarification.options,
+      };
+      const box = document.createElement('div');
+      box.className = 'clarification-box';
+      box.innerHTML = `<div class="reason">${escapeHtml(clarification.reason)}</div>
+        <div class="options">${clarification.options.map((opt, i) => 
+          `<button class="opt-btn" data-clarify="${i}">${escapeHtml(typeof opt === 'string' ? opt : opt.label || opt.text || opt)}</button>`
+        ).join('')}</div>`;
+      // Insert after the last message
+      const msgArea = $('messages');
+      msgArea.appendChild(box);
+      msgArea.scrollTop = msgArea.scrollHeight;
+      // Bind click handlers
+      box.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const choice = clarification.options[+btn.dataset.clarify];
+          const choiceText = typeof choice === 'string' ? choice : (choice.label || choice.text || choice);
+          // Remove clarification box
+          box.remove();
+          // Show user's choice
+          appendMessage('user', choiceText);
+          // Send clarification response
+          await sendClarifyResponse(_pendingClarification.id, choiceText);
+        };
+      });
+    }
+
+    async function sendClarifyResponse(clarificationId, userChoice) {
+      const pending = addPending();
+      busy = true; updateSend();
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/clarify`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({clarification_id: clarificationId, user_choice: userChoice, session_id: sessionId}),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
+        pending.querySelector('.body').textContent = data.final_output || 'Không có nội dung trả về.';
+        const usedModel = data.model_used || currentModel;
+        pending.querySelector('.message-meta').innerHTML = [modes.find(m=>m.id===mode).name, data.latency_sec != null ? `${data.latency_sec}s` : null, '<span class="model-chip"><span class="ch-dot"></span>'+escapeHtml(usedModel)+'</span>'].filter(Boolean).join(' · ');
+        if (data.session_id) { sessionId = data.session_id; localStorage.setItem('personal-ai-session', sessionId); }
+      } catch (error) {
+        pending.querySelector('.body').textContent = `Lỗi: ${error.message}`;
+      } finally {
+        busy = false; updateSend();
+      }
+    }
+
+    // ===== Send message =====
     async function send(){
-      const text=$('prompt').value.trim();if(busy||(!text&&!attachments.length))return;const sentAttachments=attachments;const display=text||(sentAttachments.length?`Đã gửi ${sentAttachments.length} ảnh`:'');
-      // /ship command: route to Shipyard automation instead of normal chat
-      if(/^\\/ship\\s+/.test(text)){
-        const feature=text.replace(/^\\/ship\\s+/,'').trim();
+      const text=$('prompt').value.trim();if(busy||(!text&&!attachments.length))return;
+      const sentAttachments=attachments;const display=text||(sentAttachments.length?`Đã gửi ${sentAttachments.length} ảnh`:'');
+
+      // /ship command
+      if(/^\/ship\s+/.test(text)){
+        const feature=text.replace(/^\/ship\s+/,'').trim();
         appendMessage('user',text);$('prompt').value='';attachments=[];renderAttachments();autoResize();busy=true;updateSend();const pending=addPending();pending.querySelector('.body').textContent='Đang ship…';
         try{
           const r=await fetch(`${window.SHIPYARD_API_URL||'http://localhost:8091'}/api/ship-feature`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({feature})});
@@ -540,14 +644,43 @@
         pending.querySelector('.message-meta').textContent='Shipyard · lane';
         busy=false;updateSend();return;
       }
+
       appendMessage('user',display);$('prompt').value='';attachments=[];renderAttachments();autoResize();busy=true;updateSend();const pending=addPending();
-      try{const response=await fetch(`${API_BASE}/api/v1/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:text||'Hãy phân tích hình ảnh được đính kèm.',session_id:sessionId,mode,model:currentModel,context:{mode,model:currentModel,deep_research:deepResearch,plugin:selectedPlugin,attachments:sentAttachments}})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);pending.querySelector('.body').textContent=data.final_output||'Không có nội dung trả về.';const usedModel=data.model_used||data.sub_results?.find(x=>x.model_used)?.model_used||currentModel;pending.querySelector('.message-meta').innerHTML=[modes.find(m=>m.id===mode).name,data.total_latency_sec!=null?`${data.total_latency_sec}s`:null,'<span class="model-chip"><span class="ch-dot"></span>'+escapeHtml(usedModel)+'</span>'].filter(Boolean).join(' · ');if(data.session_id){sessionId=data.session_id;localStorage.setItem('personal-ai-session',sessionId)}saveConversation(display);
+      try{
+        const response=await fetch(`${GATEWAY_BASE}/api/v1/chat`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            request:text||'Hãy phân tích hình ảnh được đính kèm.',
+            session_id:sessionId,
+            mode,
+            model:currentModel,
+            context:{mode,model:currentModel,deep_research:deepResearch,plugin:selectedPlugin,attachments:sentAttachments}
+          })
+        });
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);
+
+        // Handle clarification response
+        if (data.clarification && data.clarification.options) {
+          pending.querySelector('.body').textContent = data.final_output || 'Cần làm rõ:';
+          // Render clarification options below the message
+          renderClarification(data.clarification);
+          // Don't save conversation for clarification
+          busy=false;updateSend();$('prompt').focus();
+          return;
+        }
+
+        pending.querySelector('.body').textContent=data.final_output||'Không có nội dung trả về.';
+        // Use model_used from response (now provided by Gateway), fallback to currentModel
+        const usedModel=data.model_used||(data.sub_results?.find(x=>x.model_used)?.model_used)||currentModel;
+        pending.querySelector('.message-meta').innerHTML=[modes.find(m=>m.id===mode).name, data.total_latency_sec!=null?`${data.total_latency_sec}s`:null, '<span class="model-chip"><span class="ch-dot"></span>'+escapeHtml(usedModel)+'</span>'].filter(Boolean).join(' · ');
+        if(data.session_id){sessionId=data.session_id;localStorage.setItem('personal-ai-session',sessionId)}
+        saveConversation(display);
       }catch(error){
         if(error instanceof TypeError){
-          // Offline / không có gateway → vẫn trả lời được bằng mô hình local trong trình duyệt
           const fb=localAnswer(text||display, mode);
           pending.querySelector('.body').textContent=fb;
-          
           pending.querySelector('.message-meta').innerHTML=[modes.find(m=>m.id===mode).name,'offline','<span class="model-chip offline"><span class="ch-dot"></span>offline · local</span>'].filter(Boolean).join(' · ');
         }else{
           pending.querySelector('.body').textContent=`Không thể sử dụng AI: ${error.message}`;
@@ -555,14 +688,25 @@
         }
       }finally{busy=false;updateSend();$('prompt').focus();}
     }
-    $('mode-button').onclick=e=>{e.stopPropagation();togglePopover('mode-menu')};$('plugins').onclick=e=>{e.stopPropagation();togglePopover('plugin-menu')};$('model-select-button').onclick=e=>{e.stopPropagation();togglePopover('model-select-menu')};$('research').onclick=()=>{deepResearch=!deepResearch;if(deepResearch){mode='research';selectedPlugin='research'}else{mode='auto';selectedPlugin=null}updateToolState();renderMenus()};
-    $('attach').onclick=()=>$('file-input').click();$('file-input').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('send').onclick=send;$('prompt').oninput=()=>{autoResize();updateSend();const ci=$('clear-input');if(ci)ci.classList.toggle('on',!!$('prompt').value.trim())};$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};$('clear-input').onclick=()=>{if($('prompt').value){$('prompt').value='';autoResize();updateSend();$('clear-input').classList.remove('on');$('prompt').focus();}};
-    $('new-chat').onclick=()=>{sessionId=null;localStorage.removeItem('personal-ai-session');mode='auto';selectedPlugin=null;deepResearch=false;attachments=[];renderAttachments();updateToolState();renderMenus();renderWelcome();$('sidebar').classList.remove('open')};
-    $('open-sidebar').onclick=()=>$('sidebar').classList.add('open');$('close-sidebar').onclick=()=>$('sidebar').classList.remove('open');$('share').onclick=async()=>{const isLocal=/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname);if(isLocal){toast('Bản local — deploy lên Cloudflare/Vercel để có link chia sẻ bạn bè');return;}try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép liên kết chia sẻ')}catch(e){toast('Không thể sao chép liên kết')}};
+
+    // ===== Event bindings =====
+    $('mode-button').onclick=e=>{e.stopPropagation();togglePopover('mode-menu')};
+    $('plugins').onclick=e=>{e.stopPropagation();togglePopover('plugin-menu')};
+    $('model-select-button').onclick=e=>{e.stopPropagation();togglePopover('model-select-menu')};
+    $('research').onclick=()=>{deepResearch=!deepResearch;if(deepResearch){mode='research';selectedPlugin='research'}else{mode='auto';selectedPlugin=null}updateToolState();renderMenus()};
+    $('attach').onclick=()=>$('file-input').click();
+    $('file-input').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+    $('send').onclick=send;
+    $('prompt').oninput=()=>{autoResize();updateSend();const ci=$('clear-input');if(ci)ci.classList.toggle('on',!!$('prompt').value.trim())};
+    $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+    $('clear-input').onclick=()=>{if($('prompt').value){$('prompt').value='';autoResize();updateSend();$('clear-input').classList.remove('on');$('prompt').focus();}};
+    $('new-chat').onclick=()=>{sessionId=null;localStorage.removeItem('personal-ai-session');_pendingClarification=null;mode='auto';selectedPlugin=null;deepResearch=false;attachments=[];renderAttachments();updateToolState();renderMenus();renderWelcome();$('sidebar').classList.remove('open')};
+    $('open-sidebar').onclick=()=>$('sidebar').classList.add('open');
+    $('close-sidebar').onclick=()=>$('sidebar').classList.remove('open');
+    $('share').onclick=async()=>{const isLocal=/^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(location.hostname);if(isLocal){toast('Bản local — deploy lên Cloudflare/Vercel để có link chia sẻ bạn bè');return;}try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép liên kết chia sẻ')}catch(e){toast('Không thể sao chép liên kết')}};
     function openPersonalSpace(){
       const m=models.find(x=>x.id===currentModel);
       if($('ps-model'))$('ps-model').textContent=m?m.name:'Tự động';
-      if($('ps-model-desc'))$('ps-model-desc').textContent=m?m.desc:'Hệ thống chọn';
       const p=loadPrefs();
       if($('ps-theme'))$('ps-theme').textContent=(p.theme||'light')==='dark'?'Tối':((p.theme||'light')==='auto'?'Tự động':'Sáng');
       if($('ps-accent'))$('ps-accent').textContent=p.accent||'Mặc định';
@@ -573,7 +717,8 @@
     $('account').onclick=e=>{e.stopPropagation();openPersonalSpace();};
     $('ps-open-settings').onclick=()=>{$('personal-space').classList.remove('open');$('settings-panel').classList.add('open');};
     $('ps-clear').onclick=()=>{try{localStorage.removeItem('personal-ai-history');localStorage.removeItem('personal-ai-session');}catch(e){}sessionId=null;renderHistory();toast('Đã xoá lịch sử chat');$('personal-space').classList.remove('open');};
-    // Dashboard handlers
+
+    // ===== Dashboard handlers =====
     function openDashboard(){ $('dashboard-panel').classList.add('open'); fetchKPIs(); fetchLanes(); }
     function closeDashboard(){ $('dashboard-panel').classList.remove('open'); }
     async function fetchLanes(){
@@ -587,21 +732,13 @@
         box.innerHTML = lanes.map(l=>{
           const dot = l.liveness==='dead'?'dead':(l.liveness==='active'?'live':'idle');
           const prog = l.progress!=null?l.progress:0;
-          return `<div class="lane-card-mini">
-            <div class="lc-top"><span class="lc-name"><span class="lane-stage-icon ${l.liveness}">${l.lane}</span> ${l.feature_title||"---"}</span><span class="dotmini ${dot}"></span></div>
-            <div class="lc-stage">${l.feature_title||'(idle)'} · ${l.stage||'—'}</div>
-            <div class="lc-prog"><i style="width:${prog}%"></i></div>
-            <div id="lproof-${l.lane}"><span class="pg-empty">Đang tải proof…</span></div>
-          </div>`;
+          return `<div class="lane-card-mini"><div class="lc-top"><span class="lc-name"><span class="lane-stage-icon ${l.liveness}">${l.lane}</span> ${l.feature_title||"---"}</span><span class="dotmini ${dot}"></span></div><div class="lc-stage">${l.feature_title||'(idle)'} · ${l.stage||'—'}</div><div class="lc-prog"><i style="width:${prog}%"></i></div></div>`;
         }).join('');
-        for(const l of lanes){
-          if(window._proofGallery) window._proofGallery.renderProofMini(SHIPYARD,l.lane);
-        }
       }catch(e){ box.innerHTML = '<div class="dash-item"><span>Không kết nối được Shipyard API</span></div>'; }
     }
     async function fetchKPIs(){
       try{
-        const r = await fetch(`${API_BASE}/api/v1/status`, {signal:AbortSignal.timeout(4000)});
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/status`, {signal:AbortSignal.timeout(4000)});
         const d = await r.json();
         $('kpi-gateway').className='kpi-card '+(d.gateway?'online':'offline'); $('kpi-gateway').querySelector('.kpi-value').textContent=d.gateway?'Online':'Offline';
         $('kpi-ollama').className='kpi-card '+(d.services?.ollama?'online':'offline'); $('kpi-ollama').querySelector('.kpi-value').textContent=d.services?.ollama?'Ready':'Chưa có LLM';
@@ -616,7 +753,6 @@
       }
     }
     $('open-dashboard').onclick=e=>{e.stopPropagation();openDashboard();};
-    $('open-shipyard').onclick=e=>{e.stopPropagation();open('http://localhost:8090');};
     $('open-shipyard-full').onclick=e=>{e.stopPropagation();open('http://localhost:8091');};
     $('ship-feature-btn').onclick=async()=>{const v=$('ship-feature-input').value.trim(); if(!v)return; toast('🛥 Đang ship feature…'); const r=await fetch(`${window.SHIPYARD_API_URL||'http://localhost:8091'}/api/ship-feature`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({feature:v})}); if(r.ok){toast('Đã tạo lane — xem tab Lanes');fetchLanes();$('ship-feature-input').value='';}else{toast('Ship lỗi');}};
     $('ship-feature-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('ship-feature-btn').click();});
@@ -625,52 +761,176 @@
     document.querySelectorAll('.dash-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.dash-tab').forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.dash-section').forEach(s=>s.classList.toggle('active',s.dataset.section===t.dataset.tab));});
     document.getElementById('dashboard-panel').addEventListener('click',e=>e.stopPropagation());
     document.addEventListener('click', e => { if(!e.target.closest('.personal-space') && !e.target.closest('#account')) $('personal-space').classList.remove('open'); });
-    document.onclick=e=>{if(!e.target.closest('.popover')&&!e.target.closest('#mode-button')&&!e.target.closest('#plugins'))closePopovers()};document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('new-chat').click()}if(e.key==='Escape')closePopovers()});
+    document.onclick=e=>{if(!e.target.closest('.popover')&&!e.target.closest('#mode-button')&&!e.target.closest('#plugins'))closePopovers()};
+    document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('new-chat').click()}if(e.key==='Escape')closePopovers()});
     $('open-settings').onclick = e => { e.stopPropagation(); toggleSettings(); };
     $('open-settings-top').onclick = e => { e.stopPropagation(); toggleSettings(); };
     document.addEventListener('click', e => { if(!e.target.closest('.settings-panel') && !e.target.closest('#open-settings') && !e.target.closest('#open-settings-top')) $('settings-panel').classList.remove('open'); });
+
+    // ===== Feature panels: Agents =====
+    $('open-agents').onclick = e => { e.stopPropagation(); $('agents-panel').classList.toggle('open'); fetchAgentsList(); };
+    $('agents-close').onclick = () => $('agents-panel').classList.remove('open');
+    document.addEventListener('click', e => { if(!e.target.closest('#agents-panel') && !e.target.closest('#open-agents')) $('agents-panel').classList.remove('open'); });
+    async function fetchAgentsList() {
+      const box = $('agents-list');
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/agents`, {signal: AbortSignal.timeout(4000)});
+        const d = await r.json();
+        const agents = d.agents || [];
+        if (!agents.length) { box.innerHTML = '<div class="dash-item"><span>Không có agent</span></div>'; return; }
+        box.innerHTML = agents.map(a => {
+          const name = typeof a === 'string' ? a : (a.name || a.id || 'unknown');
+          return `<div class="dash-item"><span>${escapeHtml(name)}</span><button class="badge" data-agent-stats="${escapeHtml(name)}" style="cursor:pointer">Stats</button></div>`;
+        }).join('');
+        document.querySelectorAll('[data-agent-stats]').forEach(b => b.onclick = async () => {
+          const name = b.dataset.agentStats;
+          try {
+            const r = await fetch(`${GATEWAY_BASE}/api/v1/agents/${encodeURIComponent(name)}/stats`, {signal: AbortSignal.timeout(4000)});
+            const d = await r.json();
+            box.innerHTML += `<div class="fp-result">${escapeHtml(JSON.stringify(d, null, 2))}</div>`;
+          } catch(e) { toast('Lỗi lấy stats'); }
+        });
+      } catch(e) { box.innerHTML = '<div class="dash-item"><span>Không kết nối được Gateway</span></div>'; }
+    }
+
+    // ===== Feature panels: Knowledge =====
+    $('open-knowledge').onclick = e => { e.stopPropagation(); $('knowledge-panel').classList.toggle('open'); };
+    $('knowledge-close').onclick = () => $('knowledge-panel').classList.remove('open');
+    document.addEventListener('click', e => { if(!e.target.closest('#knowledge-panel') && !e.target.closest('#open-knowledge')) $('knowledge-panel').classList.remove('open'); });
+    $('knowledge-query-btn').onclick = async () => {
+      const q = $('knowledge-query').value.trim();
+      if (!q) return;
+      const result = $('knowledge-result');
+      result.textContent = 'Đang truy vấn…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/knowledge/query?question=${encodeURIComponent(q)}&top_k=5`, {signal: AbortSignal.timeout(10000)});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('knowledge-ingest-btn').onclick = async () => {
+      const content = $('knowledge-ingest').value.trim();
+      if (!content) return;
+      const result = $('knowledge-result');
+      result.textContent = 'Đang ingest…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/knowledge/ingest`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({content, metadata: {source: 'chat-ui'}}),
+        });
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+
+    // ===== Feature panels: Workflows =====
+    $('open-workflows').onclick = e => { e.stopPropagation(); $('workflows-panel').classList.toggle('open'); };
+    $('workflows-close').onclick = () => $('workflows-panel').classList.remove('open');
+    document.addEventListener('click', e => { if(!e.target.closest('#workflows-panel') && !e.target.closest('#open-workflows')) $('workflows-panel').classList.remove('open'); });
+    $('workflow-run-btn').onclick = async () => {
+      const yaml = $('workflow-yaml').value.trim();
+      const inputs = $('workflow-inputs').value.trim();
+      if (!yaml) { toast('Nhập workflow YAML'); return; }
+      const result = $('workflow-result');
+      result.textContent = 'Đang chạy workflow…';
+      try {
+        let parsedInputs = {};
+        if (inputs) { try { parsedInputs = JSON.parse(inputs); } catch(e) { toast('Inputs JSON không hợp lệ'); return; } }
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/workflows/run`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({workflow_yaml: yaml, inputs: parsedInputs}),
+        });
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+
+    // ===== Feature panels: Sessions =====
+    $('open-sessions').onclick = e => { e.stopPropagation(); $('sessions-panel').classList.toggle('open'); $('session-id-input').value = sessionId || ''; };
+    $('sessions-close').onclick = () => $('sessions-panel').classList.remove('open');
+    document.addEventListener('click', e => { if(!e.target.closest('#sessions-panel') && !e.target.closest('#open-sessions')) $('sessions-panel').classList.remove('open'); });
+    $('session-get-btn').onclick = async () => {
+      const sid = $('session-id-input').value.trim();
+      if (!sid) { toast('Nhập session ID'); return; }
+      const result = $('session-result');
+      result.textContent = 'Đang lấy session…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/sessions/${encodeURIComponent(sid)}`, {signal: AbortSignal.timeout(5000)});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('session-clear-btn').onclick = async () => {
+      const sid = $('session-id-input').value.trim();
+      if (!sid) { toast('Nhập session ID'); return; }
+      const result = $('session-result');
+      result.textContent = 'Đang xoá session…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/sessions/${encodeURIComponent(sid)}`, {method: 'DELETE'});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+
+    // ===== Feature panels: Autonomous =====
+    $('open-autonomous').onclick = e => { e.stopPropagation(); $('autonomous-panel').classList.toggle('open'); };
+    $('autonomous-close').onclick = () => $('autonomous-panel').classList.remove('open');
+    document.addEventListener('click', e => { if(!e.target.closest('#autonomous-panel') && !e.target.closest('#open-autonomous')) $('autonomous-panel').classList.remove('open'); });
+    $('auto-start-btn').onclick = async () => {
+      const result = $('auto-result');
+      result.textContent = 'Đang start…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/autonomous/start`, {method: 'POST'});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('auto-stop-btn').onclick = async () => {
+      const result = $('auto-result');
+      result.textContent = 'Đang stop…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/autonomous/stop`, {method: 'POST'});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('auto-pause-btn').onclick = async () => {
+      const goalId = $('auto-goal-id').value.trim();
+      if (!goalId) { toast('Nhập goal ID'); return; }
+      const result = $('auto-result');
+      result.textContent = 'Đang pause…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/autonomous/goals/${encodeURIComponent(goalId)}/pause`, {method: 'POST'});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('auto-resume-btn').onclick = async () => {
+      const goalId = $('auto-goal-id').value.trim();
+      if (!goalId) { toast('Nhập goal ID'); return; }
+      const result = $('auto-result');
+      result.textContent = 'Đang resume…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/autonomous/goals/${encodeURIComponent(goalId)}/resume`, {method: 'POST'});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+    $('auto-status-btn').onclick = async () => {
+      const result = $('auto-result');
+      result.textContent = 'Đang lấy status…';
+      try {
+        const r = await fetch(`${GATEWAY_BASE}/api/v1/autonomous/status`, {signal: AbortSignal.timeout(4000)});
+        const d = await r.json();
+        result.textContent = JSON.stringify(d, null, 2);
+      } catch(e) { result.textContent = `Lỗi: ${e.message}`; }
+    };
+
+    // ===== Init =====
     initPrefsUI(); applyPrefs();
     renderWelcome();renderHistory();renderMenus();renderModelMenu();updateToolState();updateModelLabel();checkHealth();setInterval(checkHealth,30000);
+    // Dynamic model discovery
+    fetchProviders();
   </script>
 </body>
 </html>
-
-
-      .kpi-spark { display:flex; align-items:flex-end; gap:2px; margin-top:6px; height:18px; }
-      .kpi-spark i { width:5px; border-radius:4px; background:var(--accent); opacity:.35; transition:opacity .3s; }
-      .kpi-card:hover .kpi-spark i { opacity:.65; }
-      .lane-stage-icon { display:inline-flex; width:20px; height:20px; border-radius:999px; background:var(--panel-soft); font-size:11px; align-items:center; justify-content:center; margin-right:4px; }
-      .lane-stage-icon.live { background:var(--green); color:#fff; }
-      .lane-stage-icon.dead { background:#ef4444; color:#fff; }
-        <style id="stage1-css">
-      .message-actions { display:flex; gap:6px; margin-top:6px; }
-      .ma-btn { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--panel-soft); color:var(--muted); cursor:pointer; }
-      .ma-btn:hover { background:var(--panel); color:var(--text); border-color:var(--accent); }
-      .message-meta { font-size:12px; color:var(--muted); margin-top:6px; display:flex; align-items:center; gap:8px; }
-
-      /* Model caps */
-      .caps { display:flex; gap:4px; margin-top:4px; flex-wrap:wrap; }
-      .cap { font-size:9px; padding:1px 5px; border-radius:999px; background:var(--panel-soft); color:var(--muted); border:1px solid var(--line); text-transform:uppercase; letter-spacing:.08em; }
-
-      .composer { border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow); display:flex; flex-direction:column; }
-      .composer-input-wrap { position:relative; }
-      .composer textarea { width:100%; min-height:52px; max-height:220px; padding:14px 44px 14px 16px; border:0; background:transparent; color:var(--text); font:inherit; resize:vertical; line-height:1.55; }
-      .composer textarea::placeholder { color:#a3a8b0; }
-      .clear-input { position:absolute; right:10px; top:10px; width:28px; height:28px; border-radius:999px; border:1px solid var(--line); background:var(--panel-soft); color:var(--muted); cursor:pointer; display:none; }
-      .clear-input.on { display:grid; place-items:center; }
-      .composer-tools { display:flex; align-items:center; gap:6px; padding:8px 10px; border-top:1px solid var(--line); }
-      .tool-group { display:flex; align-items:center; gap:4px; }
-      .tool-sep { width:1px; height:18px; background:var(--line); margin:0 4px; }
-      .tool-button { width:34px; height:34px; border-radius:9px; border:0; background:transparent; color:var(--muted); cursor:pointer; display:grid; place-items:center; }
-      .tool-button:hover { background:var(--panel-soft); color:var(--text); }
-      .send { height:36px; padding:0 12px; border-radius:9px; border:0; background:var(--accent); color:#fff; cursor:pointer; display:inline-flex; align-items:center; gap:7px; font-weight:600; }
-      .send:disabled { opacity:.45; cursor:not-allowed; }
-      .send-label { font-size:13px; }
-      .attachment-preview { display:none; padding:8px 10px 0; }
-      .attachment-preview.active { display:block; }
-      .disclaimer { font-size:11px; color:var(--muted); padding:7px 12px 2px; }
-      .topbar { gap:10px; }
-      .status { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; padding:7px 9px; background:var(--panel-soft); border-radius:999px; border:1px solid var(--line); }
-      .status .dot { width:7px; height:7px; border-radius:50%; }
-      .share { border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:7px 11px; cursor:pointer; font-size:12px; }
-    </style>

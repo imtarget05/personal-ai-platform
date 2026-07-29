@@ -37,7 +37,7 @@ def test_missing_referent_detection():
         {"role": "user", "content": "Trong tài liệu mới, phần đó nói gì?"},
         {"role": "assistant", "content": "Mình chưa rõ bạn đang chỉ tài liệu nào."},
     ])
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("Trong tài liệu mới, phần đó nói gì?", "s1", memory, kb_results=[])
     )
     assert clarification.ambiguous is True
@@ -47,7 +47,7 @@ def test_missing_referent_detection():
 def test_no_kb_match_lowers_confidence():
     cm = ContextManager()
     memory = FakeMemory([])
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("Tóm tắt nội dung", "s2", memory, kb_results=[])
     )
     assert clarification.ambiguous is True
@@ -59,7 +59,7 @@ def test_explicit_reference_is_not_ambiguous():
     memory = FakeMemory([
         {"role": "user", "content": "Trong tài liệu mới, báo cáo Q2 nói gì?"},
     ])
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("Trong tài liệu mới, báo cáo Q2 nói gì?", "s3", memory, kb_results=[])
     )
     assert clarification.missing_referent is False
@@ -73,7 +73,7 @@ def test_truncation_flag():
         {"role": "user", "content": long_text},
         {"role": "assistant", "content": long_text},
     ])
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("Tiếp", "s4", memory, kb_results=[])
     )
     assert clarification.truncated is True
@@ -86,7 +86,7 @@ def test_truncated_request_stop_flags():
     cm = ContextManager()
     memory = FakeMemory([])
     # "tiếp" is a stop flag
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("tiếp", "s5", memory, kb_results=[])
     )
     assert clarification.truncated is True
@@ -98,7 +98,7 @@ def test_truncated_request_stop_flags():
 def test_truncated_request_with_kb_match():
     cm = ContextManager()
     memory = FakeMemory([])
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("còn nữa", "s6", memory, kb_results=[{"score": 0.9}])
     )
     assert clarification.truncated is True
@@ -140,14 +140,14 @@ def test_resolve_with_clarification():
     rag = FakeRAG()
 
     # First, detect ambiguity to create a stored clarification
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("Trong tài liệu mới, phần đó nói gì?", "s7", memory, kb_results=[])
     )
     assert clarification.ambiguous is True
     assert clarification.clarification_id != ""
 
     # Now resolve it
-    result = asyncio.get_event_loop().run_until_complete(
+    result = asyncio.run(
         cm.resolve_with_clarification(
             clarification_id=clarification.clarification_id,
             user_choice="Báo cáo Q2",
@@ -171,7 +171,7 @@ def test_resolve_with_clarification_expired():
     rag = FakeRAG()
 
     try:
-        asyncio.get_event_loop().run_until_complete(
+        asyncio.run(
             cm.resolve_with_clarification(
                 clarification_id="nonexistent",
                 user_choice="Báo cáo Q2",
@@ -193,7 +193,7 @@ def test_telemetry_records():
     memory = FakeMemory([
         {"role": "user", "content": "Tài liệu mới nói gì?"},
     ])
-    asyncio.get_event_loop().run_until_complete(
+    asyncio.run(
         cm.detect_ambiguity("Tài liệu mới nói gì?", "s9", memory, kb_results=[{"score": 0.2}])
     )
     assert len(cm.telemetry) == 1
@@ -209,10 +209,10 @@ def test_telemetry_re_query():
     router = FakeRouter()
     rag = FakeRAG()
 
-    clarification = asyncio.get_event_loop().run_until_complete(
+    clarification = asyncio.run(
         cm.detect_ambiguity("tiếp", "s10", memory, kb_results=[])
     )
-    asyncio.get_event_loop().run_until_complete(
+    asyncio.run(
         cm.resolve_with_clarification(
             clarification_id=clarification.clarification_id,
             user_choice="Tiếp tục từ đầu",

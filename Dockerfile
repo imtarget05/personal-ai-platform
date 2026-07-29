@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Copy requirements first for layer caching
 COPY packages/shared-python /build/packages/shared-python
-COPY apps/ollama-bridge/requirements.txt /build/ollama-requirements.txt
+COPY apps/ollama_bridge/requirements.txt /build/ollama-requirements.txt
 
 RUN pip install --user --no-cache-dir \
     -e /build/packages/shared-python \
@@ -40,7 +40,7 @@ ENV PATH=/root/.local/bin:$PATH
 
 # Copy source code
 COPY agents/ /app/agents/
-COPY apps/ollama-bridge/ /app/apps/ollama-bridge/
+COPY apps/ollama_bridge/ /app/apps/ollama_bridge/
 COPY lanes/ /app/lanes/
 COPY orchestration/ /app/orchestration/
 COPY integration/ /app/integration/
@@ -49,7 +49,7 @@ COPY packages/shared-python/ /app/packages/shared-python/
 # credentials into an image (and configs/.env is intentionally not committed).
 
 # Python path
-ENV PYTHONPATH=/app:/app/packages/shared-python:/app/apps/ollama-bridge
+ENV PYTHONPATH=/app:/app/packages/shared-python:/app/apps/ollama_bridge
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 

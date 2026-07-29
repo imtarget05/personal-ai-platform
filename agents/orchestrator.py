@@ -25,6 +25,7 @@ Flow:
 """
 
 import asyncio
+import hashlib
 import logging
 import time
 import uuid
@@ -694,29 +695,69 @@ class ResultAggregator:
 class MemoryManager:
     """
     Quản lý context giữa các turns của conversation.
+
+    Persistence:
+    - Primary: Redis (hot) — async, survives restarts
+    - Fallback: in-memory dict khi Redis không khả dụng
     """
 
-    def __init__(self, max_history: int = 20):
+    def __init__(self, max_history: int = 20, redis_url: Optional[str] = None):
         self.sessions: Dict[str, List[Dict[str, Any]]] = {}
         self.max_history = max_history
+        self._redis = None
+        self._redis_url = redis_url
+        self._redis_checked = False
 
-    def add(self, session_id: str, role: str, content: str, metadata: Optional[Dict] = None):
-        if session_id not in self.sessions:
-            self.sessions[session_id] = []
+    async def _get_redis(self):
+        """Lazy-init Redis client with fallback to None."""
+        if self._redis_checked:
+            return self._redis
+        self._redis_checked = True
+        try:
+            import os
+            from shared.redis_client import get_redis
+            # Use injected URL or fall back to env
+            if self._redis_url:
+                import redis.asyncio as redis_lib
+                self._redis = redis_lib.from_url(self._redis_url, decode_responses=True)
+            else:
+                self._redis = await get_redis()
+            logger.info("[MemoryManager] Redis connected for session persistence")
+        except Exception as e:
+            logger.warning(f"[MemoryManager] Redis unavailable, using in-memory: {e}")
+            self._redis = None
+        return self._redis
 
-        self.sessions[session_id].append({
+    async def add(self, session_id: str, role: str, content: str, metadata: Optional[Dict] = None):
+        entry = {
             "role": role,
             "content": content,
             "metadata": metadata or {},
             "timestamp": time.time(),
-        })
+        }
 
-        # Trim per-session history
+        # Try Redis first
+        redis_client = await self._get_redis()
+        if redis_client is not None:
+            try:
+                import json
+                key = f"session:{session_id}"
+                await redis_client.rpush(key, json.dumps(entry))
+                # Trim to max_history (keep last N)
+                await redis_client.ltrim(key, -self.max_history, -1)
+                # Set TTL 24h for auto-cleanup
+                await redis_client.set(f"{key}:ttl", "1", ex=86400)
+                return
+            except Exception as e:
+                logger.warning(f"[MemoryManager] Redis write failed, falling back: {e}")
+                self._redis = None
+
+        # Fallback: in-memory
+        if session_id not in self.sessions:
+            self.sessions[session_id] = []
+        self.sessions[session_id].append(entry)
         if len(self.sessions[session_id]) > self.max_history:
             self.sessions[session_id] = self.sessions[session_id][-self.max_history:]
-
-        # Session-level expiry: sessions older than 24 h without activity
-        # are evicted so long-running gateway processes don't leak memory.
         self._evict_stale_sessions()
 
     def _evict_stale_sessions(self, max_age_sec: float = 86400.0):
@@ -731,10 +772,36 @@ class MemoryManager:
         if stale:
             logger.info("[MemoryManager] Evicted %d stale session(s)", len(stale))
 
-    def get_history(self, session_id: str) -> List[Dict[str, Any]]:
+    async def get_history(self, session_id: str) -> List[Dict[str, Any]]:
+        # Try Redis first
+        redis_client = await self._get_redis()
+        if redis_client is not None:
+            try:
+                import json
+                key = f"session:{session_id}"
+                raw_entries = await redis_client.lrange(key, 0, -1)
+                if raw_entries:
+                    return [json.loads(e) for e in raw_entries]
+            except Exception as e:
+                logger.warning(f"[MemoryManager] Redis read failed, falling back: {e}")
+                self._redis = None
+
+        # Fallback: in-memory
         return self.sessions.get(session_id, [])
 
-    def clear(self, session_id: str):
+    async def clear(self, session_id: str):
+        # Try Redis first
+        redis_client = await self._get_redis()
+        if redis_client is not None:
+            try:
+                await redis_client.delete(f"session:{session_id}")
+                await redis_client.delete(f"session:{session_id}:ttl")
+                return
+            except Exception as e:
+                logger.warning(f"[MemoryManager] Redis clear failed: {e}")
+                self._redis = None
+
+        # Fallback: in-memory
         if session_id in self.sessions:
             del self.sessions[session_id]
 
@@ -746,27 +813,107 @@ class MemoryManager:
 class RAGLayer:
     """
     Shared RAG cho tất cả agents.
-    Hiện tại dùng in-memory + optional ChromaDB/Qdrant.
+
+    Persistence:
+    - Primary: Qdrant vector store (semantic search)
+    - Fallback: in-memory keyword matching khi Qdrant không khả dụng
     """
 
-    def __init__(self):
+    def __init__(self, qdrant_url: Optional[str] = None):
         self.knowledge: List[Dict[str, Any]] = []
         self._vector_store = None
+        self._qdrant_url = qdrant_url
+        self._qdrant_checked = False
+        self._encoder = None
+
+    async def _get_qdrant(self):
+        """Lazy-init Qdrant client with fallback to None."""
+        if self._qdrant_checked:
+            return self._vector_store
+        self._qdrant_checked = True
+        try:
+            from shared.qdrant_client import get_qdrant
+            self._vector_store = await get_qdrant()
+            logger.info("[RAGLayer] Qdrant connected for vector search")
+        except Exception as e:
+            logger.warning(f"[RAGLayer] Qdrant unavailable, using keyword fallback: {e}")
+            self._vector_store = None
+        return self._vector_store
+
+    def _get_encoder(self):
+        """Lazy-init sentence transformer for embeddings."""
+        if self._encoder is not None:
+            return self._encoder
+        try:
+            from sentence_transformers import SentenceTransformer
+            self._encoder = SentenceTransformer('all-MiniLM-L6-v2')
+            logger.info("[RAGLayer] SentenceTransformer loaded (all-MiniLM-L6-v2)")
+        except Exception as e:
+            logger.warning(f"[RAGLayer] SentenceTransformer unavailable: {e}")
+            self._encoder = None
+        return self._encoder
 
     async def add_document(self, content: str, metadata: Optional[Dict] = None):
-        """Thêm document vào knowledge base."""
+        """
+        Thêm document vào knowledge base.
+
+        Persist vào Qdrant (survives restarts) + giữ bản in-memory làm
+        fallback khi Qdrant/encoder không khả dụng.
+        """
         self.knowledge.append({
             "content": content,
             "metadata": metadata or {},
             "added_at": time.time(),
         })
 
+        store = await self._get_qdrant()
+        encoder = self._get_encoder()
+        if store is not None and encoder is not None:
+            try:
+                vector = encoder.encode(content).tolist()
+                # Qdrant point IDs must be int or UUID — derive stable UUID
+                doc_id = str(uuid.UUID(hex=hashlib.md5(content.encode("utf-8")).hexdigest()))
+                await store.upsert(
+                    id=doc_id,
+                    vector=vector,
+                    payload={"content": content, "metadata": metadata or {}},
+                )
+            except Exception as e:
+                logger.warning(f"[RAGLayer] Qdrant upsert failed, doc kept in-memory only: {e}")
+                self._vector_store = None
+                self._qdrant_checked = False  # retry on next call
+
     async def query(self, question: str, top_k: int = 3) -> List[Dict[str, Any]]:
         """
         Truy vấn knowledge base.
-        Hiện tại dùng simple keyword matching.
-        Có thể upgrade lên vector search sau.
+
+        Ưu tiên Qdrant vector search (đã persist, semantic); fallback
+        keyword matching trên in-memory list khi Qdrant không khả dụng.
         """
+        store = await self._get_qdrant()
+        encoder = self._get_encoder()
+        if store is not None and encoder is not None:
+            try:
+                vector = encoder.encode(question).tolist()
+                hits = await store.search(vector=vector, limit=top_k)
+                if hits:
+                    return [
+                        {
+                            "content": (h.get("payload") or {}).get("content", ""),
+                            "metadata": (h.get("payload") or {}).get("metadata", {}),
+                            "score": h.get("score", 0.0),
+                        }
+                        for h in hits
+                    ]
+            except Exception as e:
+                logger.warning(f"[RAGLayer] Qdrant search failed, keyword fallback: {e}")
+                self._vector_store = None
+                self._qdrant_checked = False  # retry on next call
+
+        return self._keyword_query(question, top_k)
+
+    def _keyword_query(self, question: str, top_k: int = 3) -> List[Dict[str, Any]]:
+        """Fallback: simple keyword matching trên in-memory knowledge."""
         question_lower = question.lower()
         question_words = set(question_lower.split())
 
@@ -939,7 +1086,7 @@ class Orchestrator:
         logger.info(f"[Orchestrator] New request: {request[:100]}")
 
         # Save to memory
-        self.memory.add(session_id, "user", request, context)
+        await self.memory.add(session_id, "user", request, context)
 
         # Step 1: Classify intent
         mode_intents = {
@@ -1022,7 +1169,7 @@ class Orchestrator:
         result.total_latency_sec = round(time.time() - start, 2)
 
         # Save to memory
-        self.memory.add(
+        await self.memory.add(
             session_id, "assistant",
             result.final_output,
             {"intent": intent.value, "latency": result.total_latency_sec}
@@ -1112,7 +1259,7 @@ class Orchestrator:
         research_result = await self.synthesis_agent.research(request)
         total_latency = round(time.time() - start, 2)
 
-        self.memory.add(
+        await self.memory.add(
             session_id, "assistant",
             research_result.get("report", ""),
             {"type": "deep_research", "latency": total_latency}

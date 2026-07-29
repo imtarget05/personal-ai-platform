@@ -1,0 +1,12 @@
+{
+  "name": "personal-ai-platform-api",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "account_id": "7cc7c0fb1d3ebebe9bbd8221de59dbc6",
+  "vars": {
+    "BACKEND_URL": "https://social-snails-share.loca.lt"
+  },
+  "triggers": {
+    "crons": []
+  }
+}

@@ -49,10 +49,10 @@ class BaseAgent:
         """Lazy-load LLM router."""
         if self._router is None:
             import sys, os
-            # The canonical router directory uses a hyphen.  A legacy
-            # apps/ollama_bridge copy also exists, but it lacks OpenRouter and
-            # caused local runs to behave differently from Docker.
-            sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'apps', 'ollama-bridge'))
+            # The LLM Router lives in apps/ollama_bridge (underscore is valid
+            # for Python imports). Previously a hyphen variant existed, but
+            # Python module names cannot contain hyphens.
+            sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'apps', 'ollama_bridge'))
             try:
                 from llm_router import LLMRouter
                 self._router = LLMRouter()

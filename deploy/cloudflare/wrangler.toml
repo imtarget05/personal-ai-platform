@@ -1,27 +1,37 @@
-name = "pap-edge-gateway"
+name = "personal-ai-platform-api"
 main = "src/index.js"
-compatibility_date = "2024-07-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_date = "2025-01-01"
+account_id = "7cc7c0fb1d3ebebe9bbd8221de59dbc6"
 
-# Lưu ý: production bindings cần thay đúng ID thật khi deploy.
-[env.production]
-vars = { ENVIRONMENT = "production" }
+# ── Workers AI (B-weight: ⭐⭐⭐⭐⭐ — native model inference ≤14B) ──
+[ai]
+binding = "AI"
 
-[triggers]
-crons = ["0 * * * *"]
-
-[[d1_databases]]
-binding = "DB"
-database_name = "pap-db"
-database_id = "your-d1-database-id"
-
+# ── KV Namespace (chat history cache, B-annotation logs) ──
 [[kv_namespaces]]
-binding = "CACHE"
-id = "your-kv-namespace-id"
+binding = "KV"
+id = "e54bc91ce5554f8bb82ac2feb8935b22"
+preview_id = "e54bc91ce5554f8bb82ac2feb8935b22"
 
-[[r2_buckets]]
-binding = "STORAGE"
-bucket_name = "pap-storage"
+# ── R2 Bucket (file uploads, images) ──
+# R2 not enabled on this account — worker uses env?.R2?.get() optional chaining
+# [[r2_buckets]]
+# binding = "R2"
+# bucket_name = "pap-uploads"
+# preview_bucket_name = "pap-uploads-preview"
 
-[env.production.workers_dev]
-disable = false
+# ── D1 Database (optional — for persistent storage) ──
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "pap-db"
+# database_id = ""
+
+# ── Vars ──
+[vars]
+OPENROUTER_API_KEY = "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"
+DEFAULT_CF_MODEL = "@cf/meta/llama-3.2-1b-instruct"
+DEFAULT_OR_MODEL = "anthropic/claude-3.5-sonnet"
+
+# ── Cron triggers (warm Workers AI every 5 min to reduce cold start) ──
+[triggers]
+crons = ["*/5 * * * *"]

@@ -5,7 +5,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:8000/api/:path*', // Proxy backend calls
+        destination: 'http://localhost:8001/api/:path*', // Proxy to knowledge-os-backend (port 8001)
       },
     ]
   },

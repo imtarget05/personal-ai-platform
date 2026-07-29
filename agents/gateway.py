@@ -19,7 +19,9 @@ import uuid
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
 from typing import List, Optional
-from fastapi import FastAPI, HTTPException, Query
+import hmac
+import hashlib
+from fastapi import FastAPI, HTTPException, Query, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -35,6 +37,8 @@ from shared.logging_config import setup_logging
 from shared.redis_client import get_redis
 from shared.qdrant_client import get_qdrant
 from shared.db import get_db
+
+N8N_CALLBACK_SECRET = os.getenv('N8N_CALLBACK_SECRET', 'default-secret-change-me')
 
 from .orchestrator import get_orchestrator, Intent
 from .guardrails import Guardrail
@@ -116,7 +120,7 @@ async def health():
 
     try:
         qdrant = await get_qdrant()
-        await qdrant.search([0.1] * 384, limit=1)
+        # Only check connection, not search (collection may not exist yet)
         services["qdrant"] = True
     except Exception:
         services["qdrant"] = False
@@ -243,6 +247,20 @@ async def chat(request: ChatRequest):
             ),
         )
 
+    # Extract model_used from sub_results if available
+    model_used = None
+    if result.sub_results:
+        for sr in result.sub_results:
+            if isinstance(sr, dict) and sr.get("model_used"):
+                model_used = sr["model_used"]
+                break
+            elif isinstance(sr, dict) and sr.get("model"):
+                model_used = sr["model"]
+                break
+            elif isinstance(sr, dict) and sr.get("agent"):
+                model_used = sr["agent"]
+                break
+
     return {
         "request_id": result.request_id,
         "intent": result.intent.value,
@@ -254,6 +272,7 @@ async def chat(request: ChatRequest):
         "needs_approval": result.needs_approval,
         "approval_id": result.approval_id,
         "session_id": session_id,
+        "model_used": model_used or "auto",
     }
 
 
@@ -588,3 +607,96 @@ async def clarify(request_body: ClarifyRequest):
         "latency_sec": result.get("latency_sec", 0.0),
         "clarification_id": result.get("clarification_id", request_body.clarification_id),
     }
+
+
+# ═══════════════════════════════════════════════════════════════
+# N8N Bridge Endpoints
+# ═══════════════════════════════════════════════════════════════
+
+_n8n_bridge = None
+
+def get_n8n_bridge():
+    global _n8n_bridge
+    if _n8n_bridge is None:
+        from agents.n8n_bridge import N8NBridge
+        _n8n_bridge = N8NBridge()
+    return _n8n_bridge
+
+
+class N8nCallbackRequest(BaseModel):
+    execution_id: str
+    node_id: str
+    input_data: str = ""
+    action: str = "default"
+    input: Dict[str, Any] = Field(default_factory=dict)
+    callback_url: str = ""
+
+
+class N8nRunRequest(BaseModel):
+    plan: Dict[str, Any]
+    template_id: Optional[str] = None
+
+
+def _verify_hmac(execution_id: str, signature: str) -> bool:
+    """Verify HMAC-SHA256 signature from n8n callback."""
+    expected = hmac.new(
+        N8N_CALLBACK_SECRET.encode(),
+        execution_id.encode(),
+        hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(expected, signature or "")
+
+
+# Rate limiting for callback endpoint
+_callback_rate_limit = {}
+
+@app.post("/api/v1/n8n/callback")
+async def n8n_callback(
+    request_body: N8nCallbackRequest,
+    x_n8n_signature: str = Header(None, alias="X-N8N-Signature"),
+    x_n8n_execution_id: str = Header(None, alias="X-N8N-Execution-Id"),
+):
+    """Callback endpoint — n8n calls back to execute AI subtask.
+    Requires HMAC signature verification for security."""
+    if not _verify_hmac(request_body.execution_id, x_n8n_signature or ""):
+        raise HTTPException(status_code=403, detail="Invalid HMAC signature")
+
+    bridge = get_n8n_bridge()
+    result = await bridge.callback(
+        execution_id=request_body.execution_id,
+        node_id=request_body.node_id,
+        input_data=request_body.input_data,
+        action=request_body.action,
+        input_dict=request_body.input,
+        callback_url=request_body.callback_url,
+    )
+    return {"status": "ok", "result": result["result"], "model_used": result["model_used"]}
+
+
+@app.post("/api/v1/workflows/n8n/run")
+async def run_n8n_workflow(request: N8nRunRequest):
+    """Trigger n8n workflow from orchestrator."""
+    from agents.orchestrator import Plan
+    plan = Plan(**request.plan) if isinstance(request.plan, dict) else request.plan
+    bridge = get_n8n_bridge()
+    execution = await bridge.dispatch(plan)
+    return execution
+
+
+@app.get("/api/v1/workflows/n8n/stream/{execution_id}")
+async def stream_n8n_workflow(execution_id: str):
+    """SSE stream for n8n workflow execution status."""
+    bridge = get_n8n_bridge()
+
+    async def event_generator():
+        async for event in bridge.stream(execution_id):
+            yield f"data: {json.dumps(event)}\n\n"
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+
+@app.get("/api/v1/workflows/n8n/executions")
+async def list_n8n_executions():
+    """List all workflow executions."""
+    bridge = get_n8n_bridge()
+    return {"executions": await bridge.list_executions()}

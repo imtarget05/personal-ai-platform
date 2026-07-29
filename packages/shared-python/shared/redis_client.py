@@ -76,6 +76,22 @@ class _InMemoryRedis:
         self._store: dict = {}
         self._lists: dict = {}
 
+    @staticmethod
+    def _normalize_range(lst: list, start: int, end: int) -> tuple:
+        """Normalize Redis-style (possibly negative) start/end indices.
+
+        Redis semantics: -1 = last element; range is INCLUSIVE on both ends.
+        The previous naive slicing made ltrim(-N, -1) wipe the whole list,
+        which silently broke MemoryManager's in-memory fallback.
+        """
+        n = len(lst)
+        if start < 0:
+            start = max(0, n + start)
+        if end < 0:
+            end = n + end
+        end = min(end, n - 1)
+        return start, end
+
     async def get(self, key: str) -> Optional[str]:
         return self._store.get(key)
 
@@ -92,11 +108,15 @@ class _InMemoryRedis:
 
     async def lrange(self, key: str, start: int, end: int) -> List[str]:
         lst = self._lists.get(key, [])
-        return lst[start:end] if end >= 0 else lst[start:end + 1]
+        start, end = self._normalize_range(lst, start, end)
+        if not lst or start > end:
+            return []
+        return lst[start:end + 1]
 
     async def ltrim(self, key: str, start: int, end: int):
         lst = self._lists.get(key, [])
-        self._lists[key] = lst[start:end] if end >= 0 else lst[start:end + 1]
+        start, end = self._normalize_range(lst, start, end)
+        self._lists[key] = [] if start > end else lst[start:end + 1]
 
     async def publish(self, channel: str, message: str):
         pass

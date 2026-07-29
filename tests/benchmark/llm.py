@@ -22,7 +22,7 @@ class MockLLMRouter:
         if self._real is None and self.prefer_real:
             try:
                 import sys as _sys
-                _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "apps", "ollama-bridge"))
+                _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "apps", "ollama_bridge"))
                 from llm_router import LLMRouter
                 self._real = LLMRouter()
             except Exception:

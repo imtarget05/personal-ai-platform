@@ -18,7 +18,9 @@ class Database:
     """Async Postgres connection pool."""
 
     def __init__(self, dsn: str = None):
-        self.dsn = dsn or get_settings().database_url
+        raw_dsn = dsn or get_settings().database_url
+        # asyncpg expects "postgresql://" not "postgresql+asyncpg://" (SQLAlchemy format)
+        self.dsn = raw_dsn.replace("postgresql+asyncpg://", "postgresql://")
         self._pool: Optional[Any] = None
 
     async def connect(self):

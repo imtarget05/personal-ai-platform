@@ -1,0 +1,119 @@
+# Harness CI/CD Pipeline — Personal AI Platform
+# This is an external DevOps platform config, NOT embedded in the project.
+# Pipeline: Git Push → Build → Unit Test → Sonar → Docker → Push Image → Deploy K8s → Health Check → Slack
+
+harnessApiVersion: '1.0'
+type: PIPELINE
+pipelineName: Personal AI Platform CI/CD
+
+stages:
+  - name: Build
+    type: BUILD
+    config:
+      steps:
+        - name: Maven Build
+          command: |
+            cd backend
+            mvn clean package -DskipTests
+        - name: Frontend Build
+          command: |
+            cd frontend
+            npm install --legacy-peer-deps
+            npm run build
+
+  - name: Unit Test
+    type: BUILD
+    config:
+      steps:
+        - name: Backend Tests
+          command: |
+            cd backend
+            mvn test
+        - name: Frontend Tests
+          command: |
+            cd frontend
+            npm test -- --passWithNoTests
+
+  - name: Sonar Analysis
+    type: BUILD
+    config:
+      steps:
+        - name: SonarQube Scan
+          command: |
+            sonar-scanner \
+              -Dsonar.projectKey=personal-ai-platform \
+              -Dsonar.sources=backend/src,frontend/src \
+              -Dsonar.java.binaries=backend/target/classes
+
+  - name: Docker Build
+    type: BUILD
+    config:
+      steps:
+        - name: Build Backend Image
+          command: |
+            docker build -t personal-ai-backend:${HARNESS_BUILD_NUMBER} ./backend
+        - name: Build Frontend Image
+          command: |
+            docker build -t personal-ai-frontend:${HARNESS_BUILD_NUMBER} ./frontend
+        - name: Build OpenInterpreter Image
+          command: |
+            docker build -t personal-ai-interpreter:${HARNESS_BUILD_NUMBER} ./services/openinterpreter
+        - name: Build OpenMontage Image
+          command: |
+            docker build -t personal-ai-montage:${HARNESS_BUILD_NUMBER} ./services/openmontage
+
+  - name: Push Image
+    type: BUILD
+    config:
+      steps:
+        - name: Push to Registry
+          command: |
+            docker push personal-ai-backend:${HARNESS_BUILD_NUMBER}
+            docker push personal-ai-frontend:${HARNESS_BUILD_NUMBER}
+            docker push personal-ai-interpreter:${HARNESS_BUILD_NUMBER}
+            docker push personal-ai-montage:${HARNESS_BUILD_NUMBER}
+
+  - name: Deploy Kubernetes
+    type: DEPLOY
+    config:
+      service:
+        type: Kubernetes
+        cluster: production-cluster
+        namespace: personal-ai
+      steps:
+        - name: Apply Deployments
+          command: |
+            kubectl apply -f deploy/k8s/ -n personal-ai
+        - name: Rollout
+          command: |
+            kubectl rollout restart deployment/backend -n personal-ai
+            kubectl rollout restart deployment/frontend -n personal-ai
+            kubectl rollout restart deployment/openinterpreter -n personal-ai
+            kubectl rollout restart deployment/openmontage -n personal-ai
+
+  - name: Health Check
+    type: BUILD
+    config:
+      steps:
+        - name: Verify Backend Health
+          command: |
+            curl -f http://backend:8080/health
+        - name: Verify Frontend
+          command: |
+            curl -f http://frontend:3000
+        - name: Verify Interpreter
+          command: |
+            curl -f http://openinterpreter:5000/api/health
+        - name: Verify Montage
+          command: |
+            curl -f http://openmontage:8000/api/health
+
+  - name: Slack Notification
+    type: BUILD
+    config:
+      steps:
+        - name: Notify Slack
+          command: |
+            curl -X POST -H 'Content-type: application/json' \
+              --data "{\"text\":\"✅ Personal AI Platform deployed: ${HARNESS_BUILD_NUMBER}\"}" \
+              ${SLACK_WEBHOOK_URL}

@@ -1,0 +1,272 @@
+{
+  "name": "Telegram Main UI — Personal AI Platform",
+  "nodes": [
+    {
+      "id": "telegram-trigger",
+      "name": "Receive Message",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "parameters": {
+        "updates": ["message"],
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "command-switch",
+      "name": "Command Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [460, 300],
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.message.text }}",
+        "rules": {
+          "rules": [
+            { "value2": "/start", "output": 0 },
+            { "value2": "/help", "output": 1 }
+          ]
+        },
+        "fallbackOutput": 2
+      }
+    },
+    {
+      "id": "send-welcome",
+      "name": "Send Welcome",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [680, 100],
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "🤖 *Chào mừng bạn đến với Personal AI Platform!*\n\nTôi là AI Assistant có thể giúp bạn:\n• Viết content (blog, social, email)\n• Research & phân tích\n• Code & debug\n• Tạo image\n• Hỏi đáp knowledge base\n\nGửi tin nhắn bất kỳ để bắt đầu, hoặc /help để xem chi tiết.",
+        "additionalFields": { "parse_mode": "Markdown" }
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "send-help",
+      "name": "Send Help",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [680, 240],
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "📋 *Hướng dẫn sử dụng:*\n\n• *Viết content:* \"Viết bài blog về AI\"\n• *Research:* \"Tìm hiểu về LangGraph\"\n• *Code:* \"Viết function tính Fibonacci\"\n• *Email:* \"Soạn email cảm ơn khách hàng\"\n• *Social:* \"Tạo post Facebook về sản phẩm mới\"\n• *Hỏi đáp:* \"Knowledge base có gì về Python?\"\n\nGửi tin nhắn bất kỳ, hệ thống tự động phân loại và xử lý!",
+        "additionalFields": { "parse_mode": "Markdown" }
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "preprocess-message",
+      "name": "Preprocess Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [460, 460],
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "message_text", "value": "={{ $json.message.text }}" },
+            { "name": "user_id", "value": "={{ $json.message.from.id }}" },
+            { "name": "chat_id", "value": "={{ $json.message.chat.id }}" },
+            { "name": "username", "value": "={{ $json.message.from.username || $json.message.from.first_name }}" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "send-typing",
+      "name": "Send Typing Action",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [680, 460],
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $json.chat_id }}",
+        "action": "typing"
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "call-gateway",
+      "name": "Call AIOps Gateway",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [900, 460],
+      "parameters": {
+        "url": "http://aiops-gateway:8000/api/v1/chat",
+        "method": "POST",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "json",
+        "rawBody": true,
+        "options": {
+          "timeout": 120000,
+          "allowUnauthorizedCerts": true
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "jsonParameters": true,
+        "bodyParametersJson": "={\n  \"request\": \"{{ $json.message_text }}\",\n  \"session_id\": \"telegram_{{ $json.user_id }}\",\n  \"context\": {\n    \"channel\": \"telegram\",\n    \"user_id\": \"{{ $json.user_id }}\",\n    \"username\": \"{{ $json.username }}\"\n  }\n}"
+      }
+    },
+    {
+      "id": "parse-response",
+      "name": "Parse Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 460],
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\n\nlet responseText = '';\nlet intent = 'unknown';\nlet success = false;\n\nif (response.final_output) {\n  responseText = response.final_output;\n  intent = response.intent || 'unknown';\n  success = response.success || false;\n} else if (response.error || response.detail) {\n  responseText = '⚠️ Hệ thống đang bận, vui lòng thử lại sau.';\n} else if (typeof response === 'string') {\n  responseText = response;\n  success = true;\n} else {\n  try {\n    const parsed = JSON.parse(response.body || response.response || '{}');\n    responseText = parsed.final_output || JSON.stringify(parsed).substring(0, 1000);\n    success = parsed.success || false;\n    intent = parsed.intent || 'unknown';\n  } catch(e) {\n    responseText = '⚠️ Không thể xử lý phản hồi từ hệ thống.';\n  }\n}\n\nconst preMsg = $('Preprocess Message').item.json;\n\nreturn [{\n  json: {\n    response_text: responseText,\n    intent: intent,\n    success: success,\n    message_text: preMsg.message_text,\n    username: preMsg.username,\n    user_id: preMsg.user_id,\n    chat_id: preMsg.chat_id\n  }\n}];"
+      }
+    },
+    {
+      "id": "success-check",
+      "name": "Check Success",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1340, 460],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "check-success",
+              "leftValue": "={{ $json.success }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "send-response",
+      "name": "Send Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1600, 360],
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.response_text }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "send-gateway-error",
+      "name": "Send Gateway Error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1600, 680],
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=⚠️ *Lỗi xử lý:* {{ $json.response_text }}\n\nVui lòng thử lại sau.",
+        "additionalFields": { "parse_mode": "Markdown" }
+      },
+      "credentials": {
+        "telegramApi": { "id": "TELEGRAM_BOT", "name": "Telegram Bot API" }
+      }
+    },
+    {
+      "id": "build-email",
+      "name": "Build Email Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1600, 140],
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst emailHtml = `\n<!DOCTYPE html>\n<html>\n<head><meta charset=\"UTF-8\"></head>\n<body style=\"font-family: Arial; padding: 20px;\">\n  <h2>🤖 Thông báo từ Personal AI Platform</h2>\n  <table style=\"width: 100%; border-collapse: collapse;\">\n    <tr><td style=\"padding: 8px; background: #f3f4f6;\"><b>Người gửi:</b></td><td style=\"padding: 8px;\">${data.username}</td></tr>\n    <tr><td style=\"padding: 8px; background: #f3f4f6;\"><b>User ID:</b></td><td style=\"padding: 8px;\">${data.user_id}</td></tr>\n    <tr><td style=\"padding: 8px; background: #f3f4f6;\"><b>Intent:</b></td><td style=\"padding: 8px;\">${data.intent || 'unknown'}</td></tr>\n    <tr><td style=\"padding: 8px; background: #f3f4f6;\"><b>Nội dung:</b></td><td style=\"padding: 8px;\">${(data.message_text || '').substring(0, 500)}</td></tr>\n  </table>\n  <hr>\n  <p><i>Personal AI Platform — Tự động gửi từ Telegram Bot</i></p>\n</body>\n</html>`;\n\nreturn [{\n  json: {\n    sendTo: $env.NOTIFICATION_EMAIL || 'admin@example.com',\n    subject: `[AI Platform] ${data.username} - ${data.intent || 'unknown'}`,\n    message: emailHtml\n  }\n}];"
+      }
+    },
+    {
+      "id": "send-gmail",
+      "name": "Send Gmail Notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1820, 140],
+      "parameters": {
+        "operation": "send",
+        "sendTo": "={{ $json.sendTo }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false,
+          "html": true
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": { "id": "GMAIL_ACCOUNT", "name": "Gmail Account" }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Message": {
+      "main": [[{ "node": "Command Switch", "type": "main", "index": 0 }]]
+    },
+    "Command Switch": {
+      "main": [
+        [{ "node": "Send Welcome", "type": "main", "index": 0 }],
+        [{ "node": "Send Help", "type": "main", "index": 0 }],
+        [{ "node": "Preprocess Message", "type": "main", "index": 0 }]
+      ]
+    },
+    "Preprocess Message": {
+      "main": [[{ "node": "Send Typing Action", "type": "main", "index": 0 }]]
+    },
+    "Send Typing Action": {
+      "main": [[{ "node": "Call AIOps Gateway", "type": "main", "index": 0 }]]
+    },
+    "Call AIOps Gateway": {
+      "main": [[{ "node": "Parse Response", "type": "main", "index": 0 }]]
+    },
+    "Parse Response": {
+      "main": [[{ "node": "Check Success", "type": "main", "index": 0 }]]
+    },
+    "Check Success": {
+      "main": [
+        [{ "node": "Send Response", "type": "main", "index": 0 }, { "node": "Build Email Notification", "type": "main", "index": 0 }],
+        [{ "node": "Send Gateway Error", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build Email Notification": {
+      "main": [[{ "node": "Send Gmail Notification", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "staticData": null,
+  "tags": [
+    { "name": "telegram" },
+    { "name": "ai" },
+    { "name": "automation" }
+  ],
+  "triggerCount": 1,
+  "versionId": "1.0"
+}

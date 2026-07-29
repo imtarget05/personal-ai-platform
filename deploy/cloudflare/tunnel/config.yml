@@ -1,0 +1,13 @@
+tunnel: <tunnel-id>
+credentials-file: /Users/mainguyenbinhtan/.cloudflared/<id>.json
+
+ingress:
+  - hostname: api.pap.ai
+    service: http://localhost:8000
+  - hostname: n8n.pap.ai
+    service: http://localhost:5678
+  - hostname: monitoring.pap.ai
+    service: http://localhost:3002
+  - hostname: langfuse.pap.ai
+    service: http://localhost:3001
+  - service: http_status:404

@@ -284,8 +284,8 @@ main() {
     echo -e "${GREEN}✅ Deployment complete!${NC}"
     echo ""
     echo -e "${BLUE}Next steps:${NC}"
-    echo -e "  1. Test LLM Router: ${YELLOW}cd apps/ollama-bridge && python3 llm_router.py${NC}"
-    echo -e "  2. Start API Gateway: ${YELLOW}uvicorn apps.ollama-bridge.llm_router:create_app --factory --port 8000${NC}"
+    echo -e "  1. Test LLM Router: ${YELLOW}cd apps/ollama_bridge && python3 llm_router.py${NC}"
+    echo -e "  2. Start API Gateway: ${YELLOW}uvicorn apps.ollama_bridge.llm_router:create_app --factory --port 8000${NC}"
     echo -e "  3. Check models: ${YELLOW}curl http://localhost:8000/models${NC}"
 }
 

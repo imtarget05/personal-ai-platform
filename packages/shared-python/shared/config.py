@@ -7,12 +7,17 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Central configuration — single source of truth."""
+    """Central configuration — single source of truth.
+
+    Reads from environment variables first (for Docker), then falls back
+    to .env file, then to default values.
+    """
 
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        case_sensitive=False,
     )
 
     # ═══════════════════════════════════════════════════════════════

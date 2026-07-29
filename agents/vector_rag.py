@@ -22,7 +22,8 @@ import math
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from collections import Counter
 
@@ -387,12 +388,27 @@ class QKVVectorStore:
     """
     Stores and retrieves QKV vectors.
     Implements: Token → embedding → sinh 3 vectors (Q, K, V)
+
+    Persistence:
+    - JSON snapshot on disk (VECTOR_STORE_PATH, default .data/qkv_vector_store.json)
+    - Auto-load snapshot at startup, auto-save after each index_text() batch,
+      on clear(), and on close() — data survives process restarts.
     """
 
-    def __init__(self, embed_fn: Optional[EmbeddingFunction] = None):
+    def __init__(
+        self,
+        embed_fn: Optional[EmbeddingFunction] = None,
+        persist_path: Optional[str] = None,
+    ):
         self.embed_fn = embed_fn or EmbeddingFunction()
         self.vectors: Dict[str, QKVVector] = {}
         self.chunks: Dict[str, TextChunk] = {}
+        self.persist_path = (
+            persist_path
+            if persist_path is not None
+            else os.getenv("VECTOR_STORE_PATH", ".data/qkv_vector_store.json")
+        )
+        self._load_snapshot()
 
     async def index_chunk(
         self,
@@ -514,6 +530,7 @@ class QKVVectorStore:
 
         mode = "contextual" if use_contextual else "standard"
         logger.info(f"Indexed {len(chunks)} chunks from '{source}' (mode={mode})")
+        self._save_snapshot()
         return results
 
     async def query(
@@ -681,13 +698,66 @@ class QKVVectorStore:
             "contextual_chunks": total_contextual,
         }
 
+    # ── Persistence ───────────────────────────────────────────
+
+    def _serialize(self) -> Dict[str, Any]:
+        return {
+            "vectors": {k: asdict(v) for k, v in self.vectors.items()},
+            # Drop the (unused, heavy) raw chunk embedding from the snapshot
+            "chunks": {k: {**asdict(c), "embedding": None} for k, c in self.chunks.items()},
+            "saved_at": time.time(),
+        }
+
+    def persist(self) -> None:
+        """Public: force-save the snapshot to disk."""
+        self._save_snapshot()
+
+    def _save_snapshot(self) -> None:
+        if not self.persist_path:
+            return
+        try:
+            path = Path(self.persist_path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(json.dumps(self._serialize()))
+            tmp.replace(path)
+            logger.info(
+                "[QKVVectorStore] Persisted %d vectors / %d chunks → %s",
+                len(self.vectors), len(self.chunks), path,
+            )
+        except Exception as e:
+            logger.warning(f"[QKVVectorStore] Persist failed: {e}")
+
+    def _load_snapshot(self) -> None:
+        if not self.persist_path:
+            return
+        path = Path(self.persist_path)
+        if not path.exists():
+            return
+        try:
+            data = json.loads(path.read_text())
+            for k, v in (data.get("vectors") or {}).items():
+                self.vectors[k] = QKVVector(**v)
+            for k, c in (data.get("chunks") or {}).items():
+                self.chunks[k] = TextChunk(**c)
+            logger.info(
+                "[QKVVectorStore] Loaded %d vectors / %d chunks from %s",
+                len(self.vectors), len(self.chunks), path,
+            )
+        except Exception as e:
+            logger.warning(f"[QKVVectorStore] Snapshot load failed (starting fresh): {e}")
+            self.vectors = {}
+            self.chunks = {}
+
     async def clear(self):
         """Clear all vectors."""
         self.vectors.clear()
         self.chunks.clear()
+        self._save_snapshot()
 
     async def close(self):
-        """Clean up."""
+        """Clean up (persist snapshot before shutdown)."""
+        self._save_snapshot()
         await self.embed_fn.close()
 
 

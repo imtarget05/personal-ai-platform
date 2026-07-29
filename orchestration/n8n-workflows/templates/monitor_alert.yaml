@@ -1,0 +1,40 @@
+id: monitor_alert
+name: Monitor & Alert
+description: Giám sát hệ thống → cảnh báo qua Slack/Email
+version: 1.0.0
+match:
+  required_actions: ["monitor"]
+  required_agents: ["monitoring_agent"]
+  min_confidence: 0.6
+
+workflow:
+  webhook:
+    path: "monitor-alert-trigger"
+
+  nodes:
+    - id: health_check
+      name: Health Check
+      type: n8n-nodes-base.httpRequest
+      config:
+        url: "={{ $json.payload.target_url }}"
+        method: GET
+
+    - id: ai_callback
+      name: AI Analyze
+      type: n8n-nodes-base.webhook
+      depends_on: [health_check]
+      on_callback:
+        url: "http://localhost:8000/api/v1/n8n/callback"
+
+    - id: send_alert
+      name: Send Alert
+      type: n8n-nodes-base.gmail
+      depends_on: [ai_callback]
+      config:
+        to: "={{ $json.payload.alert_email }}"
+        subject: "System Alert"
+        body: "={{ $json.payload.summary.body }}"
+
+  output:
+    - node: send_alert
+      field: "message_id"

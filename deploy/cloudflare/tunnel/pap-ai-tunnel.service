@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare Tunnel for Personal AI Platform
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=mainguyenbinhtan
+ExecStart=/opt/homebrew/bin/cloudflared tunnel run pap-ai-tunnel
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

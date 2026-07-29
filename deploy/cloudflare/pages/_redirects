@@ -1,0 +1,5 @@
+/api/*  https://api.pap.ai/*  200
+/chat  /  200
+/n8n   https://n8n.pap.ai  302
+/monitoring  https://monitoring.pap.ai  302
+/langfuse    https://langfuse.pap.ai  302
