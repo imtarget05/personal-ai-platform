@@ -57,7 +57,7 @@ function AppInner() {
       const saved = localStorage.getItem('pap_model_config');
       if (saved) return JSON.parse(saved);
     } catch (e) {}
-    return { provider: 'cloudflare-ai', model: 'qwen3:8b' };
+    return { provider: 'cloudflare-ai', model: '@cf/meta/llama-3.2-1b-instruct' };
   });
   const setModelConfig = useCallback((next) => {
     setModelConfigRaw(prev => {
