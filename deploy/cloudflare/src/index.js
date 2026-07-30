@@ -78,6 +78,29 @@ export default {
         });
       }
 
+      // ── Root / Health ──
+      if (url.pathname === '/') {
+        return json({
+          name: 'Personal AI Platform API',
+          version: '1.0.0',
+          worker: 'https://personal-ai-platform-api.mainguyenbinhtan2005.workers.dev',
+          status: 'running',
+          endpoints: [
+            '/api/v1/status',
+            '/api/v1/providers',
+            '/api/v1/chat',
+            '/api/v1/gen-code',
+            '/api/v1/execute',
+            '/api/v1/research',
+            '/api/v1/summarize',
+            '/api/v1/upload/file',
+            '/api/v1/upload/image',
+            '/api/v1/video/create',
+            '/api/v1/analytics',
+          ],
+        });
+      }
+
       return json({ error: 'Not found', path: url.pathname }, 404);
     } catch (err) {
       console.error('[B-ann] Worker error:', err);
