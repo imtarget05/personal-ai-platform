@@ -7,6 +7,9 @@
   validation. No claim here depends on those claims.
 - No external model, API key, paid service, deployment, or destructive action
   was used.
+- Local baseline: `python3 -m pytest -q tests` stopped during collection:
+  `pytest_asyncio.asyncio` was unavailable in the installed pytest-asyncio
+  environment. No pass was claimed.
 - Next action: pin a small representative component set, define versioned
   capability contracts, and test timeout/queue failure/dry-run/secret denial
   locally.
