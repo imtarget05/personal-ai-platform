@@ -26,10 +26,13 @@ def test_scheduler_submit_and_tick(scheduler: TaskScheduler):
         return {"ok": True}
 
     task = ScheduledTask(id="t1", name="fake", coroutine_factory=fake_task, priority=TaskPriority.HIGH)
-    asyncio.get_event_loop().run_until_complete(scheduler.submit(task))
-    assert task in scheduler.pending
 
-    completed = asyncio.get_event_loop().run_until_complete(scheduler.tick())
+    async def submit_and_tick():
+        await scheduler.submit(task)
+        assert task in scheduler.pending
+        return await scheduler.tick()
+
+    completed = asyncio.run(submit_and_tick())
     assert len(completed) == 1
     assert completed[0].status.value == "completed"
     assert completed[0].result == {"ok": True}
